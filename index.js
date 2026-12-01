@@ -187,12 +187,16 @@ function highlight(el, scroll = false) {
     sourceEl.scrollTop += b.top - pre.top - margin;
   }
 }
+const frozen = (e) => e.metaKey || e.ctrlKey || e.altKey;
 formEl.addEventListener("mouseover", (e) => {
+  if (frozen(e)) return;
   let el = e.target;
   while (el && !elementToSource.has(el)) el = el.parentElement;
   if (el !== hovered) highlight(el, true);
 });
-formEl.addEventListener("mouseleave", () => highlight(null));
+formEl.addEventListener("mouseleave", (e) => {
+  if (!frozen(e)) highlight(null);
+});
 let scheduled = false;
 function scheduleRender() {
   if (scheduled) return;

@@ -286,13 +286,20 @@ function highlight(el: Element | null, scroll = false) {
   }
 }
 
+// holding cmd, ctrl or alt freezes the highlight: the mouse can travel over other fields
+// (and out of the form) to the highlighted html without losing it
+const frozen = (e: MouseEvent) => e.metaKey || e.ctrlKey || e.altKey;
+
 formEl.addEventListener("mouseover", (e) => {
+  if (frozen(e)) return;
   let el = e.target as Element | null;
   // elements added later (not in the printed html) -> use closest printed parent
   while (el && !elementToSource.has(el)) el = el.parentElement;
   if (el !== hovered) highlight(el, true);
 });
-formEl.addEventListener("mouseleave", () => highlight(null));
+formEl.addEventListener("mouseleave", (e) => {
+  if (!frozen(e)) highlight(null);
+});
 
 /* -------------------------------------------------------------
    S-LIVE: form changed -> print html again (once per frame, no matter how many changes)

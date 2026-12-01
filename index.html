@@ -64,6 +64,10 @@
         top: 40px;
         min-width: 250px;
       }
+      /* without it long text of the alert would stretch the whole column */
+      .layout-left alert-box {
+        max-width: 250px;
+      }
       .layout-right {
         flex: 1;
         min-width: 0;
@@ -186,6 +190,10 @@
                 <b>Hide All Helper Text</b>
               </label>
             </div>
+            <alert-box type="tip">
+              Hold <kbd>Cmd</kbd>, <kbd>Ctrl</kbd> or <kbd>Alt</kbd> while moving the mouse to stop the highlight in the
+              HTML source from following it. This way you can reach the highlighted code and select it.
+            </alert-box>
           </div>
           <!-- RIGHT COLUMN (Form Components) -->
           <div class="layout-right">
