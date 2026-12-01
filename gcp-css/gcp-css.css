@@ -34,6 +34,9 @@
 
      Buttons: <button>, <input type="submit">, <input type="button">, <input type="reset">
        add class="secondary" for the secondary (text only) variant
+     Link that looks like a button: <a href="..." class="gcp-css"> (also with class="gcp-css secondary")
+       the class has to be on the <a> itself - a plain <a> inside a .gcp-css area stays a regular link
+       disabled look: aria-disabled="true" (and remove href)
 
    STATES
      error    - add data-error attribute to the wrapper,
@@ -136,7 +139,11 @@
     /* -------------------------------------------------------------
        BUTTONS
        ------------------------------------------------------------- */
-    &:is(input[type="submit"], input[type="button"], input[type="reset"], button) {
+    /* a.gcp-css is in the same :is() list, so this rule is more specific than &:is(a) above and overrides the link look */
+    &:is(input[type="submit"], input[type="button"], input[type="reset"], button, a.gcp-css) {
+      /* reset for a.gcp-css - no effect on real buttons */
+      text-decoration: none;
+
       font-family: inherit;
       font-size: 14px;
       font-weight: normal;
@@ -175,7 +182,8 @@
       }
 
       /* pointer-events: none - mouse ignores disabled button entirely: no hover styles, regular cursor */
-      &:disabled {
+      /* <a> has no disabled attribute: aria-disabled="true" gives the same look (remove href too, to block the keyboard) */
+      &:is(:disabled, [aria-disabled="true"]) {
         opacity: 0.6;
         pointer-events: none;
         box-shadow: none;

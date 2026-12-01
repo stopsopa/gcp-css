@@ -2,15 +2,18 @@
 // commands are listed by running "xx" in the root of this repository
 
 type Command = {
-  // shell script, written to xx_generated.sh and executed with /bin/bash
+  // required. Shell script, written to xx_generated.sh and executed with /bin/bash
   command: string;
-  // shown under the menu for selected row. Default: name of the command
+  // default: name of the command. Shown under the menu for the selected row
   description?: string;
-  // default true: ask "Run command?" before running
+  // default: false = run straight away
+  // true = ask "Run command?" first (XX_CONFIRM=false skips the question)
   confirm?: boolean;
-  // default false. true = run in the current shell (source) instead of /bin/bash
+  // default: false = executed with /bin/bash as a separate process
+  // true = sourced in the current shell (cd, export, source venv/bin/activate stay after it ends)
   source?: boolean;
-  // lower goes first. Missing means 0, so negative = top, positive = bottom
+  // default: 0. Lower goes first: negative = top, positive = bottom
+  // commands with the same order stay in the order of this file
   order?: number;
 };
 
@@ -27,6 +30,36 @@ type Ctx = {
 
 export default (setup: Commands, ctx: Ctx): Commands => {
   return {
+    [`server`]: {
+      command: `
+PORT="4286"
+cat <<EEE
+    http://localhost:\${PORT}
+EEE
+
+echo -e "\n      Press enter to continue\n"
+read
+
+TARGET="."
+
+# detect python version and run one or another version
+cd "\${TARGET}"
+if python3 -c "import http.server" > /dev/null 2>&1; then
+    echo -e "\nrunning: python3 -m http.server \${PORT}\n"
+    python3 -m http.server \${PORT}
+elif python -c "import http.server" > /dev/null 2>&1; then
+    echo -e "\nrunning: python -m http.server \${PORT}\n"
+    python -m http.server \${PORT}
+elif python -c "import SimpleHTTPServer" > /dev/null 2>&1; then
+    echo -e "\nrunning: python -m SimpleHTTPServer \${PORT}\n"
+    python -m SimpleHTTPServer \${PORT}
+else
+    echo -e "\nPython http server module not found\n"
+    exit 1
+fi
+`,
+      description: `static http server of this directory (index.html) on http://localhost:4286`,
+    },
     [`style:check`]: {
       command: `
 set -e

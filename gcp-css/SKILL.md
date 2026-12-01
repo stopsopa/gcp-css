@@ -45,9 +45,9 @@ Nothing is styled until a `gcp-css` class is present.
 
 The closest of the two, looking from an element up through its parents, wins. `gcp-css` nested inside `no-gcp-css` turns the styles on again.
 
-Usual choice: put `gcp-css` once on the `<form>`. It also works on a single element (`<div class="gcp-css input-wrapper">`, `<a class="gcp-css">`).
+Usual choice: put `gcp-css` once on the `<form>`. It also works on a single element (`<div class="gcp-css input-wrapper">`, `<p class="gcp-css">`).
 
-Inside a `gcp-css` area these elements are styled automatically: `a`, `h2`, `p`, `button`, `input[type=submit|button|reset]`. Use `no-gcp-css` to exclude a part of the page.
+Inside a `gcp-css` area these elements are styled automatically: `a`, `h2`, `p`, `button`, `input[type=submit|button|reset]`. `<a class="gcp-css">` looks like a button (section 3, Buttons). Use `no-gcp-css` to exclude a part of the page.
 
 ## 3. Components
 
@@ -143,6 +143,18 @@ One wrapper for the whole group. Repeat `input`, `label`, optional `helper-text`
 - `class="secondary"`: no background, blue text, light tint on hover.
 - Also styled: `<input type="submit">`, `<input type="button">`, `<input type="reset">`.
 - `class="white"` is the old name of `secondary`. It still works. Do not use it in new code.
+
+Link that looks like a button (use it for navigation, keep `<button>` for actions):
+
+```html
+<a href="/projects" class="gcp-css">Projects</a> <a href="/back" class="gcp-css secondary">Back</a>
+```
+
+- `class="gcp-css"` directly on the `<a>` gives exactly the button look (no underline). `secondary` works the same as on buttons.
+- It works inside a `gcp-css` area and on its own. A plain `<a>` inside a `gcp-css` area stays a regular link.
+- For a standalone regular link outside any `gcp-css` area, wrap it: `<span class="gcp-css"><a href="...">link</a></span>`.
+- `target="_blank"` still adds the "opens in new tab" icon, in the color of the button text.
+- Disabled: `<a>` has no `disabled` attribute. Use `<a class="gcp-css" aria-disabled="true">` and leave out `href`.
 
 ### Text and links
 

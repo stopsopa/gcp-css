@@ -78,22 +78,22 @@ These are demo tools. They are deliberately outside `.gcp-css` and use plain bro
 
 Each field shows one thing on purpose. Keep that purpose when editing.
 
-| Name         | Element                       | Component              | What it demonstrates                                                                                                                       |
-| ------------ | ----------------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `F-NAME`     | `#name-wrapper`               | text input             | Basic field with error and helper. Wrapper has no `gcp-css` class: it gets the styles from the form. Holds the long accessibility comment. |
-| `F-EMAIL`    | `#email-wrapper`              | email input            | `gcp-css` directly on the wrapper (the other way of switching styles on). Native `type="email"` validation.                                |
-| `F-ADMIN`    | `#addremove-wrapper`          | email input            | Field with helper text only, no `.error` element.                                                                                          |
-| `NOTE`       | `<alert-box>`                 | external web component | Not part of the library. Shows that foreign elements can sit inside the form.                                                              |
-| `F-TYPE`     | `#type-wrapper`               | select                 | Floating label on a select, custom arrow, `required` (native validation).                                                                  |
-| `F-PASSWORD` | `#password-wrapper`           | password input         | Browser autofill case.                                                                                                                     |
-| `H-DESC`     | `<h2>` "Description section"  | heading                | Library `h2` style.                                                                                                                        |
-| `F-DESC`     | `#desc-wrapper`               | textarea               | Floating label on a multi-line field, resize handle, auto-grow script.                                                                     |
-| `H-CHECK`    | `<h2>` "Checkbox section"     | heading                | Library `h2` style.                                                                                                                        |
-| `TEXT`       | `<p>` after `H-CHECK`         | paragraph with links   | Library `p` style, a normal link, and a `target="_blank"` link with the new-tab icon.                                                      |
-| `F-AGREE`    | `#agree-wrapper`              | checkbox               | Two-column layout: box left, label + helper + error right.                                                                                 |
-| `H-RADIO`    | `<h2>` "Radio section"        | heading                | Library `h2` style.                                                                                                                        |
-| `F-PLAN`     | `#radio-wrapper`              | radio group            | Two options in one wrapper, helper per option, error on the second option only.                                                            |
-| `BUTTONS`    | the two `<input>`s at the end | buttons                | Primary (`Submit`) and secondary (`Cancel`, `class="secondary"`).                                                                          |
+| Name         | Element                                          | Component              | What it demonstrates                                                                                                                                      |
+| ------------ | ------------------------------------------------ | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `F-NAME`     | `#name-wrapper`                                  | text input             | Basic field with error and helper. Wrapper has no `gcp-css` class: it gets the styles from the form. Holds the long accessibility comment.                |
+| `F-EMAIL`    | `#email-wrapper`                                 | email input            | `gcp-css` directly on the wrapper (the other way of switching styles on). Native `type="email"` validation.                                               |
+| `F-ADMIN`    | `#addremove-wrapper`                             | email input            | Field with helper text only, no `.error` element.                                                                                                         |
+| `NOTE`       | `<alert-box>`                                    | external web component | Not part of the library. Shows that foreign elements can sit inside the form.                                                                             |
+| `F-TYPE`     | `#type-wrapper`                                  | select                 | Floating label on a select, custom arrow, `required` (native validation).                                                                                 |
+| `F-PASSWORD` | `#password-wrapper`                              | password input         | Browser autofill case.                                                                                                                                    |
+| `H-DESC`     | `<h2>` "Description section"                     | heading                | Library `h2` style.                                                                                                                                       |
+| `F-DESC`     | `#desc-wrapper`                                  | textarea               | Floating label on a multi-line field, resize handle, auto-grow script.                                                                                    |
+| `H-CHECK`    | `<h2>` "Checkbox section"                        | heading                | Library `h2` style.                                                                                                                                       |
+| `TEXT`       | `<p>` after `H-CHECK`                            | paragraph with links   | Library `p` style, a normal link, and a `target="_blank"` link with the new-tab icon.                                                                     |
+| `F-AGREE`    | `#agree-wrapper`                                 | checkbox               | Two-column layout: box left, label + helper + error right.                                                                                                |
+| `H-RADIO`    | `<h2>` "Radio section"                           | heading                | Library `h2` style.                                                                                                                                       |
+| `F-PLAN`     | `#radio-wrapper`                                 | radio group            | Two options in one wrapper, helper per option, error on the second option only.                                                                           |
+| `BUTTONS`    | `<input>`s and `<a class="gcp-css">`s at the end | buttons                | Primary (`Submit`), secondary (`Cancel`, `class="secondary"`), and links that look like buttons (primary, secondary, `target="_blank"`, `aria-disabled`). |
 
 The HTML comments in the file say "Field 1", "Field 2"... and the number 5 is used twice. Use the names from this table instead.
 
@@ -206,16 +206,16 @@ Demo-only CSS. None of it belongs to the library.
 
 The file has comment banners with the same order.
 
-| Name           | Banner / selector in the file                                        | What it styles                                                                                      |
-| -------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `CSS-DOC`      | comment block at the top                                             | The markup contract. Source of truth for `gcp-css/SKILL.md`.                                        |
-| `CSS-VARS`     | `:root { --gcp-css-* }`                                              | Colours, font sizes, field gap, transition.                                                         |
-| `CSS-SCOPE`    | `@scope (.gcp-css) to (.no-gcp-css) { :scope, :scope * { ... } }`    | The on/off switch. Everything below is nested inside it.                                            |
-| `CSS-TEXT`     | banner `TEXT`: `&:is(a)`, `&:is(h2)`, `&:is(p)`                      | Links with underline and `link-icon`, headings, paragraphs.                                         |
-| `CSS-BUTTONS`  | banner `BUTTONS`                                                     | Primary button, `.secondary` (alias `.white`), hover, active, focus, disabled.                      |
-| `CSS-MESSAGES` | banner `HELPER TEXT & ERROR MESSAGE`                                 | `helper`, `error` with its icon, `hide-helper`, and the rule that shows `error` in the error state. |
-| `CSS-FIELD`    | banner `FLOATING LABELS`: `&.input-wrapper`                          | `control`, `ring`, floating `label`, `arrow`, error and disabled states of text fields.             |
-| `CSS-CHECK`    | banner `CHECKBOX & RADIO`: `&:is(.checkbox-wrapper, .radio-wrapper)` | Two-column grid, `box`, tick and dot, error and disabled states.                                    |
+| Name           | Banner / selector in the file                                        | What it styles                                                                                                                 |
+| -------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `CSS-DOC`      | comment block at the top                                             | The markup contract. Source of truth for `gcp-css/SKILL.md`.                                                                   |
+| `CSS-VARS`     | `:root { --gcp-css-* }`                                              | Colours, font sizes, field gap, transition.                                                                                    |
+| `CSS-SCOPE`    | `@scope (.gcp-css) to (.no-gcp-css) { :scope, :scope * { ... } }`    | The on/off switch. Everything below is nested inside it.                                                                       |
+| `CSS-TEXT`     | banner `TEXT`: `&:is(a)`, `&:is(h2)`, `&:is(p)`                      | Links with underline and `link-icon`, headings, paragraphs.                                                                    |
+| `CSS-BUTTONS`  | banner `BUTTONS`                                                     | Primary button, `a.gcp-css`, `.secondary` (alias `.white`), hover, active, focus, disabled (`aria-disabled="true"` for links). |
+| `CSS-MESSAGES` | banner `HELPER TEXT & ERROR MESSAGE`                                 | `helper`, `error` with its icon, `hide-helper`, and the rule that shows `error` in the error state.                            |
+| `CSS-FIELD`    | banner `FLOATING LABELS`: `&.input-wrapper`                          | `control`, `ring`, floating `label`, `arrow`, error and disabled states of text fields.                                        |
+| `CSS-CHECK`    | banner `CHECKBOX & RADIO`: `&:is(.checkbox-wrapper, .radio-wrapper)` | Two-column grid, `box`, tick and dot, error and disabled states.                                                               |
 
 How `CSS-SCOPE` reads: inside it, `&` means "the element with class `gcp-css`, or any element inside it, up to the nearest `no-gcp-css`". Every top-level rule starts with `&` for that reason. New top-level rules must do the same, otherwise they will not apply to an element that carries `gcp-css` itself.
 
