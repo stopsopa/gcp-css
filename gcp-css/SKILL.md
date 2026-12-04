@@ -71,6 +71,11 @@ Rules:
 - `.error` and `.helper-text` are optional. They are shown in the order they appear in the HTML.
 - One control per `input-wrapper`.
 - Works for every text-like type: `text`, `email`, `password`, `number`, `search`, `tel`, `url`.
+- **The floating `<label>` is the only label of the field. Do not put a heading, caption or second label above it**
+  (`<h2>Search</h2>`, `<p><strong>Search:</strong></p>`). That is the point of a floating label: it names the field while
+  taking no space of its own, and the form stays compact and clean. If the label alone does not say enough, make the label
+  text more specific (`Automatic test: speed` instead of a heading `Automatic test` above a field labelled `Speed`) or use
+  `.helper-text`. The same applies to textarea and select.
 
 ### Textarea
 
@@ -159,6 +164,10 @@ Link that looks like a button (use it for navigation, keep `<button>` for action
 ### Text and links
 
 `h2` is a small section heading, `p` is a small gray paragraph, `a` is an underlined blue link.
+
+Use `h2` to name a **section** of a form (a group of several fields) or a checkbox / radio group, which has no label of
+its own. Do not use it as a title of a single input, textarea or select: those are named by their floating label (see
+"Text input").
 `<a target="_blank">` gets an "opens in new tab" icon automatically. Do not add your own icon.
 
 ## 4. States
@@ -211,6 +220,8 @@ Keep `--gcp-css-font-size` at 16px or more, otherwise iOS Safari zooms the page 
 
 - Do not put `<label>` before the control, and do not wrap the control in the label.
 - Do not omit `placeholder` on `input` / `textarea`.
+- Do not add a heading or an extra label above a field with a floating label (`input`, `textarea`, `select`). The
+  floating label is its name: a second one only repeats it and takes the space the floating label saves.
 - Do not add wrapper `div`s inside `checkbox-wrapper` / `radio-wrapper`.
 - Do not put two controls in one `input-wrapper`. For two fields side by side, put two wrappers in your own grid or flex container.
 - Do not write CSS for borders, focus rings or label positions of these components. Change variables instead.
