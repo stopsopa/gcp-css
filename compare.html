@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>gcp-css: native vs gcp-css checkbox and radio</title>
+    <link rel="stylesheet" href="gcp-css/gcp-css.css" />
+    <script
+      type="module"
+      src="https://stopsopa.github.io/ace-editor-webcomponent/ace-web-component.js"
+      data-main-ace="https://cdnjs.cloudflare.com/ajax/libs/ace/1.43.3/ace.min.js"
+    ></script>
+    <!--
+      Compare page: how native checkbox / radio behave and how gcp-css ones behave in exactly the same markup.
+      Documentation: CONTEXT.md, section "compare.html".
+
+      Every case is written ONCE in a <template data-case data-kind="checkbox|radio"> below and rendered 3 times by the script at the bottom:
+        1. native         - plain markup, no gcp-css class anywhere (browser defaults)
+        2. gcp-css        - the same markup inside <div class="gcp-css">, nothing else added
+        3. gcp-css + wrapper - the same markup inside <div class="gcp-css"><div class="checkbox-wrapper|radio-wrapper">
+      ids / for / name get a suffix per column, so the three copies never interfere with each other.
+      The page style below is NOT gcp-css and is only the layout of the comparison.
+    -->
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 0;
+        padding: 16px 24px 80px;
+        color: #202124;
+      }
+      h1 {
+        font-size: 22px;
+      }
+      .case {
+        margin: 28px 0;
+        border-top: 2px solid #dadce0;
+        padding-top: 10px;
+      }
+      .case h3 {
+        margin: 0 0 4px;
+        font-size: 16px;
+      }
+      .case .note {
+        margin: 0 0 8px;
+        font-size: 13px;
+        color: #5f6368;
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .col {
+        border: 1px solid #dadce0;
+        border-radius: 4px;
+        padding: 8px 12px 12px;
+        min-width: 0;
+      }
+      .col > .title {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #5f6368;
+        margin-bottom: 8px;
+      }
+      .col .stage {
+        min-height: 40px;
+      }
+      .col output {
+        display: block;
+        margin-top: 8px;
+        padding-top: 6px;
+        border-top: 1px dashed #dadce0;
+        font:
+          11px/1.4 ui-monospace,
+          monospace;
+        color: #5f6368;
+        white-space: pre-wrap;
+      }
+      ace-editor {
+        display: block;
+        margin-top: 8px;
+      }
+      .bar {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: #fff;
+        padding: 6px 0;
+        border-bottom: 1px solid #dadce0;
+        font-size: 13px;
+      }
+      .narrow .col {
+        max-width: 220px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Native vs gcp-css: checkbox and radio</h1>
+    <p><a href="index.html">back to the demo</a></p>
+    <div class="bar">
+      <label
+        ><input type="checkbox" id="outline" /> outline <code>input</code> and <code>label</code> (see their real
+        boxes)</label
+      >
+      <label style="margin-left: 16px"
+        ><input type="checkbox" id="dis" /> disable every control (<code>disabled</code> on all)</label
+      >
+    </div>
+    <p>
+      Left: native. Middle: the same markup under <code>gcp-css</code>, no wrapper. Right: the same markup, additionally
+      wrapped in <code>checkbox-wrapper</code> / <code>radio-wrapper</code>. Click the text, the box, use Tab and Space:
+      the line under each column logs what changed.
+    </p>
+
+    <div id="cases"></div>
+
+    <!-- ===================== CASES ===================== -->
+
+    <template
+      data-case
+      data-kind="checkbox"
+      data-title="1. Contract: input, then label[for] on its right"
+      data-note="The only markup gcp-css officially supports."
+    >
+      <input type="checkbox" id="a" name="a" />
+      <label for="a">Text on the right</label>
+    </template>
+
+    <template
+      data-case
+      data-kind="radio"
+      data-title="2. Radio group, contract markup"
+      data-note="Two radios, same name, input + label siblings."
+    >
+      <input type="radio" id="a1" name="g" checked />
+      <label for="a1">First</label>
+      <input type="radio" id="a2" name="g" />
+      <label for="a2">Second</label>
+    </template>
+
+    <template
+      data-case
+      data-kind="checkbox"
+      data-title="3. Label wraps input, text on the right"
+      data-note="Native pattern. gcp-css says: do not wrap the control in the label."
+    >
+      <label><input type="checkbox" name="b" /> Text on the right</label>
+    </template>
+
+    <template data-case data-kind="checkbox" data-title="4. Label wraps input, text on the left">
+      <label>Text on the left <input type="checkbox" name="c" /></label>
+    </template>
+
+    <template data-case data-kind="checkbox" data-title="5. Label wraps input, text on the left and on the right">
+      <label>Left text <input type="checkbox" name="d" /> right text</label>
+    </template>
+
+    <template
+      data-case
+      data-kind="checkbox"
+      data-title="6. Label[for] BEFORE the input (text on the left, siblings)"
+      data-note="gcp-css says: label must come after the control."
+    >
+      <label for="e">Text on the left</label>
+      <input type="checkbox" id="e" name="e" />
+    </template>
+
+    <template
+      data-case
+      data-kind="checkbox"
+      data-title="7. Label[for] on both sides of the input"
+      data-note="Two labels for one control: left and right text, siblings."
+    >
+      <label for="f">Left text</label>
+      <input type="checkbox" id="f" name="f" />
+      <label for="f">right text</label>
+    </template>
+
+    <template data-case data-kind="checkbox" data-title="8. Inside a &lt;p&gt;: input + label[for] siblings">
+      <p>
+        <input type="checkbox" id="g" name="g" />
+        <label for="g">Text on the right</label>
+      </p>
+    </template>
+
+    <template data-case data-kind="checkbox" data-title="9. Inside a &lt;p&gt;: label wraps input">
+      <p>
+        <label><input type="checkbox" name="h" /> Text on the right</label>
+      </p>
+    </template>
+
+    <template
+      data-case
+      data-kind="checkbox"
+      data-title="10. Inside a &lt;p&gt;: input in the middle of a sentence, no label"
+      data-note="Click on the sentence does nothing: there is no label."
+    >
+      <p>Lorem ipsum <input type="checkbox" name="i" /> dolor sit amet, consectetur adipiscing elit.</p>
+    </template>
+
+    <template
+      data-case
+      data-kind="checkbox"
+      data-title="11. Inside a &lt;p&gt;: label wraps input in the middle of a sentence"
+    >
+      <p>
+        Lorem ipsum <label><input type="checkbox" name="j" /> dolor sit</label> amet, consectetur adipiscing elit.
+      </p>
+    </template>
+
+    <template
+      data-case
+      data-kind="radio"
+      data-title="12. Radio group inside &lt;p&gt;, labels wrap inputs, one per line"
+    >
+      <p>
+        <label><input type="radio" name="k" checked /> One</label><br />
+        <label><input type="radio" name="k" /> Two</label><br />
+        <label><input type="radio" name="k" /> Three</label>
+      </p>
+    </template>
+
+    <template
+      data-case
+      data-kind="checkbox"
+      data-title="13. Long text that wraps (label[for], narrow column)"
+      data-note="gcp-css promises: text never wraps under the box. Native: wraps under."
+      data-narrow
+    >
+      <input type="checkbox" id="l" name="l" />
+      <label for="l"
+        >A really long label text that does not fit in one line and must wrap to the next lines of the narrow
+        column</label
+      >
+    </template>
+
+    <template data-case data-kind="checkbox" data-title="14. Long text that wraps (label wraps input)" data-narrow>
+      <label
+        ><input type="checkbox" name="m" /> A really long label text that does not fit in one line and must wrap to the
+        next lines of the narrow column</label
+      >
+    </template>
+
+    <template
+      data-case
+      data-kind="checkbox"
+      data-title="15. Label + helper text + error (gcp-css extras)"
+      data-note="Native has no concept of it: helper and error are just divs. Error is shown only by gcp-css in invalid / data-error."
+    >
+      <input type="checkbox" id="n" name="n" required />
+      <label for="n">I agree</label>
+      <div class="helper-text">Please read the policies first.</div>
+      <div class="error">You must check this box.</div>
+    </template>
+
+    <template
+      data-case
+      data-kind="checkbox"
+      data-title="16. Checked + disabled, and disabled only"
+      data-note="gcp-css: only the disabled option is dimmed."
+    >
+      <input type="checkbox" id="o1" name="o1" checked disabled />
+      <label for="o1">Checked, disabled</label>
+      <input type="checkbox" id="o2" name="o2" disabled />
+      <label for="o2">Unchecked, disabled</label>
+      <input type="checkbox" id="o3" name="o3" />
+      <label for="o3">Enabled</label>
+    </template>
+
+    <template
+      data-case
+      data-kind="checkbox"
+      data-title="17. Several checkboxes in one block (list)"
+      data-note="Spacing between options."
+    >
+      <input type="checkbox" id="p1" name="p1" checked />
+      <label for="p1">Alpha</label>
+      <input type="checkbox" id="p2" name="p2" />
+      <label for="p2">Beta</label>
+      <input type="checkbox" id="p3" name="p3" />
+      <label for="p3">Gamma</label>
+    </template>
+
+    <template
+      data-case
+      data-kind="radio"
+      data-title="18. Radio group in fieldset + legend"
+      data-note="Native way to name a group."
+    >
+      <fieldset>
+        <legend>Plan</legend>
+        <input type="radio" id="q1" name="q" checked />
+        <label for="q1">Standard</label>
+        <input type="radio" id="q2" name="q" />
+        <label for="q2">Advanced</label>
+      </fieldset>
+    </template>
+
+    <template
+      data-case
+      data-kind="checkbox"
+      data-title="19. Control and text in a flex row"
+      data-note="The author lays it out themselves."
+    >
+      <div style="display: flex; align-items: center; gap: 8px">
+        <input type="checkbox" id="r" name="r" />
+        <label for="r">Text next to the box</label>
+      </div>
+    </template>
+
+    <template
+      data-case
+      data-kind="checkbox"
+      data-title="20. In a table cell, text in the next cell"
+      data-note="Box and text are in different cells; label[for] connects them."
+    >
+      <table>
+        <tr>
+          <td><input type="checkbox" id="s" name="s" /></td>
+          <td><label for="s">Text in the neighbour cell</label></td>
+        </tr>
+      </table>
+    </template>
+
+    <template
+      data-case
+      data-kind="checkbox"
+      data-title="21. No visible label, only aria-label"
+      data-note="Just the box."
+    >
+      <input type="checkbox" name="t" aria-label="Select row" />
+    </template>
+
+    <template
+      data-case
+      data-kind="checkbox"
+      data-title="22. Label with a link inside"
+      data-note="Click on the link must follow the link and not toggle the box."
+    >
+      <input type="checkbox" id="u" name="u" />
+      <label for="u">I accept the <a href="#terms">terms</a></label>
+    </template>
+
+    <script>
+      (function () {
+        var cols = [
+          {
+            title: "native",
+            build: function (h) {
+              return h;
+            },
+          },
+          {
+            title: "gcp-css (same markup, no wrapper)",
+            build: function (h) {
+              return '<div class="gcp-css">' + h + "</div>";
+            },
+          },
+          {
+            title: "gcp-css + wrapper",
+            build: function (h, kind) {
+              return '<div class="gcp-css"><div class="' + kind + '-wrapper">' + h + "</div></div>";
+            },
+          },
+        ];
+        var root = document.getElementById("cases");
+        var n = 0;
+
+        function dedent(s) {
+          var lines = s.replace(/^\n+|\s+$/g, "").split("\n");
+          var min = Math.min.apply(
+            null,
+            lines
+              .filter(function (l) {
+                return l.trim();
+              })
+              .map(function (l) {
+                return l.match(/^ */)[0].length;
+              }),
+          );
+          return lines
+            .map(function (l) {
+              return l.slice(min);
+            })
+            .join("\n");
+        }
+
+        document.querySelectorAll("template[data-case]").forEach(function (t) {
+          var kind = t.dataset.kind;
+          var src = dedent(t.innerHTML);
+          var sec = document.createElement("section");
+          sec.className = "case" + ("narrow" in t.dataset ? " narrow" : "");
+          sec.innerHTML =
+            "<h3>" + t.dataset.title + "</h3>" + (t.dataset.note ? '<p class="note">' + t.dataset.note + "</p>" : "");
+          var grid = document.createElement("div");
+          grid.className = "cols";
+          cols.forEach(function (c, i) {
+            var sfx = "-c" + ++n;
+            var col = document.createElement("div");
+            col.className = "col";
+            col.innerHTML = '<div class="title">' + c.title + '</div><div class="stage"></div><output></output>';
+            var stage = col.querySelector(".stage");
+            stage.innerHTML = c.build(src, kind);
+            stage.querySelectorAll("[id]").forEach(function (e) {
+              e.id += sfx;
+            });
+            stage.querySelectorAll("[for]").forEach(function (e) {
+              e.htmlFor += sfx;
+            });
+            stage.querySelectorAll("[name]").forEach(function (e) {
+              e.name += sfx;
+            });
+            var out = col.querySelector("output");
+            function log() {
+              var inputs = stage.querySelectorAll("input");
+              out.textContent =
+                "checked: " +
+                (Array.prototype.map
+                  .call(inputs, function (e) {
+                    return e.checked ? "1" : "0";
+                  })
+                  .join(" ") || "-");
+            }
+            stage.addEventListener("change", log);
+            log();
+            grid.appendChild(col);
+          });
+          sec.appendChild(grid);
+          var ed = document.createElement("ace-editor");
+          ed.setAttribute("lang", "html");
+          ed.setAttribute("readonly", "");
+          ed.setAttribute("value", src);
+          sec.appendChild(ed);
+          root.appendChild(sec);
+        });
+
+        var style = document.createElement("style");
+        document.head.appendChild(style);
+        document.getElementById("outline").addEventListener("change", function (e) {
+          style.textContent = e.target.checked
+            ? ".stage input { outline: 1px solid red !important; outline-offset: 0 !important } .stage label { outline: 1px dashed blue }"
+            : "";
+        });
+        document.getElementById("dis").addEventListener("change", function (e) {
+          document.querySelectorAll(".stage input").forEach(function (i) {
+            i.disabled = e.target.checked;
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

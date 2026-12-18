@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>gcp-css: leak test</title>
+    <!--
+      Leak test for gcp-css.css.
+      This page has NO stylesheet and NO css rules on purpose: everything below is plain HTML with browser default styles.
+      The only styled thing is the fixed bar with the toggle button (inline style, so no css rule exists on the page).
+      The button adds / removes <link rel="stylesheet" href="https://stopsopa.github.io/gcp-css/gcp-css/gcp-css.css">.
+      Nothing below the bar has the gcp-css class, so nothing below the bar should change when the stylesheet is toggled.
+      Anything that does change is a leak.
+    -->
+  </head>
+  <body>
+    <div style="position: fixed; top: 10px; right: 10px; z-index: 2147483647">
+      <button class="gcp-css" id="toggle" type="button">toggle</button>
+      <output id="state" for="toggle">gcp-css.css: unloaded</output>
+    </div>
+
+    <header>
+      <h1>gcp-css leak test (h1)</h1>
+      <p>
+        Plain HTML, no css. Press <b>toggle</b> (fixed, top right) to load / unload
+        <code>https://stopsopa.github.io/gcp-css/gcp-css/gcp-css.css</code>. Nothing on this page except the toggle
+        button has the <code>gcp-css</code> class, so nothing except that button should change.
+      </p>
+      <p><a href="index.html">back to the demo</a></p>
+      <nav>
+        <ul>
+          <li><a href="#headings">Headings</a></li>
+          <li><a href="#text">Text</a></li>
+          <li><a href="#links">Links</a></li>
+          <li><a href="#lists">Lists</a></li>
+          <li><a href="#tables">Tables</a></li>
+          <li><a href="#forms">Forms</a></li>
+          <li><a href="#inputs">All input types</a></li>
+          <li><a href="#buttons">Buttons</a></li>
+          <li><a href="#interactive">Interactive</a></li>
+          <li><a href="#media">Media and embedded</a></li>
+          <li><a href="#sectioning">Sectioning</a></li>
+          <li><a href="#nested">Nested combinations</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <hr />
+
+      <section id="headings">
+        <h2>Headings</h2>
+        <h1>Heading h1</h1>
+        <h2>Heading h2</h2>
+        <h3>Heading h3</h3>
+        <h4>Heading h4</h4>
+        <h5>Heading h5</h5>
+        <h6>Heading h6</h6>
+        <hgroup>
+          <h3>Heading in hgroup</h3>
+          <p>Subtitle paragraph in hgroup</p>
+        </hgroup>
+        <h2>Heading with <a href="#headings">a link</a>, <code>code</code> and <small>small</small></h2>
+      </section>
+
+      <hr />
+
+      <section id="text">
+        <h2>Text</h2>
+        <p>
+          Paragraph. Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod. Lorem ipsum dolor sit amet
+          consectetur adipisicing elit. Quisquam, quod. Lorem ipsum dolor sit amet consectetur adipisicing elit.
+        </p>
+        <p>Second paragraph, right after the first one.</p>
+        <p>
+          <b>b bold</b>, <strong>strong</strong>, <i>i italic</i>, <em>em</em>, <u>u underline</u>, <s>s strike</s>,
+          <del>del</del>, <ins>ins</ins>, <mark>mark</mark>, <small>small</small>, <sub>sub</sub> text
+          <sup>sup</sup> text, <code>code</code>, <kbd>kbd</kbd>, <samp>samp</samp>, <var>var</var>, <q>q quote</q>,
+          <cite>cite</cite>, <dfn>dfn</dfn>, <abbr title="abbreviation">abbr</abbr>,
+          <time datetime="2026-12-09">time</time>, <data value="1">data</data>, <span>span</span>,
+          <bdo dir="rtl">bdo rtl</bdo>, <bdi>bdi</bdi>, <ruby>ruby<rp>(</rp><rt>rt</rt><rp>)</rp></ruby>, line<br />break,
+          long<wbr />word.
+        </p>
+        <blockquote cite="https://example.com">
+          <p>Blockquote with a paragraph inside.</p>
+          <footer>footer in blockquote, <cite>cite</cite></footer>
+        </blockquote>
+        <pre>
+pre: preformatted text
+    with    spaces
+        and indentation</pre>
+        <pre><code>pre &gt; code:
+function test() {
+  return "leak";
+}</code></pre>
+        <address>address: Some Street 1<br />Some City <a href="mailto:test@example.com">test@example.com</a></address>
+        <div>div with plain text</div>
+        <div><span>span in div</span></div>
+        <p hidden>hidden paragraph (should stay hidden)</p>
+        <p title="title attribute">Paragraph with title attribute</p>
+        <p contenteditable="true">Paragraph with contenteditable</p>
+        <p dir="rtl">Paragraph with dir rtl</p>
+      </section>
+
+      <hr />
+
+      <section id="links">
+        <h2>Links</h2>
+        <p><a href="#links">a href hash</a></p>
+        <p><a href="https://example.com">a href absolute</a></p>
+        <p><a href="https://example.com" target="_blank">a target _blank</a></p>
+        <p><a href="https://example.com" target="_blank" rel="noopener noreferrer">a target _blank with rel</a></p>
+        <p><a>a without href</a></p>
+        <p><a name="anchor">a with name</a></p>
+        <p><a href="#links" aria-disabled="true">a aria-disabled</a></p>
+        <p><a href="#links" role="button">a role button</a></p>
+        <p><a href="index.html" download>a download</a></p>
+        <p><a href="mailto:test@example.com">a mailto</a> <a href="tel:+123456789">a tel</a></p>
+        <p>
+          <a href="#links"><img alt="img in a" width="40" height="20" /></a>
+          <a href="#links"><button type="button">button in a</button></a>
+          <a href="#links"><strong>strong in a</strong></a>
+        </p>
+        <p>Text with <a href="#links">inline link</a> in the middle of a sentence.</p>
+      </section>
+
+      <hr />
+
+      <section id="lists">
+        <h2>Lists</h2>
+        <ul>
+          <li>ul li</li>
+          <li>
+            ul li with nested ul
+            <ul>
+              <li>nested li</li>
+              <li>
+                nested li
+                <ul>
+                  <li>third level li</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li><a href="#lists">link in li</a></li>
+        </ul>
+        <ol>
+          <li>ol li</li>
+          <li>
+            ol li with nested ol
+            <ol>
+              <li>nested li</li>
+              <li>nested li</li>
+            </ol>
+          </li>
+          <li>ol li</li>
+        </ol>
+        <ol type="a" start="3" reversed>
+          <li>ol type a start 3 reversed</li>
+          <li value="10">li value 10</li>
+          <li>li</li>
+        </ol>
+        <menu>
+          <li>menu li</li>
+          <li><button type="button">button in menu li</button></li>
+        </menu>
+        <dl>
+          <dt>dt term</dt>
+          <dd>dd description</dd>
+          <dt>dt term</dt>
+          <dd>dd description</dd>
+          <dd>dd second description</dd>
+        </dl>
+      </section>
+
+      <hr />
+
+      <section id="tables">
+        <h2>Tables</h2>
+        <table>
+          <caption>
+            table caption (no border attribute)
+          </caption>
+          <colgroup>
+            <col />
+            <col span="2" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>th</th>
+              <th>th</th>
+              <th>th</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">th row</th>
+              <td>td</td>
+              <td>td with <a href="#tables">link</a></td>
+            </tr>
+            <tr>
+              <td colspan="2">td colspan 2</td>
+              <td rowspan="2">td rowspan 2</td>
+            </tr>
+            <tr>
+              <td><input type="text" value="input in td" /></td>
+              <td><button type="button">button in td</button></td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td>tfoot td</td>
+              <td>tfoot td</td>
+              <td>tfoot td</td>
+            </tr>
+          </tfoot>
+        </table>
+        <br />
+        <table border="1" cellpadding="4" cellspacing="0">
+          <caption>
+            table border 1
+          </caption>
+          <tr>
+            <th>th</th>
+            <th>th</th>
+          </tr>
+          <tr>
+            <td>td</td>
+            <td>
+              <label><input type="checkbox" /> checkbox in td</label>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <select>
+                <option>select in td</option>
+              </select>
+            </td>
+            <td><textarea>textarea in td</textarea></td>
+          </tr>
+        </table>
+      </section>
+
+      <hr />
+
+      <section id="forms">
+        <h2>Forms</h2>
+
+        <h3>form &gt; label + input (label before, with for)</h3>
+        <form action="#forms" method="get">
+          <label for="f1-name">Name</label>
+          <input type="text" id="f1-name" name="name" />
+          <br />
+          <label for="f1-email">Email</label>
+          <input type="email" id="f1-email" name="email" placeholder="placeholder" />
+          <br />
+          <label for="f1-select">Select</label>
+          <select id="f1-select" name="select">
+            <option>one</option>
+            <option>two</option>
+          </select>
+          <br />
+          <label for="f1-textarea">Textarea</label>
+          <textarea id="f1-textarea" name="textarea"></textarea>
+          <br />
+          <input type="checkbox" id="f1-checkbox" name="checkbox" />
+          <label for="f1-checkbox">Checkbox with label after</label>
+          <br />
+          <input type="radio" id="f1-radio-a" name="radio" />
+          <label for="f1-radio-a">Radio a</label>
+          <input type="radio" id="f1-radio-b" name="radio" />
+          <label for="f1-radio-b">Radio b</label>
+          <br />
+          <button type="submit">submit</button>
+          <button type="reset">reset</button>
+          <button type="button">button</button>
+          <input type="submit" value="input submit" />
+          <input type="reset" value="input reset" />
+        </form>
+
+        <h3>form &gt; label wrapping the control</h3>
+        <form action="#forms">
+          <label>Name <input type="text" name="name" /></label>
+          <label
+            >Select
+            <select name="select">
+              <option>one</option>
+            </select></label
+          >
+          <label>Textarea <textarea name="textarea"></textarea></label>
+          <label><input type="checkbox" name="checkbox" /> Checkbox</label>
+          <label><input type="radio" name="radio" /> Radio a</label>
+          <label><input type="radio" name="radio" /> Radio b</label>
+          <button>button without type</button>
+        </form>
+
+        <h3>form &gt; div / p &gt; label + control</h3>
+        <form action="#forms">
+          <div>
+            <label for="f3-name">Name in div</label>
+            <input type="text" id="f3-name" />
+            <small>small helper text</small>
+          </div>
+          <div>
+            <label for="f3-required">Required in div</label>
+            <input type="text" id="f3-required" required />
+            <span>span helper text</span>
+          </div>
+          <p>
+            <label for="f3-p">Name in p</label>
+            <input type="text" id="f3-p" />
+          </p>
+          <div>
+            <label for="f3-invalid">aria-invalid in div</label>
+            <input type="text" id="f3-invalid" aria-invalid="true" aria-describedby="f3-invalid-msg" />
+            <div id="f3-invalid-msg" role="alert">error message div</div>
+          </div>
+          <div>
+            <input type="checkbox" id="f3-checkbox" />
+            <label for="f3-checkbox">Checkbox in div</label>
+          </div>
+          <div>
+            <button type="submit">submit in div</button>
+          </div>
+        </form>
+
+        <h3>fieldset + legend</h3>
+        <form action="#forms">
+          <fieldset>
+            <legend>legend</legend>
+            <label for="f4-name">Name</label>
+            <input type="text" id="f4-name" />
+            <p>Paragraph in fieldset</p>
+            <label><input type="checkbox" /> Checkbox</label>
+            <label><input type="radio" name="f4-radio" /> Radio a</label>
+            <label><input type="radio" name="f4-radio" checked /> Radio b</label>
+            <fieldset>
+              <legend>nested fieldset</legend>
+              <label
+                >Select
+                <select>
+                  <option>one</option>
+                </select></label
+              >
+              <button type="button">button</button>
+            </fieldset>
+          </fieldset>
+          <fieldset disabled>
+            <legend>fieldset disabled</legend>
+            <label>Name <input type="text" value="value" /></label>
+            <label><input type="checkbox" checked /> Checkbox</label>
+            <label><input type="radio" checked /> Radio</label>
+            <label
+              >Select
+              <select>
+                <option>one</option>
+              </select></label
+            >
+            <label>Textarea <textarea>text</textarea></label>
+            <button type="button">button</button>
+            <a href="#forms">link</a>
+          </fieldset>
+          <fieldset>
+            <label>fieldset without legend <input type="text" /></label>
+          </fieldset>
+        </form>
+
+        <h3>fieldset outside of form</h3>
+        <fieldset>
+          <legend>legend</legend>
+          <label>Name <input type="text" /></label>
+          <button type="button">button</button>
+        </fieldset>
+
+        <h3>Controls outside of form, without label</h3>
+        <input type="text" value="input" />
+        <select>
+          <option>select</option>
+        </select>
+        <textarea>textarea</textarea>
+        <input type="checkbox" />
+        <input type="radio" />
+        <button type="button">button</button>
+        <label>label alone</label>
+        <legend>legend alone</legend>
+
+        <h3>States of text input</h3>
+        <p><input type="text" value="value" /> value</p>
+        <p><input type="text" placeholder="placeholder" /> placeholder</p>
+        <p><input type="text" value="disabled" disabled /> disabled</p>
+        <p><input type="text" value="readonly" readonly /> readonly</p>
+        <p><input type="text" required /> required (empty)</p>
+        <p><input type="text" value="x" pattern="[0-9]+" /> invalid by pattern</p>
+        <p><input type="text" aria-invalid="true" value="aria-invalid" /> aria-invalid</p>
+        <p><input type="text" size="5" value="size 5" /> size 5</p>
+        <p><input type="text" list="datalist-1" /> with datalist</p>
+        <datalist id="datalist-1">
+          <option value="one"></option>
+          <option value="two"></option>
+        </datalist>
+        <p><input type="text" autofocus value="autofocus" /> autofocus</p>
+
+        <h3>select</h3>
+        <p>
+          <select>
+            <option>option</option>
+            <option selected>option selected</option>
+            <option disabled>option disabled</option>
+            <optgroup label="optgroup">
+              <option>option in optgroup</option>
+            </optgroup>
+            <optgroup label="optgroup disabled" disabled>
+              <option>option</option>
+            </optgroup>
+          </select>
+          select
+        </p>
+        <p>
+          <select disabled>
+            <option>disabled</option>
+          </select>
+          select disabled
+        </p>
+        <p>
+          <select required>
+            <option value="">required</option>
+            <option>one</option>
+          </select>
+          select required
+        </p>
+        <p>
+          <select multiple>
+            <option>one</option>
+            <option selected>two</option>
+            <option>three</option>
+            <optgroup label="optgroup">
+              <option>four</option>
+            </optgroup>
+          </select>
+          select multiple
+        </p>
+        <p>
+          <select size="3">
+            <option>one</option>
+            <option>two</option>
+            <option>three</option>
+            <option>four</option>
+          </select>
+          select size 3
+        </p>
+        <p>
+          <select aria-invalid="true">
+            <option>aria-invalid</option>
+          </select>
+          select aria-invalid
+        </p>
+
+        <h3>textarea</h3>
+        <p><textarea>textarea</textarea></p>
+        <p><textarea rows="4" cols="40">textarea rows 4 cols 40</textarea></p>
+        <p><textarea placeholder="placeholder"></textarea></p>
+        <p><textarea disabled>disabled</textarea></p>
+        <p><textarea readonly>readonly</textarea></p>
+        <p><textarea required></textarea> required</p>
+        <p><textarea aria-invalid="true">aria-invalid</textarea></p>
+
+        <h3>checkbox and radio</h3>
+        <p>
+          <input type="checkbox" /> unchecked <input type="checkbox" checked /> checked
+          <input type="checkbox" disabled /> disabled <input type="checkbox" checked disabled /> checked disabled
+          <input type="checkbox" id="indeterminate" /> indeterminate <input type="checkbox" required /> required
+          <input type="checkbox" aria-invalid="true" /> aria-invalid <input type="checkbox" role="switch" /> role switch
+        </p>
+        <p>
+          <input type="radio" name="r1" /> unchecked <input type="radio" name="r1" checked /> checked
+          <input type="radio" name="r2" disabled /> disabled <input type="radio" name="r2" checked disabled /> checked
+          disabled <input type="radio" name="r3" required /> required
+          <input type="radio" name="r4" aria-invalid="true" /> aria-invalid
+        </p>
+
+        <h3>output, progress, meter</h3>
+        <p><output>output</output></p>
+        <p><progress value="40" max="100">40%</progress> progress</p>
+        <p><progress></progress> progress indeterminate</p>
+        <p><meter value="0.6">60%</meter> meter</p>
+        <p><meter value="2" min="0" max="10" low="3" high="7" optimum="8">2</meter> meter low</p>
+      </section>
+
+      <hr />
+
+      <section id="inputs">
+        <h2>All input types</h2>
+        <form action="#inputs">
+          <p>
+            <label>text <input type="text" value="text" /></label>
+          </p>
+          <p>
+            <label>no type <input value="no type" /></label>
+          </p>
+          <p>
+            <label>password <input type="password" value="password" /></label>
+          </p>
+          <p>
+            <label>email <input type="email" value="test@example.com" /></label>
+          </p>
+          <p>
+            <label>url <input type="url" value="https://example.com" /></label>
+          </p>
+          <p>
+            <label>tel <input type="tel" value="+123456789" /></label>
+          </p>
+          <p>
+            <label>search <input type="search" value="search" /></label>
+          </p>
+          <p>
+            <label>number <input type="number" value="5" min="0" max="10" /></label>
+          </p>
+          <p>
+            <label>range <input type="range" min="0" max="100" value="30" /></label>
+          </p>
+          <p>
+            <label>date <input type="date" value="2026-12-09" /></label>
+          </p>
+          <p>
+            <label>time <input type="time" value="12:30" /></label>
+          </p>
+          <p>
+            <label>datetime-local <input type="datetime-local" value="2026-12-09T12:30" /></label>
+          </p>
+          <p>
+            <label>month <input type="month" value="2026-12" /></label>
+          </p>
+          <p>
+            <label>week <input type="week" value="2026-W50" /></label>
+          </p>
+          <p>
+            <label>color <input type="color" value="#679d2c" /></label>
+          </p>
+          <p>
+            <label>file <input type="file" /></label>
+          </p>
+          <p>
+            <label>file multiple <input type="file" multiple /></label>
+          </p>
+          <p>
+            <label>checkbox <input type="checkbox" /></label>
+          </p>
+          <p>
+            <label>radio <input type="radio" /></label>
+          </p>
+          <p>hidden <input type="hidden" value="hidden" /></p>
+          <p><input type="button" value="input type button" /></p>
+          <p><input type="submit" value="input type submit" /></p>
+          <p><input type="reset" value="input type reset" /></p>
+          <p><input type="image" alt="input type image" width="80" height="20" /></p>
+        </form>
+      </section>
+
+      <hr />
+
+      <section id="buttons">
+        <h2>Buttons</h2>
+        <p>
+          <button>button</button>
+          <button type="button">type button</button>
+          <button type="submit">type submit</button>
+          <button type="reset">type reset</button>
+          <button type="button" disabled>disabled</button>
+          <button type="button" aria-disabled="true">aria-disabled</button>
+          <button type="button" aria-pressed="true">aria-pressed</button>
+          <button type="button" class="secondary">class secondary (no gcp-css)</button>
+        </p>
+        <p>
+          <button type="button"><strong>strong</strong> in button</button>
+          <button type="button"><img alt="img" width="20" height="20" /> img in button</button>
+          <button type="button"><span>span in button</span></button>
+        </p>
+        <p>
+          <input type="button" value="input button" />
+          <input type="submit" value="input submit" />
+          <input type="reset" value="input reset" />
+          <input type="button" value="input button disabled" disabled />
+        </p>
+        <p>
+          <a href="#buttons" role="button">a role button</a>
+          <span role="button" tabindex="0">span role button</span>
+        </p>
+        <div role="button" tabindex="0">div role button</div>
+      </section>
+
+      <hr />
+
+      <section id="interactive">
+        <h2>Interactive</h2>
+        <details>
+          <summary>details summary (closed)</summary>
+          <p>Paragraph in details</p>
+        </details>
+        <details open>
+          <summary>details summary (open)</summary>
+          <p>Paragraph in details</p>
+          <label>Name <input type="text" /></label>
+          <button type="button">button</button>
+        </details>
+        <details name="group">
+          <summary>details with name (group)</summary>
+          <p>first</p>
+        </details>
+        <details name="group">
+          <summary>details with name (group)</summary>
+          <p>second</p>
+        </details>
+
+        <p>
+          <button type="button" onclick="document.getElementById('dialog-modal').showModal()">
+            open dialog (modal)
+          </button>
+          <button type="button" onclick="document.getElementById('dialog-non-modal').show()">
+            open dialog (non modal)
+          </button>
+          <button type="button" popovertarget="popover-1">open popover</button>
+        </p>
+        <dialog id="dialog-modal">
+          <h3>dialog (modal)</h3>
+          <p>Paragraph in dialog</p>
+          <form method="dialog">
+            <label>Name <input type="text" /></label>
+            <button>close</button>
+          </form>
+        </dialog>
+        <dialog id="dialog-non-modal">
+          <p>dialog (non modal)</p>
+          <form method="dialog">
+            <button>close</button>
+          </form>
+        </dialog>
+        <dialog open>
+          <p>dialog with open attribute</p>
+          <form method="dialog">
+            <button>close</button>
+          </form>
+        </dialog>
+        <div id="popover-1" popover>
+          <p>div with popover attribute</p>
+          <button type="button" popovertarget="popover-1" popovertargetaction="hide">close</button>
+        </div>
+        <br /><br /><br /><br />
+      </section>
+
+      <hr />
+
+      <section id="media">
+        <h2>Media and embedded</h2>
+        <p>
+          <img
+            alt="img"
+            width="120"
+            height="60"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Crect width='120' height='60' fill='%23679d2c'/%3E%3C/svg%3E"
+          />
+          img
+        </p>
+        <p><img alt="img without src" width="120" height="60" /></p>
+        <figure>
+          <img
+            alt="img in figure"
+            width="120"
+            height="60"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Crect width='120' height='60' fill='%23679d2c'/%3E%3C/svg%3E"
+          />
+          <figcaption>figcaption</figcaption>
+        </figure>
+        <picture>
+          <source
+            srcset="
+              data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Crect width='120' height='60' fill='%23999'/%3E%3C/svg%3E
+            "
+          />
+          <img alt="img in picture" width="120" height="60" />
+        </picture>
+        <p>
+          <svg width="120" height="60" viewBox="0 0 120 60">
+            <rect width="120" height="60" fill="none" stroke="currentColor" />
+            <circle cx="30" cy="30" r="20" />
+            <text x="60" y="35">svg</text>
+            <a href="#media"><text x="60" y="52">link</text></a>
+          </svg>
+          svg
+        </p>
+        <p><canvas width="120" height="60">canvas</canvas> canvas</p>
+        <p><audio controls></audio> audio</p>
+        <p><video controls width="240" height="120"></video> video</p>
+        <p><iframe srcdoc="&lt;p&gt;iframe srcdoc&lt;/p&gt;" width="240" height="60"></iframe> iframe</p>
+        <p><object width="120" height="30">object fallback</object> object</p>
+        <p><embed type="text/plain" width="120" height="30" /> embed</p>
+        <map name="map-1">
+          <area shape="rect" coords="0,0,60,60" href="#media" alt="area" />
+        </map>
+        <p><img usemap="#map-1" alt="img with usemap" width="120" height="60" /></p>
+        <p>
+          <math>
+            <mfrac><mi>a</mi><mi>b</mi></mfrac>
+          </math>
+          math
+        </p>
+      </section>
+
+      <hr />
+
+      <section id="sectioning">
+        <h2>Sectioning</h2>
+        <article>
+          <header>
+            <h3>article &gt; header &gt; h3</h3>
+            <p>Paragraph in article header</p>
+          </header>
+          <section>
+            <h4>article &gt; section &gt; h4</h4>
+            <p>Paragraph in section</p>
+          </section>
+          <aside>
+            <h4>article &gt; aside &gt; h4</h4>
+            <p>Paragraph in aside</p>
+          </aside>
+          <footer>
+            <p>Paragraph in article footer</p>
+          </footer>
+        </article>
+        <nav>
+          <a href="#sectioning">nav link</a> | <a href="#sectioning">nav link</a> | <a href="#sectioning">nav link</a>
+        </nav>
+        <aside>aside with plain text</aside>
+        <search>
+          <form action="#sectioning">
+            <label>search &gt; form <input type="search" /></label>
+            <button>search</button>
+          </form>
+        </search>
+        <template><p>template content (should not be visible)</p></template>
+        <noscript><p>noscript content</p></noscript>
+      </section>
+
+      <hr />
+
+      <section id="nested">
+        <h2>Nested combinations</h2>
+
+        <h3>Every control in: p, div, span, li, td, label, fieldset, details, blockquote</h3>
+
+        <p>
+          p: <a href="#nested">link</a> <input type="text" value="input" />
+          <select>
+            <option>select</option>
+          </select>
+          <textarea>textarea</textarea> <input type="checkbox" /> <input type="radio" />
+          <button type="button">button</button> <label>label</label>
+        </p>
+        <div>
+          div: <a href="#nested">link</a> <input type="text" value="input" />
+          <select>
+            <option>select</option>
+          </select>
+          <textarea>textarea</textarea> <input type="checkbox" /> <input type="radio" />
+          <button type="button">button</button> <label>label</label>
+          <h4>h4 in div</h4>
+          <p>p in div</p>
+        </div>
+        <span>
+          span: <a href="#nested">link</a> <input type="text" value="input" />
+          <select>
+            <option>select</option>
+          </select>
+          <textarea>textarea</textarea> <input type="checkbox" /> <input type="radio" />
+          <button type="button">button</button> <label>label</label>
+        </span>
+        <ul>
+          <li>
+            li: <a href="#nested">link</a> <input type="text" value="input" />
+            <select>
+              <option>select</option>
+            </select>
+            <textarea>textarea</textarea> <input type="checkbox" /> <input type="radio" />
+            <button type="button">button</button> <label>label</label>
+            <h4>h4 in li</h4>
+            <p>p in li</p>
+          </li>
+        </ul>
+        <table>
+          <tr>
+            <td>
+              td: <a href="#nested">link</a> <input type="text" value="input" />
+              <select>
+                <option>select</option>
+              </select>
+              <textarea>textarea</textarea> <input type="checkbox" /> <input type="radio" />
+              <button type="button">button</button> <label>label</label>
+              <h4>h4 in td</h4>
+              <p>p in td</p>
+            </td>
+          </tr>
+        </table>
+        <label>
+          label: <a href="#nested">link</a> <input type="text" value="input" />
+          <select>
+            <option>select</option>
+          </select>
+          <textarea>textarea</textarea> <input type="checkbox" /> <input type="radio" />
+          <button type="button">button</button>
+        </label>
+        <fieldset>
+          <legend>fieldset: <a href="#nested">link in legend</a></legend>
+          <a href="#nested">link</a> <input type="text" value="input" />
+          <select>
+            <option>select</option>
+          </select>
+          <textarea>textarea</textarea> <input type="checkbox" /> <input type="radio" />
+          <button type="button">button</button> <label>label</label>
+          <h4>h4 in fieldset</h4>
+          <p>p in fieldset</p>
+          <ul>
+            <li>li in fieldset</li>
+          </ul>
+          <pre>pre in fieldset</pre>
+          <table border="1">
+            <tr>
+              <td>table in fieldset</td>
+            </tr>
+          </table>
+        </fieldset>
+        <details open>
+          <summary>
+            details: <a href="#nested">link in summary</a> <button type="button">button in summary</button>
+          </summary>
+          <a href="#nested">link</a> <input type="text" value="input" />
+          <select>
+            <option>select</option>
+          </select>
+          <textarea>textarea</textarea> <input type="checkbox" /> <input type="radio" />
+          <button type="button">button</button> <label>label</label>
+          <h4>h4 in details</h4>
+          <p>p in details</p>
+        </details>
+        <blockquote>
+          blockquote: <a href="#nested">link</a> <input type="text" value="input" />
+          <select>
+            <option>select</option>
+          </select>
+          <textarea>textarea</textarea> <input type="checkbox" /> <input type="radio" />
+          <button type="button">button</button> <label>label</label>
+          <h4>h4 in blockquote</h4>
+          <p>p in blockquote</p>
+        </blockquote>
+
+        <h3>form &gt; table &gt; label + control</h3>
+        <form action="#nested">
+          <table>
+            <tr>
+              <td><label for="n-name">Name</label></td>
+              <td><input type="text" id="n-name" /></td>
+            </tr>
+            <tr>
+              <td><label for="n-select">Select</label></td>
+              <td>
+                <select id="n-select">
+                  <option>one</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td></td>
+              <td><button type="submit">submit</button></td>
+            </tr>
+          </table>
+        </form>
+
+        <h3>form &gt; ul &gt; li &gt; label + control</h3>
+        <form action="#nested">
+          <ul>
+            <li>
+              <label>Name <input type="text" /></label>
+            </li>
+            <li>
+              <label><input type="checkbox" /> Checkbox</label>
+            </li>
+            <li>
+              <label><input type="radio" name="n-radio" /> Radio</label>
+            </li>
+            <li><button type="submit">submit</button></li>
+          </ul>
+        </form>
+
+        <h3>form &gt; fieldset &gt; div &gt; label + control + small</h3>
+        <form action="#nested">
+          <fieldset>
+            <legend>legend</legend>
+            <div>
+              <label for="n2-name">Name</label>
+              <input type="text" id="n2-name" required />
+              <small>helper</small>
+            </div>
+            <div>
+              <label for="n2-textarea">Textarea</label>
+              <textarea id="n2-textarea"></textarea>
+              <small>helper</small>
+            </div>
+            <div>
+              <label><input type="checkbox" /> Checkbox</label>
+              <label><input type="checkbox" /> Checkbox</label>
+            </div>
+            <div>
+              <button type="submit">submit</button>
+              <a href="#nested">cancel link</a>
+            </div>
+          </fieldset>
+        </form>
+
+        <h3>Headings directly followed by everything</h3>
+        <h2>h2</h2>
+        <p>p after h2</p>
+        <h2>h2</h2>
+        <h3>h3 after h2</h3>
+        <ul>
+          <li>ul after h3</li>
+        </ul>
+        <h4>h4</h4>
+        <pre>pre after h4</pre>
+        <h5>h5</h5>
+        <form action="#nested">
+          <label>form after h5 <input type="text" /></label>
+        </form>
+        <h6>h6</h6>
+        <fieldset><legend>fieldset after h6</legend></fieldset>
+      </section>
+    </main>
+
+    <footer>
+      <hr />
+      <p>footer: end of the leak test. <a href="#toggle">link in footer</a></p>
+    </footer>
+
+    <script>
+      (function () {
+        var href = "https://stopsopa.github.io/gcp-css/gcp-css/gcp-css.css";
+        var button = document.getElementById("toggle");
+        var state = document.getElementById("state");
+        var link = null;
+
+        document.getElementById("indeterminate").indeterminate = true;
+
+        button.addEventListener("click", function () {
+          if (link) {
+            link.remove();
+            link = null;
+            state.textContent = "gcp-css.css: unloaded";
+            return;
+          }
+          link = document.createElement("link");
+          link.rel = "stylesheet";
+          link.href = href;
+          document.head.appendChild(link);
+          state.textContent = "gcp-css.css: loaded";
+        });
+      })();
+    </script>
+  </body>
+</html>
