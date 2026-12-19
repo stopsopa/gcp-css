@@ -10,6 +10,21 @@
     <title>gcp-css</title>
     <link rel="stylesheet" href="gcp-css/gcp-css.css" />
     <script src="https://stopsopa.github.io/alert-webcomponent/alert-box.js"></script>
+    <!--
+      composite-select (F-REGIONS in the form): skill "composite-select-vanilla", https://stopsopa.github.io/select-component/
+      Not part of gcp-css: it is here to show a third party component living inside a gcp-css form.
+      popover/popover.css is downloaded from https://github.com/stopsopa/popover (it places the dropdown).
+      The behaviour (what a pick means) is in index-select.js, loaded at the end of <body>.
+    -->
+    <link rel="stylesheet" href="popover/popover.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/composite-select@latest/composition/selected-section/SelectedSectionManager.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/composite-select@latest/composition/options-section/OptionsSectionManager.css"
+    />
     <script
       src="https://cdn.jsdelivr.net/gh/MarketingPipeline/GitHub-Ribbon-Web-Component/dist/github-ribbon-wc.min.js"
       defer
@@ -86,6 +101,11 @@
       }
       .layout-right form {
         flex: none;
+      }
+      /* F-REGIONS: the same distance to the next field as the gcp-css wrappers have */
+      .layout-right composite-select {
+        display: block;
+        margin-bottom: var(--gcp-css-field-gap);
       }
 
       /* -------------------------------------------------------------
@@ -281,6 +301,21 @@
                 <div class="helper-text" id="type-helper">Select the primary resource type for your project</div>
               </div>
 
+              <!--
+                composite-select: multi-select, a pick toggles the item (index-select.js).
+                class="no-gcp-css": the component has its own look, without it gcp-css would style
+                the buttons and inputs it renders inside.
+              -->
+              <composite-select
+                id="regions"
+                class="no-gcp-css"
+                data-testid="regions-select"
+                selected-label="Regions"
+                options-show-filter="false"
+                options-show-footer="false"
+                container-position="bottom"
+              ></composite-select>
+
               <!-- Field 5 -->
               <div class="gcp-css input-wrapper" id="password-wrapper">
                 <input
@@ -387,5 +422,6 @@
       Loaded as native browser ES module. The library (gcp-css/gcp-css.css) itself needs no javascript.
     -->
     <script type="module" src="index.js"></script>
+    <script type="module" src="index-select.js"></script>
   </body>
 </html>
