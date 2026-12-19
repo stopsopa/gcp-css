@@ -52,11 +52,15 @@
          <button type="button">Week</button>
          <button type="button">Month</button>
        </div>
+         <div class="helper-text">Helper</div>                     <- optional, after the buttons
+         <div class="error">Error message</div>                    <- optional, after the buttons
+       </div>
        - only buttons / <a class="gcp-css"> directly inside, primary or class="secondary" (secondary gets an outline)
-       - the group is inline, like a single button: text and other buttons can stand next to it
+       - without helper-text / error the group is inline, like a single button: text and other buttons
+         can stand next to it. With one of them it is a block, like the other wrappers.
 
    STATES
-     error    - add data-error attribute to the wrapper (input-wrapper, option-row: each row has its own),
+     error    - add data-error attribute to the wrapper (input-wrapper, button-group, option-row: each row has its own),
                 or let the browser do it: native validation (required, type="email", pattern...)
                 triggers the same look through :user-invalid
                 checkbox / radio without a row: aria-invalid="true" on the control, or data-error on any parent
@@ -284,18 +288,19 @@
       > :is(input, button, a.gcp-css) {
         border-radius: 0;
 
-        &:first-child {
+        /* first / last BUTTON of the group, not first / last child: helper-text and error may follow the buttons */
+        &:nth-child(1 of :is(input, button, a.gcp-css)) {
           border-top-left-radius: 4px;
           border-bottom-left-radius: 4px;
         }
 
-        &:last-child {
+        &:nth-last-child(1 of :is(input, button, a.gcp-css)) {
           border-top-right-radius: 4px;
           border-bottom-right-radius: 4px;
         }
 
         /* primary buttons: 1px of the background between them is the separator */
-        & + * {
+        & + :is(input, button, a.gcp-css) {
           margin-left: 1px;
         }
 
@@ -315,6 +320,43 @@
           }
         }
       }
+
+      /*
+        with helper-text / error the group is a form field: a block with the buttons in the first line,
+        the texts below (each in its own line) and the same distance to the next field as other wrappers
+      */
+      &:has(> .helper-text, > .error) {
+        display: flex;
+        flex-wrap: wrap;
+        margin-bottom: var(--gcp-css-field-gap);
+      }
+
+      > .helper-text,
+      > .error {
+        flex-basis: 100%;
+      }
+
+      /* error state: data-error on the group OR native validation of a control inside */
+      &:is([data-error], :has(:user-invalid)) > :is(input, button, a.gcp-css) {
+        background-color: var(--gcp-css-error);
+
+        &:is(.secondary, .white) {
+          background-color: transparent;
+          color: var(--gcp-css-error);
+          border-color: var(--gcp-css-error);
+          /* red outline on top of a neighbour which is not in the error look (disabled...) */
+          position: relative;
+        }
+
+        &:focus-visible {
+          outline-color: var(--gcp-css-error);
+        }
+      }
+
+      /* every button disabled = the whole field is disabled: its helper text is dimmed too */
+      &:has(> :disabled):not(:has(> :is(input, button):enabled)) > .helper-text {
+        opacity: 0.6;
+      }
     }
 
     /* -------------------------------------------------------------
@@ -331,7 +373,7 @@
     }
 
     /* .checkbox-wrapper, .radio-wrapper: markup from before OPTION ROW, kept here so its .error stays hidden */
-    &:is(.input-wrapper, .checkbox-wrapper, .radio-wrapper) > .error,
+    &:is(.input-wrapper, .button-group, .checkbox-wrapper, .radio-wrapper) > .error,
     &.option-row .error {
       display: none; /* shown only in the error state - see below */
       align-items: center;
@@ -354,7 +396,8 @@
     }
 
     /* error state: data-error attribute on the wrapper OR native browser validation */
-    &:is(.input-wrapper, .checkbox-wrapper, .radio-wrapper):is([data-error], :has(:user-invalid)) > .error,
+    &:is(.input-wrapper, .button-group, .checkbox-wrapper, .radio-wrapper):is([data-error], :has(:user-invalid))
+      > .error,
     &.option-row:is([data-error], :has(:user-invalid)) .error {
       display: flex;
     }

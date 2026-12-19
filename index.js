@@ -3,8 +3,8 @@
  * Transpiled with transpile.ts, see transpile.ignore
  * =================
  */
-const WRAPPERS = ".layout-right :is(.input-wrapper, .option-row)";
-const CONTROLS = "input, select, textarea";
+const WRAPPERS = ".layout-right :is(.input-wrapper, .option-row, .button-group)";
+const CONTROLS = "input, select, textarea, button";
 const formEl = document.querySelector(".layout-right form");
 const sourceEl = document.querySelector("#source");
 const rangeEl = document.querySelector("#range");

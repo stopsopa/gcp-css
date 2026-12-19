@@ -223,6 +223,21 @@ Buttons stuck together side by side (segmented look): wrap them in `button-group
 - Directly inside: only `<button>`, `<input type="submit|button|reset">` or `<a class="gcp-css">`. No other elements, no wrappers.
 - Primary buttons are separated by a 1px gap. `class="secondary"` buttons get an outline in a group, so each button is visible. Both kinds can be mixed.
 - The group is inline, like a single button: another button or text can stand next to it.
+- As a form field: add `helper-text` and / or `error` after the buttons, inside the group. The group is then a block,
+  with the texts under the buttons and the usual space below.
+
+  ```html
+  <div class="button-group">
+    <button type="button" class="secondary">Low</button>
+    <button type="button" class="secondary">Medium</button>
+    <button type="button" class="secondary">High</button>
+    <div class="helper-text">Priority of the project.</div>
+    <div class="error">Pick a priority.</div>
+  </div>
+  ```
+
+- Error: `data-error` on the group shows `.error` and turns the buttons red (outline and text of secondary, background of primary).
+- Disabled: native `disabled` on the buttons. When every button is disabled the helper text is dimmed too.
 - It is only the look. Which button is "active" is up to the page (for example primary for the active one, `secondary` for the rest).
 
 ### Text and links
@@ -238,7 +253,7 @@ its own. Do not use it as a title of a single input, textarea or select: those a
 
 | State            | How to set it                                                                                                                                                        |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Error            | `data-error` attribute on the wrapper (`input-wrapper`, `option-row`). Checkbox / radio without a row: `aria-invalid="true"` on the control                          |
+| Error            | `data-error` attribute on the wrapper (`input-wrapper`, `option-row`, `button-group`). Checkbox / radio without a row: `aria-invalid="true"` on the control          |
 | Error, automatic | native validation: `required`, `type="email"`, `pattern`, `min`... The browser applies the same look after the user has interacted with the field or tried to submit |
 | Disabled         | native `disabled` attribute on the control or button                                                                                                                 |
 | Hide helper      | `hide-helper` class on the wrapper or any parent                                                                                                                     |

@@ -409,7 +409,27 @@
                 <button type="button" class="secondary" data-testid="group-secondary-right" disabled>Right</button>
               </div>
 
-              <p class="gcp-css"><br />Mixed, with a link, next to a regular button (the group is inline):</p>
+              <!--
+                helper-text / error after the buttons: the group becomes a form field (a block).
+                It reacts to the controls on the left like the other wrappers: data-error on the group,
+                disabled on its buttons, hide-helper.
+              -->
+              <p class="gcp-css"><br />With helper text and error message, as a form field:</p>
+              <div class="button-group" id="group-field">
+                <button type="button" class="secondary" data-testid="group-field-low">Low</button>
+                <button type="button" class="secondary" data-testid="group-field-medium">Medium</button>
+                <button type="button" class="secondary" data-testid="group-field-high">High</button>
+                <div class="helper-text" id="group-field-helper">Priority of the project.</div>
+                <div class="error" id="group-field-error">Pick a priority.</div>
+              </div>
+              <div class="button-group" id="group-field-primary">
+                <button type="button" data-testid="group-field-primary-on">On</button>
+                <button type="button" data-testid="group-field-primary-off">Off</button>
+                <div class="helper-text" id="group-field-primary-helper">The same with primary buttons.</div>
+                <div class="error" id="group-field-primary-error">Not available right now.</div>
+              </div>
+
+              <p class="gcp-css">Mixed, with a link, next to a regular button (the group is inline):</p>
               <div class="button-group" id="group-mixed">
                 <input type="submit" value="Save" data-testid="group-mixed-save" />
                 <a href="#" class="gcp-css secondary" data-testid="group-mixed-draft">Save as draft</a>
