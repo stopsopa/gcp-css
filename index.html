@@ -180,6 +180,18 @@
         color: #5f6368;
         cursor: pointer;
       }
+      /* button scale: the slider right above its copyable code */
+      .scale-range {
+        margin-bottom: 6px;
+      }
+      .scale-code {
+        box-sizing: border-box;
+        width: 100%;
+        margin-bottom: 24px;
+        font:
+          12px ui-monospace,
+          monospace;
+      }
       @media print {
         github-ribbon {
           display: none;
@@ -226,6 +238,21 @@
               HTML source from following it. This way you can reach the highlighted code and select it.
             </alert-box>
             <p><a href="compare.html">compare: native vs gcp-css checkbox and radio</a></p>
+            <p><a href="compare-buttons.html">compare: native vs gcp-css buttons and links</a></p>
+
+            <!-- size of the "Small buttons" of the form live: script at the end of <body> -->
+            <div class="section-heading">Small buttons scale</div>
+            <input
+              type="range"
+              id="button-scale"
+              min="0.5"
+              max="1.5"
+              step="0.05"
+              value="0.8"
+              class="range-input scale-range"
+              data-testid="button-scale"
+            />
+            <input type="text" id="button-scale-code" class="scale-code" readonly data-testid="button-scale-code" />
           </div>
           <!-- RIGHT COLUMN (Form Components) -->
           <div class="layout-right">
@@ -489,6 +516,54 @@
                 </button>
               </div>
 
+              <!--
+                SIZE: class="gcp-small" on a button, a group or any parent = everything inside smaller.
+                One variable does it: --gcp-css-button-scale (gcp-small = 0.8), any other value works too.
+              -->
+              <h2 class="gcp-css">Small buttons</h2>
+              <div class="gcp-small" id="small-buttons">
+                <!-- each row is a field: input-wrapper, the buttons in one div, helper-text under them -->
+                <div class="gcp-css input-wrapper" id="small-row-single">
+                  <div>
+                    <button type="button" data-testid="small-primary">Save</button>
+                    <button type="button" class="secondary" data-testid="small-secondary">Cancel</button>
+                    <button type="button" class="gcp-error" data-testid="small-error">Delete</button>
+                    <input type="submit" value="Submit" data-testid="small-submit" />
+                    <a href="#" class="gcp-css" target="_blank" data-testid="small-external">External</a>
+                    <button type="button" data-testid="small-icon-right">
+                      Options <span class="gcp-icon" data-icon="caret-down"></span>
+                    </button>
+                    <button type="button" class="secondary" data-testid="small-icon-left">
+                      <span class="gcp-icon" data-icon="github"></span> GitHub
+                    </button>
+                    <button type="button" aria-label="GitHub" data-testid="small-icon-only">
+                      <span class="gcp-icon" data-icon="github"></span>
+                    </button>
+                  </div>
+                  <div class="helper-text" id="small-row-single-helper">Small single buttons</div>
+                </div>
+                <div class="gcp-css input-wrapper" id="small-row-groups">
+                  <div>
+                    <div class="button-group" id="small-group">
+                      <button type="button" data-testid="small-group-save">Save</button>
+                      <button type="button" aria-label="More save options" data-testid="small-group-more">
+                        <span class="gcp-icon" data-icon="caret-down"></span>
+                      </button>
+                    </div>
+                    <div class="button-group" id="small-group-secondary">
+                      <button type="button" class="secondary" data-testid="small-group-low">Low</button>
+                      <button type="button" class="secondary" data-testid="small-group-medium">Medium</button>
+                      <button type="button" class="secondary" data-testid="small-group-high">High</button>
+                    </div>
+                  </div>
+                  <div class="helper-text" id="small-row-groups-helper">Small button groups</div>
+                </div>
+              </div>
+              <p class="gcp-css" style="--gcp-css-button-scale: 1.25">
+                <br />Any size, the variable directly (style="--gcp-css-button-scale: 1.25"):
+                <button type="button" data-testid="scale-125">Bigger</button>
+              </p>
+
               <p class="gcp-css">Mixed, with a link, next to a regular button (the group is inline):</p>
               <div class="button-group" id="group-mixed">
                 <input type="submit" value="Save" data-testid="group-mixed-save" />
@@ -530,5 +605,31 @@
     -->
     <script type="module" src="index.js"></script>
     <script type="module" src="index-select.js"></script>
+    <!--
+      Small buttons scale slider of the left column: sets --gcp-css-button-scale inline on #small-buttons
+      (the div with class="gcp-small" in the form: inline style wins over the 0.8 of the class), so only the
+      small buttons change, the other buttons stay as they are. The HTML source panel shows the style too,
+      the text field next to the slider shows the attribute ready to copy.
+      Not set at all until the slider is moved: gcp-small as it is (0.8).
+    -->
+    <script type="module">
+      const scale = document.getElementById("button-scale");
+      const code = document.getElementById("button-scale-code");
+      const small = document.getElementById("small-buttons");
+
+      const show = () => {
+        code.value = `style="--gcp-css-button-scale: ${scale.value}"`;
+      };
+
+      scale.addEventListener("input", () => {
+        small.style.setProperty("--gcp-css-button-scale", scale.value);
+        show();
+      });
+
+      // click selects everything: ready for Cmd+C
+      code.addEventListener("focus", () => code.select());
+
+      show();
+    </script>
   </body>
 </html>

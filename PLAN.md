@@ -26,16 +26,16 @@ Today both things are one block (`&:is(.checkbox-wrapper, .radio-wrapper)`, bann
 
 Selector: `input:is([type="checkbox"], [type="radio"])` inside the scope. No rule for `label`, no rule for the parent.
 
-| Property                                      | Value                                                      | Reason                                                             |
-| --------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------ |
-| `display`                                     | `inline-block`                                             | same as native (today: `grid`, which makes it a block-level box)   |
-| tick / dot                                    | `::before`, `position: absolute; inset: 0; margin: auto`   | control has no in-flow content, so only `vertical-align` places it |
-| `margin`                                      | `0 3px 0 4px`                                              | native has a side margin too: `<input> text` must not stick        |
-| `vertical-align`                              | `-3px`                                                     | centers the 18px box on a 16px line (today: `top: 2px`)            |
-| `cursor`                                      | not set                                                    | native has none; moves to the layout                               |
-| size, border, colours, transition, focus ring | unchanged                                                  | the look stays                                                     |
-| `:disabled`                                   | `opacity: 0.6` on the control only                         | label is not ours to style here                                    |
-| error                                         | `:user-invalid`, `[aria-invalid="true"]`, `[data-error] *` | works without a wrapper                                            |
+| Property                                      | Value                                                      | Reason                                                                                                       |
+| --------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `display`                                     | `inline-block`                                             | same as native (today: `grid`, which makes it a block-level box)                                             |
+| tick / dot                                    | `::before`, `position: absolute; inset: 0; margin: auto`   | control has no in-flow content, so only `vertical-align` places it                                           |
+| `margin`                                      | `1px 3px 0 4px`                                            | native has a side margin too: `<input> text` must not stick. Top 1px: line as tall as with native (Chromium) |
+| `vertical-align`                              | `-3px`                                                     | centers the 18px box on a 16px line (today: `top: 2px`)                                                      |
+| `cursor`                                      | not set                                                    | native has none; moves to the layout                                                                         |
+| size, border, colours, transition, focus ring | unchanged                                                  | the look stays                                                                                               |
+| `:disabled`                                   | `opacity: 0.6` on the control only                         | label is not ours to style here                                                                              |
+| error                                         | `:user-invalid`, `[aria-invalid="true"]`, `[data-error] *` | works without a wrapper                                                                                      |
 
 Removed from the look: `display: grid; place-content: center`, `top: 2px`, `cursor: pointer`, `margin-top: 12px` of next options, every `label` rule.
 

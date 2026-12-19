@@ -11,7 +11,7 @@
  *
  * How to run (never "npx playwright test" directly: playwright.sh makes sure the pages are served):
  *
- *   # this file, all browsers (chromium, firefox, webkit)
+ *   # this file, all browsers of playwright.config.ts (now: chromium only)
  *
  *   NODE_OPTIONS="" /bin/bash playwright.sh tests/position-level2.spec.ts
  *

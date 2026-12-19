@@ -20,7 +20,7 @@
 #
 # Usage (from any directory, docker has to be running):
 #   /bin/bash playwright-docker.sh                       # all tests, all browsers
-#   /bin/bash playwright-docker.sh --project webkit      # arguments go to "playwright test"
+#   /bin/bash playwright-docker.sh --project chromium    # arguments go to "playwright test"
 #
 # Report lands in the repository (playwright-report/, test-results/), the same as in a local run.
 #

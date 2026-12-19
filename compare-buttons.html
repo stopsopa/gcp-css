@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>gcp-css: native vs gcp-css buttons and links</title>
+    <link rel="stylesheet" href="gcp-css/gcp-css.css" />
+    <link rel="stylesheet" href="gcp-css/gcp-css-icons.css" />
+    <script
+      type="module"
+      src="https://stopsopa.github.io/ace-editor-webcomponent/ace-web-component.js"
+      data-main-ace="https://cdnjs.cloudflare.com/ajax/libs/ace/1.43.3/ace.min.js"
+    ></script>
+    <!--
+      Compare page for buttons: the twin of compare.html (checkbox / radio), the same idea and structure.
+      Documentation: CONTEXT.md, section "compare-buttons.html".
+
+      Every case is written ONCE in a <template data-case> below and rendered 3 times by the script at the bottom:
+        1. native          - the markup with every "gcp-css" class removed (also from <a class="gcp-css">),
+                             inside a plain <div>: browser defaults, links are plain links
+        2. gcp-css         - the same markup inside <div class="gcp-css">, nothing else changed
+        3. gcp-css, alone  - like 2, but every .button-group is unwrapped: its buttons stand alone, one after another.
+                             The promise: a button in a group behaves like the same button alone (height, font,
+                             text position, states, clicks, focus). Only the corners, the borders between and the
+                             spaces between them may differ. Columns 2 and 3 side by side show it.
+      ids / for / name get a suffix per column, so the copies never interfere with each other.
+      The page style below is NOT gcp-css and is only the layout of the comparison.
+
+      Under each column a log: size of every button (width x height) and the last click / focus.
+      Every stage has data-testid="case-<n>-native" / "case-<n>-gcp" / "case-<n>-alone" (for future tests).
+
+      Links: gcp-css gives <a class="gcp-css"> the LOOK of a button only. Keyboard stays the one of a link:
+      Enter activates it, Space does not (Space scrolls the page). css can't change that, the log shows it.
+    -->
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 0;
+        padding: 16px 24px 80px;
+        color: #202124;
+      }
+      h1 {
+        font-size: 22px;
+      }
+      .case {
+        margin: 28px 0;
+        border-top: 2px solid #dadce0;
+        padding-top: 10px;
+      }
+      .case h3 {
+        margin: 0 0 4px;
+        font-size: 16px;
+      }
+      .case .note {
+        margin: 0 0 8px;
+        font-size: 13px;
+        color: #5f6368;
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .col {
+        border: 1px solid #dadce0;
+        border-radius: 4px;
+        padding: 8px 12px 12px;
+        min-width: 0;
+      }
+      .col > .title {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #5f6368;
+        margin-bottom: 8px;
+      }
+      .col .stage {
+        min-height: 40px;
+      }
+      .col output {
+        display: block;
+        margin-top: 8px;
+        padding-top: 6px;
+        border-top: 1px dashed #dadce0;
+        font:
+          11px/1.4 ui-monospace,
+          monospace;
+        color: #5f6368;
+        white-space: pre-wrap;
+      }
+      ace-editor {
+        display: block;
+        margin-top: 8px;
+      }
+      .bar {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: #fff;
+        padding: 6px 0;
+        border-bottom: 1px solid #dadce0;
+        font-size: 13px;
+
+        label + label {
+          margin-left: 16px;
+        }
+
+        /* the scale slider: second line of the bar */
+        .scale {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          margin-top: 6px;
+
+          code,
+          input[type="text"] {
+            font:
+              12px ui-monospace,
+              monospace;
+          }
+        }
+      }
+      .narrow .col {
+        max-width: 220px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Native vs gcp-css: buttons and links</h1>
+    <p>
+      <a href="index.html">back to the demo</a> |
+      <a href="compare.html">compare: checkbox and radio</a>
+    </p>
+    <div class="bar">
+      <label><input type="checkbox" id="outline" data-testid="bar-outline" /> outline buttons and links</label>
+      <label
+        ><input type="checkbox" id="dis" data-testid="bar-disabled" /> disable everything (<code>disabled</code>, links:
+        <code>aria-disabled="true"</code>)</label
+      >
+      <label><input type="checkbox" id="small" data-testid="bar-small" /> <code>gcp-small</code> on every stage</label>
+      <label><input type="checkbox" id="err" data-testid="bar-error" /> <code>gcp-error</code> on every button</label>
+      <div class="scale">
+        <label for="scale">--gcp-css-button-scale</label>
+        <input type="range" id="scale" min="0.5" max="2" step="0.05" value="1" data-testid="bar-scale" />
+        <input type="text" id="scale-code" readonly size="36" data-testid="bar-scale-code" />
+        <button type="button" id="scale-reset" data-testid="bar-scale-reset">reset</button>
+      </div>
+    </div>
+    <p>
+      Left: native. Middle: the same markup under <code>gcp-css</code>. Right: the same, every
+      <code>button-group</code> unwrapped (each button alone): a grouped button must be the same as the single one.
+      Hover, click, use Tab, Enter and Space: the line under each column logs sizes and what happened.
+    </p>
+
+    <div id="cases"></div>
+
+    <!-- ===================== CASES ===================== -->
+
+    <template data-case data-title="1. Primary button" data-note="The default look.">
+      <button type="button">Save</button>
+    </template>
+
+    <template data-case data-title="2. Secondary button">
+      <button type="button" class="secondary">Cancel</button>
+    </template>
+
+    <template
+      data-case
+      data-title="3. Input buttons: submit, button, reset"
+      data-note="Not in a form: they do nothing."
+    >
+      <input type="submit" value="Submit" />
+      <input type="button" value="Button" />
+      <input type="reset" value="Reset" />
+    </template>
+
+    <template
+      data-case
+      data-title="4. Links as buttons"
+      data-note="class gcp-css on the a: looks like a button. Keyboard: Enter works, Space doesn't (a link)."
+    >
+      <a href="#link-a" class="gcp-css">Link button</a>
+      <a href="#link-b" class="gcp-css secondary">Secondary link</a>
+    </template>
+
+    <template
+      data-case
+      data-title="5. Link button opening a new tab"
+      data-note="target=_blank adds the 'opens in new tab' icon. Opening is prevented on this page, only logged."
+    >
+      <a href="#ext" class="gcp-css" target="_blank">External</a>
+      <a href="#ext2" class="gcp-css secondary" target="_blank">External secondary</a>
+    </template>
+
+    <template data-case data-title="6. Disabled" data-note="Link: no disabled attribute, aria-disabled + no href.">
+      <button type="button" disabled>Disabled</button>
+      <button type="button" class="secondary" disabled>Disabled secondary</button>
+      <a class="gcp-css" aria-disabled="true">Disabled link</a>
+    </template>
+
+    <template data-case data-title="7. Error look of one button: gcp-error">
+      <button type="button" class="gcp-error">Delete</button>
+      <button type="button" class="secondary gcp-error">Discard</button>
+      <a href="#err" class="gcp-css secondary gcp-error">Error link</a>
+    </template>
+
+    <template data-case data-title="8. Icons: right, left, icon only">
+      <button type="button">Options <span class="gcp-icon" data-icon="caret-down"></span></button>
+      <button type="button" class="secondary"><span class="gcp-icon" data-icon="github"></span> GitHub</button>
+      <button type="button" aria-label="GitHub"><span class="gcp-icon" data-icon="github"></span></button>
+      <a href="#icon" class="gcp-css secondary" aria-label="GitHub"
+        ><span class="gcp-icon" data-icon="github"></span
+      ></a>
+    </template>
+
+    <template data-case data-title="9. Group of primary buttons">
+      <div class="button-group">
+        <button type="button">Day</button>
+        <button type="button">Week</button>
+        <button type="button">Month</button>
+      </div>
+    </template>
+
+    <template data-case data-title="10. Group of secondary buttons">
+      <div class="button-group">
+        <button type="button" class="secondary">Left</button>
+        <button type="button" class="secondary">Center</button>
+        <button type="button" class="secondary">Right</button>
+      </div>
+    </template>
+
+    <template
+      data-case
+      data-title="11. Mixed group: input, link, button, primary and secondary"
+      data-note="Primary next to secondary: no gap, the outline is the separator."
+    >
+      <div class="button-group">
+        <input type="submit" value="Save" />
+        <a href="#draft" class="gcp-css secondary">Save as draft</a>
+        <button type="button" class="secondary">More</button>
+      </div>
+    </template>
+
+    <template data-case data-title="12. Group with one button in error (gcp-error)">
+      <div class="button-group">
+        <button type="button">A</button>
+        <button type="button" class="gcp-error">B</button>
+        <button type="button">C</button>
+      </div>
+      <div class="button-group">
+        <button type="button" class="secondary">A</button>
+        <button type="button" class="secondary gcp-error">B</button>
+        <button type="button" class="secondary">C</button>
+      </div>
+    </template>
+
+    <template data-case data-title="13. Group with a disabled button">
+      <div class="button-group">
+        <button type="button" class="secondary">Left</button>
+        <button type="button" class="secondary" disabled>Center</button>
+        <button type="button" class="secondary">Right</button>
+      </div>
+      <div class="button-group">
+        <button type="button">Left</button>
+        <button type="button" disabled>Center</button>
+        <a class="gcp-css" aria-disabled="true">Link</a>
+      </div>
+    </template>
+
+    <template
+      data-case
+      data-title="14. Group as a form field: helper text and error (data-error)"
+      data-note="Alone: helper and error are only divs, the error look is only of the group (data-error)."
+    >
+      <div class="button-group" data-error>
+        <button type="button" class="secondary">Low</button>
+        <button type="button" class="secondary">Medium</button>
+        <button type="button" class="secondary">High</button>
+        <div class="helper-text">Priority of the project.</div>
+        <div class="error">Pick a priority.</div>
+      </div>
+    </template>
+
+    <template data-case data-title="15. Split button: text + icon only">
+      <div class="button-group">
+        <button type="button">Save</button>
+        <button type="button" aria-label="More save options">
+          <span class="gcp-icon" data-icon="caret-down"></span>
+        </button>
+      </div>
+      <div class="button-group">
+        <button type="button" class="secondary"><span class="gcp-icon" data-icon="github"></span> Repo</button>
+        <button type="button" class="secondary" aria-label="Repo options">
+          <span class="gcp-icon" data-icon="caret-down"></span>
+        </button>
+      </div>
+    </template>
+
+    <template data-case data-title="16. gcp-small: single buttons and a group">
+      <div class="gcp-small">
+        <button type="button">Save</button>
+        <button type="button" class="secondary">Cancel</button>
+        <a href="#small" class="gcp-css secondary">Link</a>
+        <div class="button-group">
+          <button type="button" class="secondary">Day</button>
+          <button type="button" class="secondary">Week</button>
+          <button type="button" aria-label="More"><span class="gcp-icon" data-icon="caret-down"></span></button>
+        </div>
+      </div>
+    </template>
+
+    <template
+      data-case
+      data-title="17. In the middle of a sentence"
+      data-note="Inline: the text of the button sits on the line of the text around it. A div, not a p: the group is a div, it can't be in a p."
+    >
+      <div>
+        Click <button type="button">Save</button> or
+        <div class="button-group">
+          <button type="button" class="secondary">Yes</button>
+          <button type="button" class="secondary">No</button>
+        </div>
+        or <a href="#sentence" class="gcp-css secondary">a link</a> to continue.
+      </div>
+    </template>
+
+    <template
+      data-case
+      data-title="18. Single buttons and a group in one line"
+      data-note="All of them the same height."
+    >
+      <button type="button">Save</button>
+      <div class="button-group">
+        <button type="button" class="secondary">Bold</button>
+        <button type="button" class="secondary">Italic</button>
+      </div>
+      <button type="button" class="secondary">Cancel</button>
+      <a href="#line" class="gcp-css">Link</a>
+    </template>
+
+    <template
+      data-case
+      data-title="19. Long text in a narrow column"
+      data-note="Wrapping of the text inside the button, alone and in a group."
+      data-narrow
+    >
+      <button type="button">A really long text of a button that has to wrap</button>
+      <div class="button-group">
+        <button type="button" class="secondary">Short</button>
+        <button type="button" class="secondary">A really long text in a group</button>
+      </div>
+    </template>
+
+    <template data-case data-title="20. Inside a form with a flex row of actions" data-note="The author lays it out.">
+      <form onsubmit="return false;">
+        <div style="display: flex; gap: 8px; align-items: center">
+          <input type="submit" value="Submit" />
+          <input type="reset" value="Reset" />
+          <div class="button-group">
+            <button type="button" class="secondary">Prev</button>
+            <button type="button" class="secondary">Next</button>
+          </div>
+        </div>
+      </form>
+    </template>
+
+    <script>
+      (function () {
+        // the three columns, see the comment at the top
+        var cols = [
+          {
+            title: "native",
+            id: "native",
+            build: function (h) {
+              return "<div>" + h + "</div>";
+            },
+            prepare: function (stage) {
+              // no gcp-css at all: also <a class="gcp-css"> becomes a plain link
+              stage.querySelectorAll(".gcp-css").forEach(function (e) {
+                e.classList.remove("gcp-css");
+              });
+            },
+          },
+          {
+            title: "gcp-css (same markup)",
+            id: "gcp",
+            build: function (h) {
+              return '<div class="gcp-css">' + h + "</div>";
+            },
+          },
+          {
+            title: "gcp-css, every button alone",
+            id: "alone",
+            build: function (h) {
+              return '<div class="gcp-css">' + h + "</div>";
+            },
+            prepare: function (stage) {
+              // unwrap every .button-group: its children stay in place, separated by a space like buttons in text
+              stage.querySelectorAll(".button-group").forEach(function (g) {
+                Array.prototype.slice.call(g.childNodes).forEach(function (child) {
+                  g.parentNode.insertBefore(child, g);
+                  g.parentNode.insertBefore(document.createTextNode(" "), g);
+                });
+                g.remove();
+              });
+            },
+          },
+        ];
+        var root = document.getElementById("cases");
+        var n = 0;
+        var caseNo = 0;
+        var refreshers = [];
+        var BUTTONS = "button, input[type=submit], input[type=button], input[type=reset], a";
+
+        function dedent(s) {
+          var lines = s.replace(/^\n+|\s+$/g, "").split("\n");
+          var min = Math.min.apply(
+            null,
+            lines
+              .filter(function (l) {
+                return l.trim();
+              })
+              .map(function (l) {
+                return l.match(/^ */)[0].length;
+              }),
+          );
+          return lines
+            .map(function (l) {
+              return l.slice(min);
+            })
+            .join("\n");
+        }
+
+        // name of a button in the log: its text, value or aria-label
+        function name(el) {
+          return (el.value || el.textContent || "").trim() || el.getAttribute("aria-label") || el.tagName.toLowerCase();
+        }
+
+        function size(el) {
+          var r = el.getBoundingClientRect();
+          return name(el) + " " + Math.round(r.width * 10) / 10 + "x" + Math.round(r.height * 10) / 10;
+        }
+
+        document.querySelectorAll("template[data-case]").forEach(function (t) {
+          var src = dedent(t.innerHTML);
+          var sec = document.createElement("section");
+          caseNo += 1;
+          sec.dataset.testid = "case-" + caseNo;
+          sec.className = "case" + ("narrow" in t.dataset ? " narrow" : "");
+          sec.innerHTML =
+            "<h3>" + t.dataset.title + "</h3>" + (t.dataset.note ? '<p class="note">' + t.dataset.note + "</p>" : "");
+          var grid = document.createElement("div");
+          grid.className = "cols";
+          cols.forEach(function (c) {
+            var sfx = "-c" + ++n;
+            var col = document.createElement("div");
+            col.className = "col";
+            col.innerHTML = '<div class="title">' + c.title + '</div><div class="stage"></div><output></output>';
+            var stage = col.querySelector(".stage");
+            stage.dataset.testid = "case-" + caseNo + "-" + c.id;
+            stage.innerHTML = c.build(src);
+            if (c.prepare) {
+              c.prepare(stage);
+            }
+            stage.querySelectorAll("[id]").forEach(function (e) {
+              e.id += sfx;
+            });
+            stage.querySelectorAll("[for]").forEach(function (e) {
+              e.htmlFor += sfx;
+            });
+            stage.querySelectorAll("[name]").forEach(function (e) {
+              e.name += sfx;
+            });
+
+            var out = col.querySelector("output");
+            var last = "-";
+            function log() {
+              var sizes = Array.prototype.map.call(stage.querySelectorAll(BUTTONS), size).join(" | ");
+              out.textContent = "size: " + (sizes || "-") + "\nlast: " + last;
+            }
+            function event(e) {
+              var el = e.target.closest(BUTTONS);
+              if (!el || !stage.contains(el)) {
+                return;
+              }
+              // links: no navigation away and no new tab on this page, only the log
+              if (e.type === "click" && el.tagName === "A") {
+                e.preventDefault();
+              }
+              last = e.type + ": " + name(el) + (e.type === "click" && e.detail === 0 ? " (keyboard)" : "");
+              log();
+            }
+            stage.addEventListener("click", event);
+            stage.addEventListener("focusin", event);
+            refreshers.push(log);
+            log();
+            grid.appendChild(col);
+          });
+          sec.appendChild(grid);
+          var ed = document.createElement("ace-editor");
+          ed.setAttribute("lang", "html");
+          ed.setAttribute("readonly", "");
+          ed.setAttribute("value", src);
+          sec.appendChild(ed);
+          root.appendChild(sec);
+        });
+
+        function refresh() {
+          refreshers.forEach(function (f) {
+            f();
+          });
+        }
+        // sizes change when the web font arrives
+        document.fonts.ready.then(refresh);
+
+        var style = document.createElement("style");
+        document.head.appendChild(style);
+        document.getElementById("outline").addEventListener("change", function (e) {
+          style.textContent = e.target.checked
+            ? ".stage :is(" + BUTTONS + ") { outline: 1px solid red !important; outline-offset: 0 !important }"
+            : "";
+        });
+
+        document.getElementById("dis").addEventListener("change", function (e) {
+          var on = e.target.checked;
+          document.querySelectorAll(".stage :is(button, input)").forEach(function (i) {
+            // remember the original state, so unchecking gives back the markup of the case
+            if (!("origDisabled" in i.dataset)) {
+              i.dataset.origDisabled = i.disabled ? "1" : "";
+            }
+            i.disabled = on || i.dataset.origDisabled === "1";
+          });
+          document.querySelectorAll(".stage a").forEach(function (a) {
+            if (!("origHref" in a.dataset)) {
+              a.dataset.origHref = a.getAttribute("href") || "";
+              a.dataset.origAria = a.getAttribute("aria-disabled") || "";
+            }
+            if (on || a.dataset.origAria === "true") {
+              a.setAttribute("aria-disabled", "true");
+              a.removeAttribute("href");
+            } else {
+              a.removeAttribute("aria-disabled");
+              a.setAttribute("href", a.dataset.origHref);
+            }
+          });
+          refresh();
+        });
+
+        document.getElementById("small").addEventListener("change", function (e) {
+          document.querySelectorAll(".stage").forEach(function (s) {
+            s.classList.toggle("gcp-small", e.target.checked);
+          });
+          refresh();
+        });
+
+        /*
+          --gcp-css-button-scale live: the slider sets it inline on every stage (wins over gcp-small of the
+          checkbox above, inline style beats a class), the text field shows the attribute ready to copy.
+          Without a change of the slider the variable is not set at all: buttons as the markup of the case says.
+        */
+        var scale = document.getElementById("scale");
+        var scaleCode = document.getElementById("scale-code");
+        function applyScale(set) {
+          var value = scale.value;
+          scaleCode.value = 'style="--gcp-css-button-scale: ' + value + '"';
+          document.querySelectorAll(".stage").forEach(function (s) {
+            if (set) {
+              s.style.setProperty("--gcp-css-button-scale", value);
+            } else {
+              s.style.removeProperty("--gcp-css-button-scale");
+            }
+          });
+          refresh();
+        }
+        scale.addEventListener("input", function () {
+          applyScale(true);
+        });
+        // click selects everything: ready for Cmd+C
+        scaleCode.addEventListener("focus", function () {
+          scaleCode.select();
+        });
+        document.getElementById("scale-reset").addEventListener("click", function () {
+          scale.value = "1";
+          applyScale(false);
+        });
+        applyScale(false);
+
+        document.getElementById("err").addEventListener("change", function (e) {
+          document.querySelectorAll(".stage :is(" + BUTTONS + ")").forEach(function (b) {
+            if (!("origError" in b.dataset)) {
+              b.dataset.origError = b.classList.contains("gcp-error") ? "1" : "";
+            }
+            b.classList.toggle("gcp-error", e.target.checked || b.dataset.origError === "1");
+          });
+          refresh();
+        });
+      })();
+    </script>
+  </body>
+</html>

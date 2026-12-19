@@ -221,11 +221,25 @@ Link that looks like a button (use it for navigation, keep `<button>` for action
 - Works in `<button>` and `<a class="gcp-css">`, alone or in a `button-group`. Not in `<input type="submit">` (no
   children): use `<button type="submit">`.
 - Position = order in the html: before the text is left, after the text is right. Do not add margins or wrappers:
-  the gap, the vertical alignment and the smaller padding on the side of the icon are done by the CSS.
+  the gap, the vertical alignment and the smaller space to the border on the side of the icon are done by the CSS.
 - Color = color of the text: white in primary, blue in `secondary`, red with `gcp-error`.
 - Icon only: the span as the only element + `aria-label` on the button / link = square button of the normal height.
   `aria-label` is required: it is the signal for the CSS (it can't see whether there is text) and the name for
   screen readers.
+
+### Size of buttons
+
+```html
+<div class="gcp-small">...buttons, button groups, icons...</div>
+<button type="button" class="gcp-small">Save</button>
+<div style="--gcp-css-button-scale: 1.25">...</div>
+```
+
+- `class="gcp-small"`: smaller buttons, on a button or any parent. Every kind: primary, `secondary`, `gcp-error`,
+  `<input>`, `<a class="gcp-css">`, icons, icon only, `button-group`.
+- One variable: `--gcp-css-button-scale` (`1` normal, `gcp-small` = `0.8`). It scales only the spaces: padding
+  (left / right), height (space above / below the text) and distances icon - text / border. Font, icons and
+  corners keep their size. Do not change sizes of buttons in other ways.
 
 ### Button group
 
@@ -241,7 +255,7 @@ Buttons stuck together side by side (segmented look): wrap them in `button-group
 
 - Only the outer corners of the group stay round.
 - Directly inside: only `<button>`, `<input type="submit|button|reset">` or `<a class="gcp-css">`. No other elements, no wrappers.
-- Primary buttons are separated by a 1px gap. `class="secondary"` buttons get an outline in a group, so each button is visible. Both kinds can be mixed.
+- Primary buttons are separated by a 1px gap (only between two primary). `class="secondary"` buttons get an outline in a group, so each button is visible. Both kinds can be mixed: primary and secondary touch, the outline is the separator.
 - The group is inline, like a single button: another button or text can stand next to it.
 - As a form field: add `helper-text` and / or `error` after the buttons, inside the group. The group is then a block,
   with the texts under the buttons and the usual space below.
@@ -286,10 +300,6 @@ its own. Do not use it as a title of a single input, textarea or select: those a
 - `data-error` on any parent also turns the checkboxes / radios inside it red.
 - In a radio/checkbox group only the disabled option is dimmed.
 
-```js
-wrapper.toggleAttribute("data-error", hasError);
-```
-
 ## 5. Accessibility
 
 The CSS cannot do this part. Add it in the HTML.
@@ -303,21 +313,23 @@ The CSS cannot do this part. Add it in the HTML.
 
 Override CSS variables on `:root` or on any container.
 
-| Variable                     | Default   | Used for                                                                                                    |
-| ---------------------------- | --------- | ----------------------------------------------------------------------------------------------------------- |
-| `--gcp-css-primary`          | `#1a73e8` | focus ring, buttons, checked state                                                                          |
-| `--gcp-css-primary-hover`    | `#1765cc` | primary button hover                                                                                        |
-| `--gcp-css-link`             | `#0c67df` | links                                                                                                       |
-| `--gcp-css-error`            | `#d93025` | error state                                                                                                 |
-| `--gcp-css-border`           | `#99999b` | field border                                                                                                |
-| `--gcp-css-text`             | `#3c4043` | field text, checkbox/radio labels                                                                           |
-| `--gcp-css-gray-text`        | `#5f6368` | floating label, helper text                                                                                 |
-| `--gcp-css-bg`               | `#ffffff` | field background. Must match the background behind the form, the floating label uses it to cover the border |
-| `--gcp-css-font-size`        | `16px`    | fields and labels                                                                                           |
-| `--gcp-css-small-font-size`  | `12px`    | floated label, helper, error                                                                                |
-| `--gcp-css-field-gap`        | `19px`    | space below each wrapper                                                                                    |
-| `--gcp-css-icon-size`        | `18px`    | icon in a button                                                                                            |
-| `--gcp-css-icon-padding-cut` | `0.25`    | part of the button padding (12px) removed on the side of the icon, `0` = no change                          |
+| Variable                    | Default   | Used for                                                                                                    |
+| --------------------------- | --------- | ----------------------------------------------------------------------------------------------------------- |
+| `--gcp-css-primary`         | `#1a73e8` | focus ring, buttons, checked state                                                                          |
+| `--gcp-css-primary-hover`   | `#1765cc` | primary button hover                                                                                        |
+| `--gcp-css-link`            | `#0c67df` | links                                                                                                       |
+| `--gcp-css-error`           | `#d93025` | error state                                                                                                 |
+| `--gcp-css-border`          | `#99999b` | field border                                                                                                |
+| `--gcp-css-text`            | `#3c4043` | field text, checkbox/radio labels                                                                           |
+| `--gcp-css-gray-text`       | `#5f6368` | floating label, helper text                                                                                 |
+| `--gcp-css-bg`              | `#ffffff` | field background. Must match the background behind the form, the floating label uses it to cover the border |
+| `--gcp-css-font-size`       | `16px`    | fields and labels                                                                                           |
+| `--gcp-css-small-font-size` | `12px`    | floated label, helper, error                                                                                |
+| `--gcp-css-field-gap`       | `19px`    | space below each wrapper                                                                                    |
+| `--gcp-css-icon-size`       | `18px`    | icon in a button                                                                                            |
+| `--gcp-css-icon-gap`        | `4px`     | space icon - text                                                                                           |
+| `--gcp-css-button-scale`    | `1`       | spaces of buttons: padding, height, icon distances; not the text (`gcp-small` = `0.8`)                      |
+| `--gcp-css-icon-edge`       | `7px`     | space icon - border of the button, on the side of the icon (normal padding: 12px)                           |
 
 Keep `--gcp-css-font-size` at 16px or more, otherwise iOS Safari zooms the page when a field gets focus.
 
@@ -342,9 +354,11 @@ Icons also need `mask` without a prefix and the `lh` unit: Chrome 120+.
 
 ## 9. Complete example
 
+Every component and state of the library in one form.
+
 ```html
-<!-- local copy of gcp-css.css, copied from the skill directory -->
-<link rel="stylesheet" href="/path/in/project/gcp-css.css" />
+<!-- link styled as a button, outside any gcp-css area -->
+<a href="/projects" class="gcp-css secondary"><span class="gcp-icon" data-icon="github"></span> Projects</a>
 
 <form class="gcp-css">
   <h2>Project</h2>
@@ -357,6 +371,33 @@ Icons also need `mask` without a prefix and the `lh` unit: Chrome 120+.
     <div class="helper-text" id="name-helper">Lowercase letters and digits</div>
   </div>
 
+  <!-- error state set from JavaScript: data-error on the wrapper, aria on the control -->
+  <div class="input-wrapper" data-error>
+    <input
+      type="email"
+      id="email"
+      name="email"
+      placeholder="name@example.com"
+      aria-invalid="true"
+      aria-describedby="email-helper email-error"
+    />
+    <label for="email">Contact email</label>
+    <div class="error" id="email-error">This email is already taken</div>
+    <div class="helper-text" id="email-helper">Notifications are sent here</div>
+  </div>
+
+  <!-- two fields side by side: two wrappers in the page's own flex container -->
+  <div style="display: flex; gap: 16px">
+    <div class="input-wrapper">
+      <input type="number" id="cpu" name="cpu" placeholder=" " min="1" max="64" />
+      <label for="cpu">CPU count</label>
+    </div>
+    <div class="input-wrapper">
+      <input type="text" id="region" name="region" placeholder=" " value="europe-west1" disabled />
+      <label for="region">Region</label>
+    </div>
+  </div>
+
   <div class="input-wrapper">
     <select id="type" name="type" required>
       <option value="" selected></option>
@@ -367,11 +408,14 @@ Icons also need `mask` without a prefix and the `lh` unit: Chrome 120+.
     <div class="error" id="type-error">Select a resource type</div>
   </div>
 
-  <div class="input-wrapper">
+  <!-- hide-helper: helper texts inside are not shown -->
+  <div class="input-wrapper hide-helper">
     <textarea id="desc" name="desc" placeholder=" " rows="4"></textarea>
     <label for="desc">Description</label>
+    <div class="helper-text">Hidden by hide-helper</div>
   </div>
 
+  <h2>Plan</h2>
   <div class="option-row">
     <div><input type="radio" id="plan-standard" name="plan" checked /></div>
     <div>
@@ -386,6 +430,13 @@ Icons also need `mask` without a prefix and the `lh` unit: Chrome 120+.
       <div class="helper-text">For data-intensive workloads.</div>
     </div>
   </div>
+  <div class="option-row">
+    <div><input type="radio" id="plan-legacy" name="plan" disabled /></div>
+    <div>
+      <label for="plan-legacy">Legacy plan</label>
+      <div class="helper-text">No longer available.</div>
+    </div>
+  </div>
 
   <div class="option-row">
     <div><input type="checkbox" id="agree" name="agree" required /></div>
@@ -395,11 +446,51 @@ Icons also need `mask` without a prefix and the `lh` unit: Chrome 120+.
     </div>
   </div>
 
+  <!-- checkbox / radio without a row -->
   <p>
     <label><input type="checkbox" name="news" /> Send me news</label>
   </p>
+  <p>
+    <input type="radio" id="backup-yes" name="backup" /> <label for="backup-yes">Backup</label>
+    <input type="radio" id="backup-no" name="backup" aria-invalid="true" /> <label for="backup-no">No backup</label>
+  </p>
+
+  <h2>Priority</h2>
+  <!-- button group as a form field, in error state -->
+  <div class="button-group" data-error>
+    <button type="button">Low</button>
+    <button type="button" class="secondary">Medium</button>
+    <button type="button" class="secondary">High</button>
+    <div class="helper-text">Priority of the project.</div>
+    <div class="error">Pick a priority.</div>
+  </div>
+
+  <!-- inline button group with icons -->
+  <div class="button-group">
+    <button type="button" class="secondary">Day</button>
+    <button type="button" class="secondary">Week</button>
+    <button type="button" class="secondary">Options <span class="gcp-icon" data-icon="caret-down"></span></button>
+  </div>
+  <button type="button" class="secondary" aria-label="GitHub"><span class="gcp-icon" data-icon="github"></span></button>
+
+  <!-- area without the styles inside a gcp-css area -->
+  <div class="no-gcp-css">
+    <button type="button">Native button</button>
+    <div class="gcp-css"><button type="button">Styled again</button></div>
+  </div>
 
   <button type="submit">Create</button>
   <button type="button" class="secondary">Cancel</button>
+  <button type="button" class="gcp-error">Delete</button>
+  <button type="button" class="secondary gcp-error">Discard</button>
+  <button type="button" disabled>Archive</button>
+  <input type="reset" value="Reset" />
+  <a href="/help" class="gcp-css secondary">Help</a>
+  <a class="gcp-css" aria-disabled="true">Export</a>
 </form>
+```
+
+```js
+// error state toggled from JavaScript (see "States" and "Accessibility")
+wrapper.toggleAttribute("data-error", hasError);
 ```

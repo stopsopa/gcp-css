@@ -14,7 +14,7 @@
 #   2. npx playwright test, with all arguments of this script.
 #
 # Usage (from any directory):
-#   /bin/bash playwright.sh                          # all tests, all browsers (chromium, firefox, webkit)
+#   /bin/bash playwright.sh                          # all tests, all browsers of playwright.config.ts (now: chromium only)
 #   /bin/bash playwright.sh --project chromium       # one browser
 #   /bin/bash playwright.sh -g "level 1"             # tests with "level 1" in the title
 #   /bin/bash playwright.sh --ui                     # interactive mode of playwright

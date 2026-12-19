@@ -30,16 +30,29 @@ Since the look was separated from the layout (css banner "CHECKBOX & RADIO: LOOK
 - A new `<template data-case>` is automatically a new test case.
 - Run: `/bin/bash playwright.sh [--headed | --project chromium -g "title" --debug]` (local browsers; `xx test` only prints these commands), `xx test-ci` (docker, `playwright-docker.sh`, the same as job `test` in `.github/workflows/pages.yml`, which gates the deploy). Both use `server.sh` (= `xx server`) on the host through `server-ensure.sh`: reused when already running, else started and stopped.
 
+## compare-buttons.html
+
+Purpose: the twin of `compare.html` for buttons and links (`<a class="gcp-css">`). Linked from `index.html` and `compare.html`.
+
+- Every case is one `<template data-case data-title data-note [data-narrow]>`, rendered 3 times:
+  1. **native**: every `gcp-css` class removed (also from `<a class="gcp-css">`: a plain link). `data-testid="case-<n>-native"`.
+  2. **gcp-css**: the same markup in `<div class="gcp-css">`. `data-testid="case-<n>-gcp"`.
+  3. **alone**: like 2, every `.button-group` unwrapped. `data-testid="case-<n>-alone"`. Promise: a grouped button is the same as alone (height, font, text position, states, clicks, focus), only corners, borders between and spaces may differ.
+- Log under each column: size (w x h) of every button, last click / focus (`(keyboard)` = activated by a key).
+- Bar: outline, disable everything (links: `aria-disabled` + no `href`, original state restored on uncheck), `gcp-small` on every stage, `gcp-error` on every button, slider for `--gcp-css-button-scale` (inline on every stage) with `style="..."` ready to copy.
+- Links keep the keyboard of a link (Enter yes, Space no): css can't change it, the page says it.
+- No tests yet (no `?test` mode).
+
 ## Checkbox / radio: look separated from layout
 
 Status: **done** in `gcp-css/gcp-css.css` (2026-12-18), plan and reasoning: `PLAN.md`. The prototype page `layout.html` was removed after its css moved into the file.
 
-- **Look**: `input:is([type=checkbox],[type=radio])` anywhere inside `.gcp-css`. `display: inline-block`, tick / dot as absolutely positioned `::before`, `margin: 0 3px 0 4px`, `vertical-align: -3px`. No rules for `label` or parents, no `cursor`. Error: `:user-invalid`, `aria-invalid="true"` or `[data-error]` on any parent.
+- **Look**: `input:is([type=checkbox],[type=radio])` anywhere inside `.gcp-css`. `display: inline-block`, tick / dot as absolutely positioned `::before`, `margin: 1px 3px 0 4px` (top 1px: the line gets as tall as with native in Chromium), `vertical-align: -3px`. No rules for `label` or parents, no `cursor`. Error: `:user-invalid`, `aria-invalid="true"` or `[data-error]` on any parent.
 - **Layout**: `.option-row` = flex, `align-items: baseline`, `column-gap: 12px`, two child `div`s (first: control, last: label, `helper-text`, `error`). `data-error` goes on the row. Rows one after another form a group (16px between rows, `--gcp-css-field-gap` after the last).
 - `checkbox-wrapper` / `radio-wrapper` are gone (decision A of `PLAN.md`): breaking change of markup for CDN users. Their names are kept only in the `.error` selectors, so `.error` of old markup stays hidden.
 - Class name `option-row`: taken as is from the proposal.
 
 ### Open
 
-- Tests were written without being run (browser runs need the user's go): first `xx test` may show real differences from native (WebKit baseline of native controls, level 2 vertical centre). Treat them as findings, don't raise tolerances silently.
+- Tests run only in Chromium for now (decision 2026-12-19, `playwright.config.ts`): native checkbox / radio has its baseline 1px (Firefox) / 2px (WebKit) above its bottom edge, Chromium at the bottom edge, one `vertical-align` can't match all three. Behaviour tests passed in all three. Options left: per-engine css (`@supports` hacks) or tolerances per engine.
 - Not checked by a human yet: Safari, Firefox, fonts other than Google Sans, `index.html` before / after.
