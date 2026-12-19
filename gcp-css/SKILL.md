@@ -1,18 +1,25 @@
 ---
 name: gcp-css
-description: Build forms that look like Google Cloud Platform console forms (floating labels, helper text, error messages, checkbox/radio rows, blue primary and text-only secondary buttons) using the single stylesheet gcp-css.css. Use when the user asks for "gcp css", "gcp style form", "floating label" forms, or when a page already links gcp-css.css or uses the gcp-css class.
+description: gcp-css
 ---
 
 # copying assets from this skill to the project
 
-Before copying gcp-css.css, search the project for it
-(exclude dependencies directories typical to current project setup - like node_modules for node.js).
-If it is already there, use that copy and follow the comment at its top; do not copy or import it again.
-If it is not there, copy it into the project, import it once, and write a short comment at the top of the copy with:
+Assets: `gcp-css.css` and `gcp-css-icons.css` (optional: only when the project needs icons, see "Icons in buttons").
 
-- where it is imported,
-- how to use it in this particular project (framework, build setup, conventions),
-- how to find the places that use it (what to search for).
+First read `ai.md` in the project root, section `# gcp-css`: it says where they are.
+
+```md
+# gcp-css
+
+- [gcp-css.css](path/to/gcp-css.css)
+- [gcp-css-icons.css](path/to/gcp-css-icons.css)
+```
+
+- Listed there: use that copy and follow the comment at its top. Do not copy or import it again.
+- Not listed: search the project for the file. Still not found: copy it from this skill and import it once.
+  Then add the link to `ai.md` (create the file and the `# gcp-css` section when missing, keep the rest of `ai.md`).
+- Then in ai.md make sure to leave note in format above where `gcp-css.css` was downloaded or found, the same for `gcp-css-icons.css`
 
 # cdn mode
 
@@ -21,36 +28,22 @@ Use this mode only when the user asks for it ("cdn mode", "from cdn", "don't cop
 In this mode do not copy `gcp-css.css` into the project. Import the main css directly from:
 
 ```html
-<link rel="stylesheet" href="https://stopsopa.github.io/gcp-css/gcp-css/gcp-css.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/stopsopa/gcp-css@main/gcp-css/gcp-css.css" />
 ```
 
-This is where the demo project lives (`https://stopsopa.github.io/gcp-css/`), and we are using the css straight from that demo.
-Everything else in this file applies unchanged. Wherever this file says to copy the stylesheet or not to load it from a
-remote URL, that is the default (non cdn) mode: in cdn mode the URL above replaces the local copy.
-
-# gcp-css: GCP-style forms from one CSS file
-
-One stylesheet, no JavaScript, plain HTML. You write native form elements in a fixed order inside a few wrapper `div`s and the CSS does the rest. Checkboxes and radios need no wrapper at all.
-
-- Stylesheet: `gcp-css.css`, in the same directory as this `SKILL.md`. Copy it from there into the project (copy, do not move or edit the skill's own file, and do not link to a remote URL). See "copying assets from this skill to the project" above.
-- Live demo with copyable HTML: `https://stopsopa.github.io/gcp-css/`
-- Source of truth: the comment block at the top of `gcp-css.css` (bundled next to this file). If this file and that comment disagree, the CSS file wins, and this file should be corrected.
+Icons, only when needed: `gcp-css-icons.css` is the exception, it is always a local file, because the project adds
+its own icons to it. Download it once from `https://cdn.jsdelivr.net/gh/stopsopa/gcp-css@main/gcp-css/gcp-css-icons.css` into the
+project (see "copying assets" above: find it first, register it in `ai.md`).
 
 ## 1. Setup
 
-Copy `gcp-css.css` from this skill's directory (next to this `SKILL.md`) into the project, in the place where the project keeps its stylesheets, then load that local copy. Do not load the stylesheet from a remote URL.
+Copy `gcp-css.css` from this skill's directory (next to this `SKILL.md`) into the project, import it as you wish.
 
-```html
-<link rel="stylesheet" href="/path/in/project/gcp-css.css" />
-```
-
-In a project with a bundler or framework, import the copy the way that project imports CSS (for example `import "./gcp-css.css";`).
-
-The file does not set a font. Controls use `font-family: inherit`, so set the font on the page. The demo uses Google Sans.
+The file does not come with the font nor it set a font. It controls use `font-family: inherit`, so set the font on the page.
 
 ## 2. Turning styles on and off
 
-Nothing is styled until a `gcp-css` class is present.
+Absolutely nothing is styled until a `gcp-css` class is present. This class is the enabler of all what it brings.
 
 | Class        | Effect                                                     |
 | ------------ | ---------------------------------------------------------- |
@@ -60,8 +53,6 @@ Nothing is styled until a `gcp-css` class is present.
 The closest of the two, looking from an element up through its parents, wins. `gcp-css` nested inside `no-gcp-css` turns the styles on again.
 
 Usual choice: put `gcp-css` once on the `<form>`. It also works on a single element (`<div class="gcp-css input-wrapper">`, `<p class="gcp-css">`).
-
-Inside a `gcp-css` area these elements are styled automatically: `a`, `h2`, `p`, `button`, `input[type=submit|button|reset]`, `input[type=checkbox|radio]`. `<a class="gcp-css">` looks like a button (section 3, Buttons). Use `no-gcp-css` to exclude a part of the page.
 
 ## 3. Components
 
@@ -193,7 +184,7 @@ the layout. When you meet them, rewrite to `option-row`.
 - Default: blue background, white text.
 - `class="secondary"`: no background, blue text, light tint on hover.
 - Also styled: `<input type="submit">`, `<input type="button">`, `<input type="reset">`.
-- `class="white"` is the old name of `secondary`. It still works. Do not use it in new code.
+- `class="gcp-error"`: error look of this one button (red background, or red text and outline with `secondary`).
 
 Link that looks like a button (use it for navigation, keep `<button>` for actions):
 
@@ -206,6 +197,35 @@ Link that looks like a button (use it for navigation, keep `<button>` for action
 - For a standalone regular link outside any `gcp-css` area, wrap it: `<span class="gcp-css"><a href="...">link</a></span>`.
 - `target="_blank"` still adds the "opens in new tab" icon, in the color of the button text.
 - Disabled: `<a>` has no `disabled` attribute. Use `<a class="gcp-css" aria-disabled="true">` and leave out `href`.
+
+### Icons in buttons
+
+```html
+<link rel="stylesheet" href="/path/in/project/gcp-css-icons.css" />
+
+<button type="button">Options <span class="gcp-icon" data-icon="caret-down"></span></button>
+<a href="/repo" class="gcp-css secondary"><span class="gcp-icon" data-icon="github"></span> Repo</a>
+<button type="button" aria-label="GitHub"><span class="gcp-icon" data-icon="github"></span></button>
+```
+
+- Never paste `<svg>` into the html. The span is always empty, `data-icon` is a name from the list in
+  `gcp-css-icons.css` (next to this `SKILL.md`). In the list now: `caret-down`, `github`.
+- `gcp-css-icons.css` is the ONE special css file of the project for all svgs of icons: no svg in any other place
+  (html, other css, js). The project extends its copy: every icon it needs is found (for example with the
+  `stopsopa_icons` skill, https://icon-sets.iconify.design) and added there under a custom name, picked for this
+  project (what the icon means here, for example `delete`, `open-menu`, not necessarily the name from the icon set).
+  Keep the original name in a comment above the rule (`/* stash:caret-down */`).
+- New icon = one rule in that file, steps in its top comment:
+  `.gcp-icon[data-icon="name"] { --gcp-icon: url('data:image/svg+xml,<svg ...>'); }` (`#` written as `%23`).
+  Before adding, check whether the list already has it. Name missing in the list = a full square in the color of the text.
+- Works in `<button>` and `<a class="gcp-css">`, alone or in a `button-group`. Not in `<input type="submit">` (no
+  children): use `<button type="submit">`.
+- Position = order in the html: before the text is left, after the text is right. Do not add margins or wrappers:
+  the gap, the vertical alignment and the smaller padding on the side of the icon are done by the CSS.
+- Color = color of the text: white in primary, blue in `secondary`, red with `gcp-error`.
+- Icon only: the span as the only element + `aria-label` on the button / link = square button of the normal height.
+  `aria-label` is required: it is the signal for the CSS (it can't see whether there is text) and the name for
+  screen readers.
 
 ### Button group
 
@@ -237,6 +257,7 @@ Buttons stuck together side by side (segmented look): wrap them in `button-group
   ```
 
 - Error: `data-error` on the group shows `.error` and turns the buttons red (outline and text of secondary, background of primary).
+- One button red: `class="gcp-error"` on that button (inside a group or alone, primary or `secondary`). The rest of the group stays as it is.
 - Disabled: native `disabled` on the buttons. When every button is disabled the helper text is dimmed too.
 - It is only the look. Which button is "active" is up to the page (for example primary for the active one, `secondary` for the rest).
 
@@ -255,6 +276,7 @@ its own. Do not use it as a title of a single input, textarea or select: those a
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Error            | `data-error` attribute on the wrapper (`input-wrapper`, `option-row`, `button-group`). Checkbox / radio without a row: `aria-invalid="true"` on the control          |
 | Error, automatic | native validation: `required`, `type="email"`, `pattern`, `min`... The browser applies the same look after the user has interacted with the field or tried to submit |
+| Error, 1 button  | `class="gcp-error"` on the button or `<a class="gcp-css">`, alone or in a `button-group`                                                                             |
 | Disabled         | native `disabled` attribute on the control or button                                                                                                                 |
 | Hide helper      | `hide-helper` class on the wrapper or any parent                                                                                                                     |
 
@@ -281,19 +303,21 @@ The CSS cannot do this part. Add it in the HTML.
 
 Override CSS variables on `:root` or on any container.
 
-| Variable                    | Default   | Used for                                                                                                    |
-| --------------------------- | --------- | ----------------------------------------------------------------------------------------------------------- |
-| `--gcp-css-primary`         | `#1a73e8` | focus ring, buttons, checked state                                                                          |
-| `--gcp-css-primary-hover`   | `#1765cc` | primary button hover                                                                                        |
-| `--gcp-css-link`            | `#0c67df` | links                                                                                                       |
-| `--gcp-css-error`           | `#d93025` | error state                                                                                                 |
-| `--gcp-css-border`          | `#99999b` | field border                                                                                                |
-| `--gcp-css-text`            | `#3c4043` | field text, checkbox/radio labels                                                                           |
-| `--gcp-css-gray-text`       | `#5f6368` | floating label, helper text                                                                                 |
-| `--gcp-css-bg`              | `#ffffff` | field background. Must match the background behind the form, the floating label uses it to cover the border |
-| `--gcp-css-font-size`       | `16px`    | fields and labels                                                                                           |
-| `--gcp-css-small-font-size` | `12px`    | floated label, helper, error                                                                                |
-| `--gcp-css-field-gap`       | `19px`    | space below each wrapper                                                                                    |
+| Variable                     | Default   | Used for                                                                                                    |
+| ---------------------------- | --------- | ----------------------------------------------------------------------------------------------------------- |
+| `--gcp-css-primary`          | `#1a73e8` | focus ring, buttons, checked state                                                                          |
+| `--gcp-css-primary-hover`    | `#1765cc` | primary button hover                                                                                        |
+| `--gcp-css-link`             | `#0c67df` | links                                                                                                       |
+| `--gcp-css-error`            | `#d93025` | error state                                                                                                 |
+| `--gcp-css-border`           | `#99999b` | field border                                                                                                |
+| `--gcp-css-text`             | `#3c4043` | field text, checkbox/radio labels                                                                           |
+| `--gcp-css-gray-text`        | `#5f6368` | floating label, helper text                                                                                 |
+| `--gcp-css-bg`               | `#ffffff` | field background. Must match the background behind the form, the floating label uses it to cover the border |
+| `--gcp-css-font-size`        | `16px`    | fields and labels                                                                                           |
+| `--gcp-css-small-font-size`  | `12px`    | floated label, helper, error                                                                                |
+| `--gcp-css-field-gap`        | `19px`    | space below each wrapper                                                                                    |
+| `--gcp-css-icon-size`        | `18px`    | icon in a button                                                                                            |
+| `--gcp-css-icon-padding-cut` | `0.25`    | part of the button padding (12px) removed on the side of the icon, `0` = no change                          |
 
 Keep `--gcp-css-font-size` at 16px or more, otherwise iOS Safari zooms the page when a field gets focus.
 
@@ -309,10 +333,12 @@ Keep `--gcp-css-font-size` at 16px or more, otherwise iOS Safari zooms the page 
 - Do not write CSS for borders, focus rings or label positions of these components. Change variables instead.
 - Do not add JavaScript to float the label. It is pure CSS.
 - Do not use the class names `error` and `helper-text` for other things inside a wrapper.
+- Do not put `<svg>` or text inside `<span class="gcp-icon">`, and do not style it (size, color, margin).
 
 ## 8. Browser support
 
 The file uses CSS nesting, `:has()` and `@scope`. It needs Chrome 118+, Safari 17.4+, Firefox 146+. In an older browser the whole file is ignored and the form shows as plain unstyled HTML, still usable.
+Icons also need `mask` without a prefix and the `lh` unit: Chrome 120+.
 
 ## 9. Complete example
 

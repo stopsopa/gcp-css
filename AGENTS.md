@@ -47,17 +47,18 @@ else {
 
 </general code logic>
 
-
 # Code Documentation and Comments
 
 When creating modules, shell scripts, libraries, or other code units, document their **purpose and broader intent** in the top comment section. Include context that cannot be inferred from the code itself, such as why the code was created, what problem it solves, and its role in the bigger picture. Use multiline comments when appropriate.
 
 **Use the comment syntax native to each programming language.** Never mix comment styles across languages. For example:
+
 - Shell scripts: `#`
 - TypeScript/JavaScript: `//` or `/* ... */`
 - Other languages: follow their conventional comment syntax.
 
 **For shell scripts and executable modules**, include practical usage examples in the top comment section:
+
 - Example calls with different arguments.
 - Expected outcomes of each call.
 - Explanations of what different argument combinations do.
@@ -65,7 +66,6 @@ When creating modules, shell scripts, libraries, or other code units, document t
 Keep documentation concise and focused. Where possible, use a short numbered list to describe the main execution steps. Explain non-obvious behavior and design decisions, but do not describe code that is already self-explanatory.
 
 If it is unclear whether additional documentation is needed, ask before proceeding.
-
 
 # Leave existing comments
 
@@ -186,11 +186,9 @@ Try to keep styles local to the component as much as possible.
 if you need though some universal styles which makes sense to reuse then put it into src/index.css
 </css>
 
-
 <end to end testing>
 
 When building end to end tests make sure that all elements we interact with have data-testid attribute (If we can help it - if given code is in control of this project) and use that to to find elements. This way modifying ui I have clear picture where I should be careful when modifying layout because of given data-testid is important for some tests.
-
 
 When building interactive elements. Generally when building UI make sure to always add unique data-testid to every interactive element user will be pressing, touching and any other interaction. Also all emenents you suspsect will be touched by end to end testing
 
@@ -205,6 +203,7 @@ Avoid oneliners with await in the middle like:
 ```
 const prompt = (await text(process.stdin)).trim();
 ```
+
 rather keep each await in separate line:
 
 ```
@@ -221,7 +220,7 @@ const prompt = text.trim();
 
 Never create git worktrees: no `git worktree add`, no EnterWorktree tool, no `isolation: "worktree"` for subagents. Work in the main checkout only.
 
-When creating code for running in node.js in this project, then just use *.ts files. I always use node version which have native --experimental-strip-types but stable.
+When creating code for running in node.js in this project, then just use \*.ts files. I always use node version which have native --experimental-strip-types but stable.
 
 For this project use native builtin node.js testing libraries like
 
@@ -231,16 +230,17 @@ import assert from "node:assert";
 
 describe(`describe_test: ${relativeFilename} query`, () => {
   it("simple", async () => {
-  
+
   ...
-  
+
     assert.strictEqual(result, "<abc>test</abc>\n");
-    
-  }); 
-}); 
+
+  });
+});
 ```
 
 use:
+
 - assert.strictEqual(actual, expected) - Exact equality and identity.
 - assert.deepStrictEqual(actual, expected) - Deep equality by value and structure.
 - assert.ok(value) - Verify that a value is truthy.
@@ -260,64 +260,34 @@ use:
 
 # Commit notes
 
-After every finished change add its commit message to the queue of the current branch, **only** with
-`"${REPO_DIR}/pages/ai/xx/status/scripts/git_auto_commit/commits_queue.sh"` (full docs in its top comment). The tool is universal:
-it works in any git repository (cwd = the repository you work on, not this one), and env var `REPO_DIR` (root of
-the SPECIAL_web repository, `export REPO_DIR="${WORKSPACE_DIR}/SPECIAL_web/SPECIAL_web"`) is always set, assume it is there and
-never hardcode the path. Never write, edit, `cat >>` or
-delete `.git/__commits/<branch>` by hand. Git hooks and keys of Sublime Merge use the first message of the queue as the
-next commit message and pull it after the commit.
-
-Queue (FIFO, file `.git/__commits/<branch>`, messages separated by the line `-- >8 --`):
-
-- the file exists only while there is at least one message. Nothing in the queue = no file, that is normal
-- the first message is the next commit, the last one is the one being built now
-- `add` (message on stdin): adds lines to the last message, creates the first one when the queue is empty. Already existing
-  lines are skipped, so it is safe to repeat. Use it for changes which belong to the commit being built
-- `push` (message on stdin): new message at the end = separate future commit. Use it when the change is unrelated to the
-  last message, or has a higher bump than its header (e.g. a `feat` next to a `chore` message): one message = one commit = one bump
-- `count` / `peek` to look. `pull` is for hooks and keys, don't use it
-- each call prints `remaining in queue: N`, report it to me
+After every finished change send its commit message to the queue of the current branch this way, just push:
 
 ```sh
-/bin/bash "${REPO_DIR}/pages/ai/xx/status/scripts/git_auto_commit/commits_queue.sh" add <<'EEE'
+/bin/bash "${REPO_DIR}/pages/ai/xx/status/scripts/git_auto_commit/commits_manager.sh" push <<'EEE'
+feat(scope): subject
+
 - change one
+- change two
 EEE
 ```
 
-First message of an empty queue needs the header (`type(scope): subject`), see format below. The queue can't edit or remove
-lines which are already there: when a note is no longer true, tell me.
+- cwd = the repository you work on (the tool works in any git repository). Env var `REPO_DIR` is always set, never
+  hardcode the path
+- never touch `.git/__commits/<branch>` by hand, never run `git commit` yourself
 
-Format: Conventional Commits, because version bump is calculated from it. One message of the queue is one commit message:
+Format: Conventional Commits, version bump is calculated from it. Pick type from the actual change, don't ask:
 
-    type(optional scope): subject
+| bump  | when                                                                 | type                                                        |
+| ----- | -------------------------------------------------------------------- | ----------------------------------------------------------- |
+| major | existing usage stops working: removed/renamed API, changed behaviour | any type with `!` (`feat!:`) + `BREAKING CHANGE:` footer    |
+| minor | new backward compatible functionality                                | `feat`                                                      |
+| patch | bug fix, performance improvement                                     | `fix`, `perf`                                               |
+| none  | no effect for users of the code                                      | `docs`, `refactor`, `test`, `chore`, `ci`, `build`, `style` |
 
-    - change one
-    - change two
-
-    BREAKING CHANGE: what breaks and how to migrate
-
-Pick type from the actual change, don't ask:
-
-| bump  | when                                                                   | type                                                                     |
-| ----- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| major | existing usage stops working: removed/renamed API, changed behaviour   | any type with `!` (`feat!:`) + `BREAKING CHANGE:` footer                 |
-| minor | new backward compatible functionality                                  | `feat`                                                                   |
-| patch | bug fix, performance improvement                                       | `fix`, `perf`                                                            |
-| none  | no effect for users of the code                                        | `docs`, `refactor`, `test`, `chore`, `ci`, `build`, `style`              |
-
-Rules:
-
-- Look at the queue first (`peek`, `count`) and extend it, never drop notes about other changes which are still valid.
-- One message = one commit = one header. Header has the type of the highest bump among all changes in the message:
-  when a `feat` would join a `fix`, `push` it as a separate message instead.
-- Subject: imperative, lowercase, no period at the end, whole header max 100 characters.
-- Describe final state compared to the last commit, not the process.
-- `BREAKING CHANGE:` footer only for major, always last, after an empty line.
-- Don't start lines with `#`, git removes them as comments.
-- Unsure between two bumps: pick the higher one and tell me why.
-- Never run `git commit` yourself.
-
-One conflict with this repo: AGENTS.md says a commit message with q as a separate word skips the tests in CI, so a generated message without it will run the full test suite.
+- subject: imperative, lowercase, no period at the end, whole header max 100 characters
+- describe final state compared to the last commit, not the process
+- `BREAKING CHANGE: what breaks and how to migrate` footer only for major, always last, after an empty line
+- don't start lines with `#`, git removes them as comments
+- unsure between two bumps: pick the higher one and tell me why
 
 When working with node.js scripts and ingesting env vars from any .env file use native --env-file parameter.

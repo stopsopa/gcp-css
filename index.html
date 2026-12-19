@@ -9,6 +9,8 @@
 
     <title>gcp-css</title>
     <link rel="stylesheet" href="gcp-css/gcp-css.css" />
+    <!-- optional list of icons for <span class="gcp-icon" data-icon="..."> -->
+    <link rel="stylesheet" href="gcp-css/gcp-css-icons.css" />
     <script src="https://stopsopa.github.io/alert-webcomponent/alert-box.js"></script>
     <!--
       composite-select (F-REGIONS in the form): skill "composite-select-vanilla", https://stopsopa.github.io/select-component/
@@ -19,11 +21,11 @@
     <link rel="stylesheet" href="popover/popover.css" />
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/composite-select@latest/composition/selected-section/SelectedSectionManager.css"
+      href="https://cdn.jsdelivr.net/gh/stopsopa/select-component@main/composition/selected-section/SelectedSectionManager.css"
     />
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/composite-select@latest/composition/options-section/OptionsSectionManager.css"
+      href="https://cdn.jsdelivr.net/gh/stopsopa/select-component@main/composition/options-section/OptionsSectionManager.css"
     />
     <script
       src="https://cdn.jsdelivr.net/gh/MarketingPipeline/GitHub-Ribbon-Web-Component/dist/github-ribbon-wc.min.js"
@@ -435,6 +437,56 @@
                 <button type="button" data-testid="group-field-primary-off">Off</button>
                 <div class="helper-text" id="group-field-primary-helper">The same with primary buttons.</div>
                 <div class="error" id="group-field-primary-error">Not available right now.</div>
+              </div>
+
+              <!-- class="gcp-error" on one button: only that button gets the error look -->
+              <p class="gcp-css"><br />One button in error: class="gcp-error" on it, alone or in a group:</p>
+              <div class="button-group" id="group-one-error">
+                <button type="button" data-testid="group-one-error-a">A</button>
+                <button type="button" class="gcp-error" data-testid="group-one-error-b">B</button>
+                <button type="button" data-testid="group-one-error-c">C</button>
+              </div>
+              <div class="button-group" id="group-one-error-secondary">
+                <button type="button" class="secondary" data-testid="group-one-error-secondary-a">A</button>
+                <button type="button" class="secondary gcp-error" data-testid="group-one-error-secondary-b">B</button>
+                <button type="button" class="secondary" data-testid="group-one-error-secondary-c">C</button>
+              </div>
+              <button type="button" class="gcp-error" data-testid="single-error">Delete</button>
+              <button type="button" class="secondary gcp-error" data-testid="single-error-secondary">Discard</button>
+              <a href="#" class="gcp-css secondary gcp-error" data-testid="single-error-link">Error link</a>
+
+              <!--
+                ICONS: <span class="gcp-icon" data-icon="name">, the svg is in gcp-css/gcp-css-icons.css, not here.
+                Before the text = on the left, after the text = on the right. Not possible in <input>: no children.
+              -->
+              <h2 class="gcp-css">Buttons with icons</h2>
+              <button type="button" data-testid="icon-right">
+                Options <span class="gcp-icon" data-icon="caret-down"></span>
+              </button>
+              <button type="button" class="secondary" data-testid="icon-left">
+                <span class="gcp-icon" data-icon="github"></span> Secondary
+              </button>
+              <button type="button" class="secondary gcp-error" data-testid="icon-error">
+                Error <span class="gcp-icon" data-icon="caret-down"></span>
+              </button>
+              <a href="#" class="gcp-css secondary" data-testid="icon-link"
+                >Link <span class="gcp-icon" data-icon="caret-down"></span
+              ></a>
+              <a href="#" class="gcp-css" data-testid="icon-link-left"
+                ><span class="gcp-icon" data-icon="github"></span> GitHub</a
+              >
+              <!-- icon only: aria-label + the icon as the only element = square -->
+              <button type="button" aria-label="GitHub" data-testid="icon-only">
+                <span class="gcp-icon" data-icon="github"></span>
+              </button>
+              <a href="#" class="gcp-css secondary" aria-label="GitHub" data-testid="icon-only-link"
+                ><span class="gcp-icon" data-icon="github"></span
+              ></a>
+              <div class="button-group" id="group-icon">
+                <button type="button" data-testid="group-icon-save">Save</button>
+                <button type="button" aria-label="More save options" data-testid="group-icon-more">
+                  <span class="gcp-icon" data-icon="caret-down"></span>
+                </button>
               </div>
 
               <p class="gcp-css">Mixed, with a link, next to a regular button (the group is inline):</p>

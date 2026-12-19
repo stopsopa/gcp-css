@@ -64,6 +64,11 @@
                 or let the browser do it: native validation (required, type="email", pattern...)
                 triggers the same look through :user-invalid
                 checkbox / radio without a row: aria-invalid="true" on the control, or data-error on any parent
+                one button (also secondary, also inside a button-group): class="gcp-error" on the button
+
+   ICONS
+     <span class="gcp-icon" data-icon="caret-down"></span>  - name from the list in gcp-css-icons.css
+     inside <button> / <a class="gcp-css">: before the text = left, after the text = right
      .error   - element is visible only in the error state
      disabled - just the native disabled attribute on the control
      class="hide-helper" on the wrapper (or any parent) hides .helper-text
@@ -82,6 +87,9 @@
   --gcp-css-small-font-size: 12px;
   --gcp-css-field-gap: 19px;
   --gcp-css-transition: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --gcp-css-icon-size: 18px;
+  /* part of the button padding (12px) taken away on the side of the icon: 0.25 = 25% */
+  --gcp-css-icon-padding-cut: 0.25;
 }
 
 /*
@@ -203,6 +211,34 @@
     }
 
     /* -------------------------------------------------------------
+       ICONS
+       <span class="gcp-icon" data-icon="caret-down"></span>
+       The svg is not in the html: the shape comes from the variable --gcp-icon (an svg url),
+       set per name in the list of icons, gcp-css-icons.css (next to this file).
+       The svg is used as a mask: only its shape matters, the color is the color of the text (currentColor),
+       so the same icon is white in a primary button, blue in a secondary, red with gcp-error.
+       Name missing in the list = no mask = a full square in the color of the text (easy to spot).
+       ------------------------------------------------------------- */
+    /*
+      The span has a line of text of its own (one zero width character in ::before), so it is as tall as
+      a line of text around it and has the same baseline. Without it an empty span has no baseline:
+        - button with the icon first: aligned by its bottom edge -> sits higher than other buttons
+        - button with only the icon: no line of text -> line-height ignored -> button lower than the others
+      The svg is drawn in the middle of that line, at --gcp-css-icon-size.
+    */
+    &.gcp-icon {
+      display: inline-block;
+      flex: none;
+      width: var(--gcp-css-icon-size);
+      background-color: currentColor;
+      mask: var(--gcp-icon) center / var(--gcp-css-icon-size) no-repeat;
+
+      &::before {
+        content: "\200b";
+      }
+    }
+
+    /* -------------------------------------------------------------
        BUTTONS
        ------------------------------------------------------------- */
     /* a.gcp-css is in the same :is() list, so this rule is more specific than &:is(a) above and overrides the link look */
@@ -228,6 +264,43 @@
       background-color: var(--gcp-css-primary);
       color: #fff;
       line-height: 30px;
+
+      /*
+        icon in the button: <span class="gcp-icon" data-icon="..."> before the text = icon on the left,
+        after the text = icon on the right. The button is inline-flex, so the text is a flex item too
+        and gap separates them. <input> can't have children: use <button type="submit"> for an icon.
+      */
+      /*
+        Padding on the side of the icon is smaller (--gcp-css-icon-padding-cut), the icon sits closer
+        to the border, which looks balanced. css can't tell on which side the icon is (it does not see
+        text nodes), so: negative margin on BOTH sides of the icon, and the gap bigger by the same amount.
+          side of the border: padding - cut        -> closer
+          side of the text:   gap + cut - cut = 4px -> unchanged
+        Icon only: centered (padding 0, both margins equal), not affected.
+      */
+      &:has(> .gcp-icon) {
+        --gcp-css-icon-cut: calc(12px * var(--gcp-css-icon-padding-cut));
+        gap: calc(4px + var(--gcp-css-icon-cut));
+
+        > .gcp-icon {
+          margin-inline: calc(-1 * var(--gcp-css-icon-cut));
+        }
+      }
+
+      /*
+        icon only (no text) = square button.
+        css can't see text nodes (:only-child ignores them), so "no text" is told by aria-label:
+        an icon only button needs it anyway, otherwise a screen reader has nothing to read.
+          <button type="button" aria-label="GitHub"><span class="gcp-icon" data-icon="github"></span></button>
+      */
+      /*
+        height stays as in every button (line-height + border), only the width follows it:
+        1lh = line-height of the button, 2px = border top + bottom (box-sizing: border-box)
+      */
+      &[aria-label]:has(> .gcp-icon:only-child) {
+        padding: 0;
+        width: calc(1lh + 2px);
+      }
 
       &:hover {
         background-color: var(--gcp-css-primary-hover);
@@ -272,6 +345,32 @@
 
         &:focus-visible {
           outline-offset: 0;
+        }
+      }
+
+      /*
+        error look of one button: class="gcp-error" on the button itself (primary and secondary).
+        Declared after :hover/:active and secondary above: same specificity, so it wins over them.
+      */
+      &.gcp-error {
+        background-color: var(--gcp-css-error);
+
+        &:focus-visible {
+          outline-color: var(--gcp-css-error);
+        }
+
+        &:is(.secondary, .white) {
+          background-color: transparent;
+          color: var(--gcp-css-error);
+          border-color: var(--gcp-css-error);
+
+          &:hover {
+            background-color: color-mix(in srgb, var(--gcp-css-error) 4%, transparent);
+          }
+
+          &:active {
+            background-color: color-mix(in srgb, var(--gcp-css-error) 12%, transparent);
+          }
         }
       }
     }
@@ -336,8 +435,9 @@
         flex-basis: 100%;
       }
 
-      /* error state: data-error on the group OR native validation of a control inside */
-      &:is([data-error], :has(:user-invalid)) > :is(input, button, a.gcp-css) {
+      /* error state: data-error on the group OR native validation of a control inside OR class="gcp-error" on one button */
+      &:is([data-error], :has(:user-invalid)) > :is(input, button, a.gcp-css),
+      & > :is(input, button, a.gcp-css).gcp-error {
         background-color: var(--gcp-css-error);
 
         &:is(.secondary, .white) {

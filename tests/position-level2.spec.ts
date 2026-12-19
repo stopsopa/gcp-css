@@ -19,9 +19,9 @@
  *
  *   NODE_OPTIONS="" /bin/bash playwright.sh tests/position-level2.spec.ts --headed
  *
- *   # single test in debug mode (playwright inspector): one browser, title of the test in -g
+ *   # this file in debug mode (playwright inspector), one browser
  *
- *   NODE_OPTIONS="" /bin/bash playwright.sh tests/position-level2.spec.ts --project chromium -g "level 2, untouched native: centre, gaps, line height (enabled)" --debug
+ *   NODE_OPTIONS="" /bin/bash playwright.sh tests/position-level2.spec.ts --project chromium --debug
  *
  * All files at once: "xx test" prints the commands. Docker, the same as the github action: "xx test-ci".
  */

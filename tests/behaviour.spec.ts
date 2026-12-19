@@ -17,9 +17,9 @@
  *
  *   NODE_OPTIONS="" /bin/bash playwright.sh tests/behaviour.spec.ts --headed
  *
- *   # single test in debug mode (playwright inspector): one browser, title of the test in -g
+ *   # this file in debug mode (playwright inspector), one browser
  *
- *   NODE_OPTIONS="" /bin/bash playwright.sh tests/behaviour.spec.ts --project chromium -g "the same clicks and keys give the same checked state and focus" --debug
+ *   NODE_OPTIONS="" /bin/bash playwright.sh tests/behaviour.spec.ts --project chromium --debug
  *
  * All files at once: "xx test" prints the commands. Docker, the same as the github action: "xx test-ci".
  */

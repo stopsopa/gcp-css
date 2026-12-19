@@ -57,13 +57,13 @@ cat <<EEE
 
     NODE_OPTIONS="" /bin/bash playwright.sh --headed
 
-    # single test in debug mode (playwright inspector): one browser, title of the test in -g
+    # single file in debug mode (playwright inspector), one browser
 
-    NODE_OPTIONS="" /bin/bash playwright.sh --project chromium -g "level 1, the same box: every rect equals native (enabled)" --debug
+    NODE_OPTIONS="" /bin/bash playwright.sh tests/position.spec.ts --project chromium --debug
 
 EEE
 `,
-      description: `prints how to run playwright tests in browsers of this machine: all, all headed, single in debug mode  [playwright.sh]`,
+      description: `prints how to run playwright tests in browsers of this machine: all, all headed, single file in debug mode  [playwright.sh]`,
     },
     [`test-ci`]: {
       command: `
