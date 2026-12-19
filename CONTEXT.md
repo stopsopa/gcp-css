@@ -25,7 +25,8 @@ Since the look was separated from the layout (css banner "CHECKBOX & RADIO: LOOK
 ### Test mode and tests
 
 - `compare.html?test`: no `ace-editor`, and `html.test` rules force the same font / margin / padding on everything in a stage except the controls. Only the controls are left to differ.
-- `tests/position.spec.ts` opens that url and compares the gcp column with the native column numerically (no expected values in the test). Level 1: native control gets the box of ours (computed `width`, `height`, `margin`, `vertical-align`), every rect must be equal. Level 2: native untouched, only size independent things (vertical centre, gaps to neighbours, line height). Behaviour: same clicks and keys, same `checked:` log and focus.
+- Tests are split per kind, each runnable alone (3 run modes in the top comment of each): `tests/position.spec.ts` (level 1), `tests/position-level2.spec.ts` (level 2), `tests/behaviour.spec.ts`; shared part (open page, discover cases, measure) in `tests/lib.ts` (not a spec).
+- They open that url and compare the gcp column with the native column numerically (no expected values in the test). Level 1: native control gets the box of ours (computed `width`, `height`, `margin`, `vertical-align`), every rect must be equal. Level 2: native untouched, only size independent things (vertical centre, gaps to neighbours, line height). Behaviour: same clicks and keys, same `checked:` log and focus.
 - A new `<template data-case>` is automatically a new test case.
 - Run: `/bin/bash playwright.sh [--headed | --project chromium -g "title" --debug]` (local browsers; `xx test` only prints these commands), `xx test-ci` (docker, `playwright-docker.sh`, the same as job `test` in `.github/workflows/pages.yml`, which gates the deploy). Both use `server.sh` (= `xx server`) on the host through `server-ensure.sh`: reused when already running, else started and stopped.
 
