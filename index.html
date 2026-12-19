@@ -64,9 +64,18 @@
         top: 40px;
         min-width: 250px;
       }
-      /* without it long text of the alert would stretch the whole column */
+      /*
+        The alert takes exactly the width of the column, which is decided by the OTHER elements of the column:
+          width: 0         - when the browser asks "how wide do you need to be" the alert answers 0,
+                             so its long text never stretches the column
+          min-width: 100%  - once the column has its width, the alert fills it and the text wraps inside
+        No fixed number: the column gets wider or narrower, the alert follows.
+      */
       .layout-left alert-box {
-        max-width: 250px;
+        display: block;
+        box-sizing: border-box;
+        width: 0;
+        min-width: 100%;
       }
       .layout-right {
         flex: 1;
