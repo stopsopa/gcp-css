@@ -509,8 +509,38 @@
         transition: 120ms transform ease-in-out;
       }
 
+      /*
+        halo: the round tint around the control on hover / press, as in the GCP console.
+        18px box + 6px on every side = 30px circle (inset is counted from the padding box: 2px border + 6px).
+        Out of the flow, so it moves nothing. pointer-events: none - the halo is only painted:
+        it does not make the hover / click area of the control bigger.
+      */
+      &::after {
+        content: "";
+        position: absolute;
+        inset: -8px;
+        border-radius: 50%;
+        background-color: var(--gcp-css-gray-text);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity var(--gcp-css-transition);
+      }
+
+      &:hover::after {
+        opacity: 0.08;
+      }
+
+      &:active::after {
+        opacity: 0.16;
+      }
+
       &:checked {
         border-color: currentColor;
+
+        /* checked: halo in the colour of the control (blue, red in the error state) */
+        &::after {
+          background-color: currentColor;
+        }
       }
 
       &:focus-visible {
@@ -521,12 +551,20 @@
       /* only the control: its label is not ours to style here */
       &:disabled {
         opacity: 0.6;
+
+        &::after {
+          display: none;
+        }
       }
 
       /* error: native validation, aria-invalid, or data-error on any parent */
       &:is(:user-invalid, [aria-invalid="true"], [data-error] *) {
         color: var(--gcp-css-error);
         border-color: var(--gcp-css-error);
+
+        &::after {
+          background-color: currentColor;
+        }
       }
     }
 
