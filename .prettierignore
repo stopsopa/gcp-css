@@ -1,4 +1,6 @@
 node_modules/
+playwright-report/
+test-results/
 package-lock.json
 
 # generated from index.ts by the transpiler, overwritten on every run

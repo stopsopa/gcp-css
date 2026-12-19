@@ -16,7 +16,7 @@ export {};
 
 type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
-const WRAPPERS = ".layout-right :is(.input-wrapper, .checkbox-wrapper, .radio-wrapper)";
+const WRAPPERS = ".layout-right :is(.input-wrapper, .option-row)";
 const CONTROLS = "input, select, textarea";
 
 const formEl = document.querySelector<HTMLFormElement>(".layout-right form")!;

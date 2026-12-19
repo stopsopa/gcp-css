@@ -35,8 +35,34 @@ jobs:
       - name: Prettier check
         run: npm run style:check
 
+  # playwright tests in docker, the same as "xx test-ci" locally (playwright-docker.sh)
+  # css which moved a checkbox / radio away from where the native one is must not reach the CDN
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Playwright tests
+        run: /bin/bash playwright-docker.sh
+
+      - name: Upload report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+
   deploy:
-    needs: style
+    needs: [style, test]
     runs-on: ubuntu-latest
     environment:
       name: github-pages

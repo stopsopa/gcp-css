@@ -30,7 +30,7 @@ remote URL, that is the default (non cdn) mode: in cdn mode the URL above replac
 
 # gcp-css: GCP-style forms from one CSS file
 
-One stylesheet, no JavaScript, plain HTML. You write native form elements in a fixed order inside a few wrapper `div`s and the CSS does the rest.
+One stylesheet, no JavaScript, plain HTML. You write native form elements in a fixed order inside a few wrapper `div`s and the CSS does the rest. Checkboxes and radios need no wrapper at all.
 
 - Stylesheet: `gcp-css.css`, in the same directory as this `SKILL.md`. Copy it from there into the project (copy, do not move or edit the skill's own file, and do not link to a remote URL). See "copying assets from this skill to the project" above.
 - Live demo with copyable HTML: `https://stopsopa.github.io/gcp-css/`
@@ -61,7 +61,7 @@ The closest of the two, looking from an element up through its parents, wins. `g
 
 Usual choice: put `gcp-css` once on the `<form>`. It also works on a single element (`<div class="gcp-css input-wrapper">`, `<p class="gcp-css">`).
 
-Inside a `gcp-css` area these elements are styled automatically: `a`, `h2`, `p`, `button`, `input[type=submit|button|reset]`. `<a class="gcp-css">` looks like a button (section 3, Buttons). Use `no-gcp-css` to exclude a part of the page.
+Inside a `gcp-css` area these elements are styled automatically: `a`, `h2`, `p`, `button`, `input[type=submit|button|reset]`, `input[type=checkbox|radio]`. `<a class="gcp-css">` looks like a button (section 3, Buttons). Use `no-gcp-css` to exclude a part of the page.
 
 ## 3. Components
 
@@ -119,38 +119,70 @@ Same as text input, with `<textarea>` in place of `<input>`.
 - Every real option needs a non-empty `value` attribute.
 - No `placeholder` on a select.
 
-### Checkbox
+### Checkbox / radio without a row
+
+Every `<input type="checkbox">` and `<input type="radio">` inside a `gcp-css` area gets the look. Nothing else changes:
+it stays in the flow exactly like the native control, so any markup that works with a native checkbox works here.
+No wrapper, no class.
 
 ```html
-<div class="checkbox-wrapper">
-  <input type="checkbox" id="agree" name="agree" />
-  <label for="agree">I agree to the terms and conditions</label>
-  <div class="helper-text">Please read the policies first.</div>
-  <div class="error">You must check this box to continue.</div>
+<label><input type="checkbox" name="news" /> Send me news</label>
+
+<input type="radio" id="yes" name="answer" /> <label for="yes">Yes</label> <input type="radio" id="no" name="answer" />
+<label for="no">No</label>
+
+<p>I have read <input type="checkbox" name="read" /> the whole document.</p>
+```
+
+- Use this for simple cases: options in one line, a control in a sentence, a table cell, a label on the left.
+- The library adds no rule for the `<label>` here: its font, colour and cursor are the page's.
+- For a label with a long text, helper text or an error message use `option-row` below.
+
+### Checkbox
+
+`option-row` is only the arrangement: control on the left, texts in a column on the right.
+
+```html
+<div class="option-row">
+  <div><input type="checkbox" id="agree" name="agree" /></div>
+  <div>
+    <label for="agree">I agree to the terms and conditions</label>
+    <div class="helper-text">Please read the policies first.</div>
+    <div class="error">You must check this box to continue.</div>
+  </div>
 </div>
 ```
 
-- Flat structure: no extra `div`s around the input or the texts.
-- `<label>` directly after its `<input>`.
-- Text never wraps under the box: input is column one, everything else is column two.
+- Exactly two child `div`s: the first holds only the control, the second holds `label`, optional `helper-text`, optional `error`.
+- Text never wraps under the box.
+- One option per `option-row`.
 
 ### Radio group
 
-One wrapper for the whole group. Repeat `input`, `label`, optional `helper-text`, optional `error` for each option.
+One `option-row` per option, rows directly one after another. That is the whole group: no element around it is needed.
 
 ```html
-<div class="radio-wrapper">
-  <input type="radio" id="plan-standard" name="plan" checked />
-  <label for="plan-standard">Standard plan</label>
-  <div class="helper-text">Basic compute resources.</div>
-
-  <input type="radio" id="plan-advanced" name="plan" />
-  <label for="plan-advanced">Advanced plan</label>
-  <div class="helper-text">For data-intensive workloads.</div>
+<div class="option-row">
+  <div><input type="radio" id="plan-standard" name="plan" checked /></div>
+  <div>
+    <label for="plan-standard">Standard plan</label>
+    <div class="helper-text">Basic compute resources.</div>
+  </div>
+</div>
+<div class="option-row">
+  <div><input type="radio" id="plan-advanced" name="plan" /></div>
+  <div>
+    <label for="plan-advanced">Advanced plan</label>
+    <div class="helper-text">For data-intensive workloads.</div>
+  </div>
 </div>
 ```
 
-`checkbox-wrapper` and `radio-wrapper` behave the same. The look comes from the `type` of the input. A group of checkboxes in one wrapper works the same way as a radio group.
+The look comes from the `type` of the input, so a list of checkboxes is written the same way. Keep the rows adjacent:
+the spacing of the group depends on it.
+
+`checkbox-wrapper` and `radio-wrapper` are the old markup (flat `input` + `label` in one wrapper). They no longer do
+the layout. When you meet them, rewrite to `option-row`.
 
 ### Buttons
 
@@ -218,13 +250,15 @@ its own. Do not use it as a title of a single input, textarea or select: those a
 
 | State            | How to set it                                                                                                                                                        |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Error            | `data-error` attribute on the wrapper (`input-wrapper`, `checkbox-wrapper`, `radio-wrapper`)                                                                         |
+| Error            | `data-error` attribute on the wrapper (`input-wrapper`, `option-row`). Checkbox / radio without a row: `aria-invalid="true"` on the control                          |
 | Error, automatic | native validation: `required`, `type="email"`, `pattern`, `min`... The browser applies the same look after the user has interacted with the field or tried to submit |
 | Disabled         | native `disabled` attribute on the control or button                                                                                                                 |
 | Hide helper      | `hide-helper` class on the wrapper or any parent                                                                                                                     |
 
 - `.error` elements are hidden by default and visible only in the error state. Always write them in the HTML, do not create them from JavaScript.
 - `data-error` goes on the wrapper, never on the control.
+- In a group every `option-row` has its own `data-error`: set it on the rows which should show the error.
+- `data-error` on any parent also turns the checkboxes / radios inside it red.
 - In a radio/checkbox group only the disabled option is dimmed.
 
 ```js
@@ -265,11 +299,12 @@ Keep `--gcp-css-font-size` at 16px or more, otherwise iOS Safari zooms the page 
 
 ## 7. Do not
 
-- Do not put `<label>` before the control, and do not wrap the control in the label.
+- Do not put `<label>` before the control, and do not wrap the control in the label (inside `input-wrapper`. A checkbox / radio without a row takes any markup).
 - Do not omit `placeholder` on `input` / `textarea`.
 - Do not add a heading or an extra label above a field with a floating label (`input`, `textarea`, `select`). The
   floating label is its name: a second one only repeats it and takes the space the floating label saves.
-- Do not add wrapper `div`s inside `checkbox-wrapper` / `radio-wrapper`.
+- Do not use `checkbox-wrapper` / `radio-wrapper`: use `option-row`.
+- Do not put anything except the two `div`s directly inside `option-row`, and nothing except the control in the first one.
 - Do not put two controls in one `input-wrapper`. For two fields side by side, put two wrappers in your own grid or flex container.
 - Do not write CSS for borders, focus rings or label positions of these components. Change variables instead.
 - Do not add JavaScript to float the label. It is pure CSS.
@@ -313,21 +348,32 @@ Tooltips (`gcp-tooltip` shown as a popover) also need the Popover API and CSS an
     <label for="desc">Description</label>
   </div>
 
-  <div class="radio-wrapper">
-    <input type="radio" id="plan-standard" name="plan" checked />
-    <label for="plan-standard">Standard plan</label>
-    <div class="helper-text">Basic compute resources.</div>
-
-    <input type="radio" id="plan-advanced" name="plan" />
-    <label for="plan-advanced">Advanced plan</label>
-    <div class="helper-text">For data-intensive workloads.</div>
+  <div class="option-row">
+    <div><input type="radio" id="plan-standard" name="plan" checked /></div>
+    <div>
+      <label for="plan-standard">Standard plan</label>
+      <div class="helper-text">Basic compute resources.</div>
+    </div>
+  </div>
+  <div class="option-row">
+    <div><input type="radio" id="plan-advanced" name="plan" /></div>
+    <div>
+      <label for="plan-advanced">Advanced plan</label>
+      <div class="helper-text">For data-intensive workloads.</div>
+    </div>
   </div>
 
-  <div class="checkbox-wrapper">
-    <input type="checkbox" id="agree" name="agree" required />
-    <label for="agree">I agree to the terms and conditions</label>
-    <div class="error">You must agree to continue.</div>
+  <div class="option-row">
+    <div><input type="checkbox" id="agree" name="agree" required /></div>
+    <div>
+      <label for="agree">I agree to the terms and conditions</label>
+      <div class="error">You must agree to continue.</div>
+    </div>
   </div>
+
+  <p>
+    <label><input type="checkbox" name="news" /> Send me news</label>
+  </p>
 
   <button type="submit">Create</button>
   <button type="button" class="secondary">Cancel</button>

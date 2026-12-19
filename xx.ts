@@ -40,25 +40,24 @@ EEE
 echo -e "\n      Press enter to continue\n"
 read
 
-TARGET="."
-
-# detect python version and run one or another version
-cd "\${TARGET}"
-if python3 -c "import http.server" > /dev/null 2>&1; then
-    echo -e "\nrunning: python3 -m http.server \${PORT}\n"
-    python3 -m http.server \${PORT}
-elif python -c "import http.server" > /dev/null 2>&1; then
-    echo -e "\nrunning: python -m http.server \${PORT}\n"
-    python -m http.server \${PORT}
-elif python -c "import SimpleHTTPServer" > /dev/null 2>&1; then
-    echo -e "\nrunning: python -m SimpleHTTPServer \${PORT}\n"
-    python -m SimpleHTTPServer \${PORT}
-else
-    echo -e "\nPython http server module not found\n"
-    exit 1
-fi
+# the server itself lives in server.sh: the tests (xx test, xx test-ci) start exactly the same one
+PORT="\${PORT}" /bin/bash server.sh
 `,
-      description: `static http server of this directory (index.html) on http://localhost:4286`,
+      description: `static http server of this directory (index.html) on http://localhost:4286  [server.sh]`,
+    },
+    [`test`]: {
+      command: `
+set -e
+NODE_OPTIONS="" /bin/bash playwright.sh "\${@}"
+`,
+      description: `playwright tests in browsers of this machine, args go to playwright (--project chromium, -g "level 1", --ui)  [playwright.sh]`,
+    },
+    [`test-ci`]: {
+      command: `
+set -e
+NODE_OPTIONS="" /bin/bash playwright-docker.sh "\${@}"
+`,
+      description: `playwright tests in docker, exactly as the github action does, args go to playwright  [playwright-docker.sh]`,
     },
     [`style:check`]: {
       command: `

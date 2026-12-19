@@ -198,7 +198,6 @@
               HTML source from following it. This way you can reach the highlighted code and select it.
             </alert-box>
             <p><a href="compare.html">compare: native vs gcp-css checkbox and radio</a></p>
-            <p><a href="layout.html">layout: checkbox and radio, look separated from layout</a></p>
           </div>
           <!-- RIGHT COLUMN (Form Components) -->
           <div class="layout-right">
@@ -310,25 +309,35 @@
 
                 <a href="#" target="_blank">external link</a> some more
               </p>
-              <div class="gcp-css checkbox-wrapper" id="agree-wrapper">
+              <div class="gcp-css option-row" id="agree-wrapper">
                 <!-- aria-describedby: the same story as in the first field -->
-                <input type="checkbox" id="agree" name="agree" aria-describedby="agree-helper" />
-                <label for="agree">I agree to the terms and conditions</label>
-                <div class="helper-text" id="agree-helper">Please ensure you have read the policies.</div>
-                <div class="error" id="agree-error">You must check this box to continue.</div>
+                <div><input type="checkbox" id="agree" name="agree" aria-describedby="agree-helper" /></div>
+                <div>
+                  <label for="agree">I agree to the terms and conditions</label>
+                  <div class="helper-text" id="agree-helper">Please ensure you have read the policies.</div>
+                  <div class="error" id="agree-error">You must check this box to continue.</div>
+                </div>
               </div>
 
               <h2 class="gcp-css">Radio section</h2>
               <!-- Field 7 (Radio Buttons) -->
-              <div class="gcp-css radio-wrapper" id="radio-wrapper">
-                <input type="radio" id="opt1" name="plan" checked aria-describedby="opt1-helper" />
-                <label for="opt1">Standard Plan</label>
-                <div class="helper-text" id="opt1-helper">Basic compute resources and standard storage.</div>
-
-                <input type="radio" id="opt2" name="plan" aria-describedby="opt2-helper" />
-                <label for="opt2">Advanced Plan</label>
-                <div class="helper-text" id="opt2-helper">High-performance resources for data-intensive workloads.</div>
-                <div class="error" id="opt2-error">This plan is currently unavailable in your region.</div>
+              <!-- one option-row per option, rows one after another are the group -->
+              <div class="gcp-css option-row" id="opt1-wrapper">
+                <div><input type="radio" id="opt1" name="plan" checked aria-describedby="opt1-helper" /></div>
+                <div>
+                  <label for="opt1">Standard Plan</label>
+                  <div class="helper-text" id="opt1-helper">Basic compute resources and standard storage.</div>
+                </div>
+              </div>
+              <div class="gcp-css option-row" id="opt2-wrapper">
+                <div><input type="radio" id="opt2" name="plan" aria-describedby="opt2-helper" /></div>
+                <div>
+                  <label for="opt2">Advanced Plan</label>
+                  <div class="helper-text" id="opt2-helper">
+                    High-performance resources for data-intensive workloads.
+                  </div>
+                  <div class="error" id="opt2-error">This plan is currently unavailable in your region.</div>
+                </div>
               </div>
 
               <br />

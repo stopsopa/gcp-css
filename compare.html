@@ -14,12 +14,18 @@
       Compare page: how native checkbox / radio behave and how gcp-css ones behave in exactly the same markup.
       Documentation: CONTEXT.md, section "compare.html".
 
-      Every case is written ONCE in a <template data-case data-kind="checkbox|radio"> below and rendered 3 times by the script at the bottom:
-        1. native         - plain markup, no gcp-css class anywhere (browser defaults)
+      Every case is written ONCE in a <template data-case data-kind="checkbox|radio"> below and rendered 2 times by the script at the bottom:
+        1. native         - plain markup inside a plain <div>, no gcp-css class anywhere (browser defaults)
         2. gcp-css        - the same markup inside <div class="gcp-css">, nothing else added
-        3. gcp-css + wrapper - the same markup inside <div class="gcp-css"><div class="checkbox-wrapper|radio-wrapper">
-      ids / for / name get a suffix per column, so the three copies never interfere with each other.
+      ids / for / name get a suffix per column, so the two copies never interfere with each other.
       The page style below is NOT gcp-css and is only the layout of the comparison.
+
+      This page is also what the playwright tests measure (tests/position.spec.ts, "xx test"):
+        - every stage has data-testid="case-<n>-native" / "case-<n>-gcp": a new <template data-case> is a new test case,
+          nothing has to be added in the test
+        - compare.html?test = what the test opens: no ace-editor, and the same font / margin / padding forced
+          on everything except the controls in both columns (html.test rules below). Only the controls
+          are left to differ, so any difference in positions comes from them.
     -->
     <style>
       body {
@@ -47,7 +53,7 @@
       }
       .cols {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
       }
       .col {
@@ -94,6 +100,15 @@
       .narrow .col {
         max-width: 220px;
       }
+      /* test mode (compare.html?test), see the comment at the top */
+      html.test .stage,
+      html.test .stage *:not(input) {
+        font:
+          16px / normal system-ui,
+          sans-serif !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
     </style>
   </head>
   <body>
@@ -109,9 +124,8 @@
       >
     </div>
     <p>
-      Left: native. Middle: the same markup under <code>gcp-css</code>, no wrapper. Right: the same markup, additionally
-      wrapped in <code>checkbox-wrapper</code> / <code>radio-wrapper</code>. Click the text, the box, use Tab and Space:
-      the line under each column logs what changed.
+      Left: native. Right: the same markup under <code>gcp-css</code>, nothing else added. Click the text, the box, use
+      Tab and Space: the line under each column logs what changed.
     </p>
 
     <div id="cases"></div>
@@ -345,28 +359,29 @@
 
     <script>
       (function () {
+        // both columns have the same structure (one div around the markup), the only difference is the class
         var cols = [
           {
             title: "native",
+            id: "native",
             build: function (h) {
-              return h;
+              return "<div>" + h + "</div>";
             },
           },
           {
-            title: "gcp-css (same markup, no wrapper)",
+            title: "gcp-css (same markup)",
+            id: "gcp",
             build: function (h) {
               return '<div class="gcp-css">' + h + "</div>";
-            },
-          },
-          {
-            title: "gcp-css + wrapper",
-            build: function (h, kind) {
-              return '<div class="gcp-css"><div class="' + kind + '-wrapper">' + h + "</div></div>";
             },
           },
         ];
         var root = document.getElementById("cases");
         var n = 0;
+        var caseNo = 0;
+        // compare.html?test - mode for the playwright tests, see the comment at the top
+        var testMode = new URLSearchParams(location.search).has("test");
+        document.documentElement.classList.toggle("test", testMode);
 
         function dedent(s) {
           var lines = s.replace(/^\n+|\s+$/g, "").split("\n");
@@ -391,6 +406,8 @@
           var kind = t.dataset.kind;
           var src = dedent(t.innerHTML);
           var sec = document.createElement("section");
+          caseNo += 1;
+          sec.dataset.testid = "case-" + caseNo;
           sec.className = "case" + ("narrow" in t.dataset ? " narrow" : "");
           sec.innerHTML =
             "<h3>" + t.dataset.title + "</h3>" + (t.dataset.note ? '<p class="note">' + t.dataset.note + "</p>" : "");
@@ -402,6 +419,7 @@
             col.className = "col";
             col.innerHTML = '<div class="title">' + c.title + '</div><div class="stage"></div><output></output>';
             var stage = col.querySelector(".stage");
+            stage.dataset.testid = "case-" + caseNo + "-" + c.id;
             stage.innerHTML = c.build(src, kind);
             stage.querySelectorAll("[id]").forEach(function (e) {
               e.id += sfx;
@@ -428,11 +446,13 @@
             grid.appendChild(col);
           });
           sec.appendChild(grid);
-          var ed = document.createElement("ace-editor");
-          ed.setAttribute("lang", "html");
-          ed.setAttribute("readonly", "");
-          ed.setAttribute("value", src);
-          sec.appendChild(ed);
+          if (!testMode) {
+            var ed = document.createElement("ace-editor");
+            ed.setAttribute("lang", "html");
+            ed.setAttribute("readonly", "");
+            ed.setAttribute("value", src);
+            sec.appendChild(ed);
+          }
           root.appendChild(sec);
         });
 

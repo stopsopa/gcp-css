@@ -23,14 +23,23 @@
          Real placeholder text also works: it is visible only when the field has focus.
        - <select> needs first <option value=""></option> to have label inside the field
 
-     Checkbox / radio (label never wraps under the box):
-       <div class="checkbox-wrapper">     (or "radio-wrapper" - both work the same)
-         <input type="checkbox" id="y" />
-         <label for="y">Label</label>                              <- directly after the input
-         <div class="helper-text">Helper</div>                     <- optional
-         <div class="error">Error message</div>                    <- optional
+     Checkbox / radio, the look:
+       <input type="checkbox"> and <input type="radio"> anywhere inside .gcp-css get the look and stay
+       in the flow exactly like the native control: no wrapper, no class, any markup
+         <label><input type="checkbox" /> Label</label>
+         <input type="radio" id="y" /> <label for="y">Label</label>
+         <p>Text <input type="checkbox" /> more text</p>
+
+     Checkbox / radio in a row (label never wraps under the box, place for helper and error):
+       <div class="option-row">
+         <div><input type="checkbox" id="y" /></div>               <- first div: only the control
+         <div>                                                     <- second div: texts
+           <label for="y">Label</label>
+           <div class="helper-text">Helper</div>                   <- optional
+           <div class="error">Error message</div>                  <- optional
+         </div>
        </div>
-       Repeat input + label (+ helper-text + error) in the same wrapper for a group of options.
+       One row = one option. Rows directly one after another are a group (radio group, list of checkboxes).
 
      Buttons: <button>, <input type="submit">, <input type="button">, <input type="reset">
        add class="secondary" for the secondary (text only) variant
@@ -56,9 +65,10 @@
          takes over the placement (this file then gives only the look)
 
    STATES
-     error    - add data-error attribute to the wrapper,
+     error    - add data-error attribute to the wrapper (input-wrapper, option-row: each row has its own),
                 or let the browser do it: native validation (required, type="email", pattern...)
                 triggers the same look through :user-invalid
+                checkbox / radio without a row: aria-invalid="true" on the control, or data-error on any parent
      .error   - element is visible only in the error state
      disabled - just the native disabled attribute on the control
      class="hide-helper" on the wrapper (or any parent) hides .helper-text
@@ -287,7 +297,9 @@
       display: none;
     }
 
-    &:is(.input-wrapper, .checkbox-wrapper, .radio-wrapper) > .error {
+    /* .checkbox-wrapper, .radio-wrapper: markup from before OPTION ROW, kept here so its .error stays hidden */
+    &:is(.input-wrapper, .checkbox-wrapper, .radio-wrapper) > .error,
+    &.option-row .error {
       display: none; /* shown only in the error state - see below */
       align-items: center;
       padding-top: 6px;
@@ -309,7 +321,8 @@
     }
 
     /* error state: data-error attribute on the wrapper OR native browser validation */
-    &:is(.input-wrapper, .checkbox-wrapper, .radio-wrapper):is([data-error], :has(:user-invalid)) > .error {
+    &:is(.input-wrapper, .checkbox-wrapper, .radio-wrapper):is([data-error], :has(:user-invalid)) > .error,
+    &.option-row:is([data-error], :has(:user-invalid)) .error {
       display: flex;
     }
 
@@ -462,125 +475,154 @@
     }
 
     /* -------------------------------------------------------------
-       CHECKBOX & RADIO
-       two columns: [input] [label, helper-text, error]
-       so text never goes under the checkbox/radio
+       CHECKBOX & RADIO: LOOK
+       Only the look of the control itself. In the flow of the page it behaves like the native one:
+       inline, in any markup (label around it, text on the left, in the middle of a sentence),
+       no wrapper and no class needed. No rule for label or parent here: arrangement is OPTION ROW below.
+       Compared with the native control, case by case and numerically: compare.html, tests/position.spec.ts
        ------------------------------------------------------------- */
-    &:is(.checkbox-wrapper, .radio-wrapper) {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      column-gap: 12px;
-      row-gap: 4px;
-      margin-bottom: var(--gcp-css-field-gap);
+    &:is(input[type="checkbox"], input[type="radio"]) {
+      appearance: none;
+      box-sizing: border-box;
+      display: inline-block; /* the same as native */
+      position: relative; /* for ::before */
+      width: 18px;
+      height: 18px;
+      margin: 0 3px 0 4px; /* native has a side margin too: "<input> text" must not stick */
+      padding: 0;
+      vertical-align: -3px; /* centers the 18px box on a line of 16px text */
+      /* "color" is the colour of checked state, tick/dot use it through currentColor */
+      color: var(--gcp-css-primary);
+      background-color: transparent;
+      border: 2px solid var(--gcp-css-gray-text);
+      border-radius: 2px;
+      transition:
+        background-color var(--gcp-css-transition),
+        border-color var(--gcp-css-transition);
 
-      > :not(input) {
-        grid-column: 2;
+      /* tick / dot: out of the flow, so the control has no content and only vertical-align places it */
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        transition: 120ms transform ease-in-out;
       }
 
-      > .helper-text,
-      > .error {
-        padding-top: 0;
+      &:checked {
+        border-color: currentColor;
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--gcp-css-primary);
+        outline-offset: 2px;
+      }
+
+      /* only the control: its label is not ours to style here */
+      &:disabled {
+        opacity: 0.6;
+      }
+
+      /* error: native validation, aria-invalid, or data-error on any parent */
+      &:is(:user-invalid, [aria-invalid="true"], [data-error] *) {
+        color: var(--gcp-css-error);
+        border-color: var(--gcp-css-error);
+      }
+    }
+
+    &:is(input[type="checkbox"]) {
+      &::before {
+        width: 5px;
+        height: 10px;
+        border-right: 2px solid white;
+        border-bottom: 2px solid white;
+        transform: translateY(-1px) rotate(45deg) scale(0);
+      }
+
+      &:checked {
+        background-color: currentColor;
+
+        &::before {
+          transform: translateY(-1px) rotate(45deg) scale(1);
+        }
+      }
+    }
+
+    &:is(input[type="radio"]) {
+      border-radius: 50%;
+
+      &::before {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background-color: currentColor;
+        transform: scale(0);
+      }
+
+      &:checked::before {
+        transform: scale(1);
+      }
+    }
+
+    /* -------------------------------------------------------------
+       OPTION ROW
+       two columns: [control] [label, helper-text, error]
+       so text never goes under the checkbox/radio.
+       Only the arrangement: it knows nothing about the look of the control (see above).
+       Rows one after another are a group.
+       ------------------------------------------------------------- */
+    &.option-row {
+      display: flex;
+      align-items: baseline; /* box on the baseline of the first text line */
+      column-gap: 12px;
+      font-size: var(--gcp-css-font-size);
+      color: var(--gcp-css-text);
+
+      > div:first-child {
+        flex: none;
+      }
+
+      > div:last-child {
+        flex: 1;
+        min-width: 0;
+      }
+
+      /* column-gap is the distance here, not the side margin of the standalone control */
+      input:is([type="checkbox"], [type="radio"]) {
+        margin: 0;
+        cursor: pointer;
       }
 
       label {
-        font-size: var(--gcp-css-font-size);
-        color: var(--gcp-css-text);
         cursor: pointer;
       }
 
-      input {
-        appearance: none;
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-        width: 18px;
-        height: 18px;
-        /* "color" is the colour of checked state, tick/dot use it through currentColor */
-        color: var(--gcp-css-primary);
-        background-color: transparent;
-        border: 2px solid var(--gcp-css-gray-text);
-        border-radius: 2px;
-        display: grid;
-        place-content: center;
-        cursor: pointer;
-        position: relative;
-        top: 2px; /* align element slightly down with font baseline */
-        transition:
-          background-color var(--gcp-css-transition),
-          border-color var(--gcp-css-transition);
-
-        &::before {
-          content: "";
-          transition: 120ms transform ease-in-out;
-        }
-
-        &:checked {
-          border-color: currentColor;
-        }
-
-        &:focus-visible {
-          outline: 2px solid var(--gcp-css-primary);
-          outline-offset: 2px;
-        }
-
-        /* next options in the group: more space above */
-        &:not(:first-child),
-        &:not(:first-child) + label {
-          margin-top: 12px;
-        }
-
-        /* only disabled option is dimmed, not the whole group */
-        &:disabled,
-        &:disabled + label,
-        &:disabled + label + .helper-text {
-          opacity: 0.6;
-          cursor: not-allowed;
-        }
+      .helper-text,
+      .error {
+        padding-top: 4px;
       }
 
-      input[type="checkbox"] {
-        &::before {
-          width: 5px;
-          height: 10px;
-          border-right: 2px solid white;
-          border-bottom: 2px solid white;
-          transform: translateY(-1px) rotate(45deg) scale(0);
-        }
-
-        &:checked {
-          background-color: currentColor;
-
-          &::before {
-            transform: translateY(-1px) rotate(45deg) scale(1);
-          }
-        }
+      &:is([data-error], :has(:user-invalid)) label {
+        color: var(--gcp-css-error);
       }
 
-      input[type="radio"] {
-        border-radius: 50%;
-
-        &::before {
-          width: 10px;
-          height: 10px;
-          border-radius: 50%;
-          background-color: currentColor;
-          transform: scale(0);
-        }
-
-        &:checked::before {
-          transform: scale(1);
-        }
+      /* only the disabled row is dimmed, not the whole group (the control dims itself, see the look) */
+      &:has(input:disabled) > div:last-child {
+        opacity: 0.6;
       }
 
-      &:is([data-error], :has(:user-invalid)) {
-        label {
-          color: var(--gcp-css-error);
-        }
+      &:has(input:disabled) :is(input, label) {
+        cursor: not-allowed;
+      }
 
-        input {
-          color: var(--gcp-css-error);
-          border-color: var(--gcp-css-error);
-        }
+      /* next rows of the group */
+      & + .option-row {
+        margin-top: 16px;
+      }
+
+      /* after the last row of the group (or the only row) */
+      &:not(:has(+ .option-row)) {
+        margin-bottom: var(--gcp-css-field-gap);
       }
     }
   }
