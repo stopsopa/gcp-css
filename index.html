@@ -389,6 +389,33 @@
               <a href="#" class="gcp-css secondary">Secondary link</a>
               <a href="#" class="gcp-css" target="_blank">External</a>
               <a class="gcp-css" aria-disabled="true">Disabled link</a>
+
+              <!--
+                BUTTON GROUPS: class="button-group" around buttons sticks them together side by side.
+                Only the outer corners of the group stay round. Works with buttons, inputs and <a class="gcp-css">.
+              -->
+              <h2 class="gcp-css">Button groups</h2>
+              <p class="gcp-css">Primary buttons, a 1px gap separates them:</p>
+              <div class="button-group" id="group-primary">
+                <button type="button" data-testid="group-primary-day">Day</button>
+                <button type="button" data-testid="group-primary-week">Week</button>
+                <button type="button" data-testid="group-primary-month">Month</button>
+              </div>
+
+              <p class="gcp-css"><br />Secondary buttons get an outline, one of them disabled:</p>
+              <div class="button-group" id="group-secondary">
+                <button type="button" class="secondary" data-testid="group-secondary-left">Left</button>
+                <button type="button" class="secondary" data-testid="group-secondary-center">Center</button>
+                <button type="button" class="secondary" data-testid="group-secondary-right" disabled>Right</button>
+              </div>
+
+              <p class="gcp-css"><br />Mixed, with a link, next to a regular button (the group is inline):</p>
+              <div class="button-group" id="group-mixed">
+                <input type="submit" value="Save" data-testid="group-mixed-save" />
+                <a href="#" class="gcp-css secondary" data-testid="group-mixed-draft">Save as draft</a>
+                <button type="button" class="secondary" data-testid="group-mixed-more">More</button>
+              </div>
+              <button type="button" class="secondary" data-testid="group-mixed-cancel">Cancel</button>
             </form>
 
             <!--

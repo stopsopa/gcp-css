@@ -207,6 +207,24 @@ Link that looks like a button (use it for navigation, keep `<button>` for action
 - `target="_blank"` still adds the "opens in new tab" icon, in the color of the button text.
 - Disabled: `<a>` has no `disabled` attribute. Use `<a class="gcp-css" aria-disabled="true">` and leave out `href`.
 
+### Button group
+
+Buttons stuck together side by side (segmented look): wrap them in `button-group`.
+
+```html
+<div class="button-group">
+  <button type="button">Day</button>
+  <button type="button">Week</button>
+  <button type="button">Month</button>
+</div>
+```
+
+- Only the outer corners of the group stay round.
+- Directly inside: only `<button>`, `<input type="submit|button|reset">` or `<a class="gcp-css">`. No other elements, no wrappers.
+- Primary buttons are separated by a 1px gap. `class="secondary"` buttons get an outline in a group, so each button is visible. Both kinds can be mixed.
+- The group is inline, like a single button: another button or text can stand next to it.
+- It is only the look. Which button is "active" is up to the page (for example primary for the active one, `secondary` for the rest).
+
 ### Text and links
 
 `h2` is a small section heading, `p` is a small gray paragraph, `a` is an underlined blue link.

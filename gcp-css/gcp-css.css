@@ -46,6 +46,14 @@
      Link that looks like a button: <a href="..." class="gcp-css"> (also with class="gcp-css secondary")
        the class has to be on the <a> itself - a plain <a> inside a .gcp-css area stays a regular link
        disabled look: aria-disabled="true" (and remove href)
+     Buttons stuck together, side by side (segmented look):
+       <div class="button-group">
+         <button type="button">Day</button>
+         <button type="button">Week</button>
+         <button type="button">Month</button>
+       </div>
+       - only buttons / <a class="gcp-css"> directly inside, primary or class="secondary" (secondary gets an outline)
+       - the group is inline, like a single button: text and other buttons can stand next to it
 
    STATES
      error    - add data-error attribute to the wrapper (input-wrapper, option-row: each row has its own),
@@ -260,6 +268,51 @@
 
         &:focus-visible {
           outline-offset: 0;
+        }
+      }
+    }
+
+    /* -------------------------------------------------------------
+       BUTTON GROUP
+       buttons stuck together side by side: only the outer corners of the group stay round.
+       Declared after BUTTONS and with a more specific selector on purpose: it overrides their radius and border.
+       ------------------------------------------------------------- */
+    &.button-group {
+      display: inline-flex;
+      vertical-align: middle;
+
+      > :is(input, button, a.gcp-css) {
+        border-radius: 0;
+
+        &:first-child {
+          border-top-left-radius: 4px;
+          border-bottom-left-radius: 4px;
+        }
+
+        &:last-child {
+          border-top-right-radius: 4px;
+          border-bottom-right-radius: 4px;
+        }
+
+        /* primary buttons: 1px of the background between them is the separator */
+        & + * {
+          margin-left: 1px;
+        }
+
+        /* focus ring and hover shadow of one button are not covered by its neighbours */
+        &:is(:hover, :focus-visible) {
+          position: relative;
+          z-index: 1;
+        }
+
+        /* secondary has no background, so in a group it gets an outline to show where each button ends */
+        &:is(.secondary, .white) {
+          border-color: var(--gcp-css-border);
+
+          /* two outlines next to each other overlap into one line */
+          & + :is(.secondary, .white) {
+            margin-left: -1px;
+          }
         }
       }
     }
