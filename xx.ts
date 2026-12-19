@@ -47,10 +47,20 @@ PORT="\${PORT}" /bin/bash server.sh
     },
     [`test`]: {
       command: `
-set -e
-NODE_OPTIONS="" /bin/bash playwright.sh "\${@}"
+cat <<EEE
+
+    # all tests, all browsers (chromium, firefox, webkit)
+    NODE_OPTIONS="" /bin/bash playwright.sh
+
+    # all tests, all browsers, headed mode (browser windows visible)
+    NODE_OPTIONS="" /bin/bash playwright.sh --headed
+
+    # single test in debug mode (playwright inspector): one browser, title of the test in -g
+    NODE_OPTIONS="" /bin/bash playwright.sh --project chromium -g "level 1, the same box: every rect equals native (enabled)" --debug
+
+EEE
 `,
-      description: `playwright tests in browsers of this machine, args go to playwright (--project chromium, -g "level 1", --ui)  [playwright.sh]`,
+      description: `prints how to run playwright tests in browsers of this machine: all, all headed, single in debug mode  [playwright.sh]`,
     },
     [`test-ci`]: {
       command: `

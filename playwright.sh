@@ -3,7 +3,7 @@
 #
 # Purpose:
 #   The only way the tests are started, everywhere:
-#     - on this machine:          "xx test"                    -> /bin/bash playwright.sh
+#     - on this machine:          /bin/bash playwright.sh      ("xx test" prints the ready commands)
 #     - in the docker container:  playwright-docker.sh         -> the same /bin/bash playwright.sh inside the container
 #       ("xx test-ci" and the github action, job "test" in .github/workflows/pages.yml)
 #   so there is no second copy of "how to run the tests" which could drift.

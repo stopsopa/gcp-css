@@ -27,7 +27,7 @@ Since the look was separated from the layout (css banner "CHECKBOX & RADIO: LOOK
 - `compare.html?test`: no `ace-editor`, and `html.test` rules force the same font / margin / padding on everything in a stage except the controls. Only the controls are left to differ.
 - `tests/position.spec.ts` opens that url and compares the gcp column with the native column numerically (no expected values in the test). Level 1: native control gets the box of ours (computed `width`, `height`, `margin`, `vertical-align`), every rect must be equal. Level 2: native untouched, only size independent things (vertical centre, gaps to neighbours, line height). Behaviour: same clicks and keys, same `checked:` log and focus.
 - A new `<template data-case>` is automatically a new test case.
-- Run: `xx test` (local browsers, `playwright.sh`), `xx test-ci` (docker, `playwright-docker.sh`, the same as job `test` in `.github/workflows/pages.yml`, which gates the deploy). Both use `server.sh` (= `xx server`) on the host through `server-ensure.sh`: reused when already running, else started and stopped.
+- Run: `/bin/bash playwright.sh [--headed | --project chromium -g "title" --debug]` (local browsers; `xx test` only prints these commands), `xx test-ci` (docker, `playwright-docker.sh`, the same as job `test` in `.github/workflows/pages.yml`, which gates the deploy). Both use `server.sh` (= `xx server`) on the host through `server-ensure.sh`: reused when already running, else started and stopped.
 
 ## Checkbox / radio: look separated from layout
 
