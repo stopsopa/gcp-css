@@ -4,7 +4,7 @@
  * =================
  */
 const WRAPPERS = ".layout-right :is(.input-wrapper, .option-row, .button-group)";
-const CONTROLS = "input, select, textarea, button";
+const CONTROLS = ":is(input, select, textarea, button):not(composite-select *)";
 const formEl = document.querySelector(".layout-right form");
 const sourceEl = document.querySelector("#source");
 const rangeEl = document.querySelector("#range");

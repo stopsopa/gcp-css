@@ -17,7 +17,9 @@ export {};
 type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
 const WRAPPERS = ".layout-right :is(.input-wrapper, .option-row, .button-group)";
-const CONTROLS = "input, select, textarea, button";
+// :not(composite-select *): controls rendered inside the third party select are its own business,
+// it is switched to error / disabled through its api (index-select.js)
+const CONTROLS = ":is(input, select, textarea, button):not(composite-select *)";
 
 const formEl = document.querySelector<HTMLFormElement>(".layout-right form")!;
 const sourceEl = document.querySelector<HTMLPreElement>("#source")!;

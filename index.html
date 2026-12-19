@@ -102,10 +102,9 @@
       .layout-right form {
         flex: none;
       }
-      /* F-REGIONS: the same distance to the next field as the gcp-css wrappers have */
+      /* F-REGIONS: the element is inline by default, the distance to the next field comes from its input-wrapper */
       .layout-right composite-select {
         display: block;
-        margin-bottom: var(--gcp-css-field-gap);
       }
 
       /* -------------------------------------------------------------
@@ -305,16 +304,25 @@
                 composite-select: multi-select, a pick toggles the item (index-select.js).
                 class="no-gcp-css": the component has its own look, without it gcp-css would style
                 the buttons and inputs it renders inside.
+
+                input-wrapper around it gives what the other fields have, UNDER the component, not inside it:
+                .error (visible only with data-error on the wrapper), .helper-text, the space below.
+                The error / disabled look of the component itself is switched through its api: index-select.js
+                follows data-error of this wrapper and the "Toggle All Disabled" checkbox.
               -->
-              <composite-select
-                id="regions"
-                class="no-gcp-css"
-                data-testid="regions-select"
-                selected-label="Regions"
-                options-show-filter="false"
-                options-show-footer="false"
-                container-position="bottom"
-              ></composite-select>
+              <div class="input-wrapper" id="regions-wrapper">
+                <composite-select
+                  id="regions"
+                  class="no-gcp-css"
+                  data-testid="regions-select"
+                  selected-label="Regions"
+                  options-show-filter="false"
+                  options-show-footer="false"
+                  container-position="bottom"
+                ></composite-select>
+                <div class="error" id="regions-error">Select at least one region</div>
+                <div class="helper-text" id="regions-helper">Regions where the resources will be created</div>
+              </div>
 
               <!-- Field 5 -->
               <div class="gcp-css input-wrapper" id="password-wrapper">

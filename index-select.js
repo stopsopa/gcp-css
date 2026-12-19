@@ -50,3 +50,33 @@ mgr.selected.getSubscriber().bind("onDelete", (id) => {
 
 // the clear button
 mgr.selected.getSubscriber().bind("onClear", () => select([]));
+
+/* -------------------------------------------------------------
+   Error and disabled state
+
+   The texts under the field (.error, .helper-text) are plain gcp-css, in the input-wrapper around the component.
+   The look of the component itself has its own api:
+     mgr.selected.setError(true | false)        red field
+     mgr.selected.setDisabled(true | false)     field can not be focused, so the dropdown never opens
+   (the same as attributes: selected-error, selected-disabled)
+   ------------------------------------------------------------- */
+const wrapper = document.getElementById("regions-wrapper");
+
+// error: one source of truth, data-error of the wrapper (set by "Toggle All Errors", or by any other code)
+function syncError() {
+  mgr.selected.setError(wrapper.hasAttribute("data-error"));
+}
+
+const observer = new MutationObserver(syncError);
+observer.observe(wrapper, { attributes: true, attributeFilter: ["data-error"] });
+syncError();
+
+// disabled: there is no native control of ours to read it from, so follow the checkbox of the demo
+document.getElementById("toggle-all-disabled").addEventListener("change", (e) => {
+  const disabled = e.target.checked;
+  mgr.selected.setDisabled(disabled);
+  mgr.options.setDisabled(disabled);
+  if (disabled) {
+    mgr.container.hide();
+  }
+});
