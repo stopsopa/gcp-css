@@ -10,8 +10,6 @@
     <title>gcp-css</title>
     <link rel="stylesheet" href="gcp-css/gcp-css.css" />
     <script src="https://stopsopa.github.io/alert-webcomponent/alert-box.js"></script>
-    <!-- interestfor polyfill for TOOLTIPS (https://github.com/mfreed7/interestfor): where interestfor is native it does nothing -->
-    <script type="module" src="https://cdn.jsdelivr.net/npm/interestfor/src/interestfor.min.js"></script>
     <script
       src="https://cdn.jsdelivr.net/gh/MarketingPipeline/GitHub-Ribbon-Web-Component/dist/github-ribbon-wc.min.js"
       defer
@@ -343,25 +341,10 @@
               <br />
               <input type="submit" value="Submit" />
               <input type="button" value="Cancel" class="secondary" />
-              <a href="#" class="gcp-css" interestfor="tip-link">Link button</a>
-              <a href="#" class="gcp-css secondary" interestfor="tip-secondary">Secondary link</a>
+              <a href="#" class="gcp-css">Link button</a>
+              <a href="#" class="gcp-css secondary">Secondary link</a>
               <a href="#" class="gcp-css" target="_blank">External</a>
               <a class="gcp-css" aria-disabled="true">Disabled link</a>
-
-              <!--
-                TOOLTIPS: class="gcp-tooltip" is the look, popover="hint" + interestfor (on the two links above
-                and on the button below) show it on hover and on keyboard focus (Tab). No JavaScript of ours:
-                the polyfill in <head> is only for browsers without native interestfor.
-              -->
-              <br /><br />
-              <button type="button" class="secondary" interestfor="tip-button">Button with a tooltip</button>
-              <span id="tip-link" popover="hint" class="gcp-tooltip"
-                >Tooltip of a link: hover it or reach it with Tab</span
-              >
-              <span id="tip-secondary" popover="hint" class="gcp-tooltip">The same on the secondary link</span>
-              <span id="tip-button" popover="hint" class="gcp-tooltip"
-                >class="gcp-tooltip": dark gray box, white text</span
-              >
             </form>
 
             <!--

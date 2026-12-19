@@ -207,36 +207,6 @@ Link that looks like a button (use it for navigation, keep `<button>` for action
 - `target="_blank"` still adds the "opens in new tab" icon, in the color of the button text.
 - Disabled: `<a>` has no `disabled` attribute. Use `<a class="gcp-css" aria-disabled="true">` and leave out `href`.
 
-### Tooltip
-
-`class="gcp-tooltip"` on any box (`span`, `div`...) gives the tooltip look: dark gray background, small white text.
-It is only the look and it is independent from the rest of the file: it works with or without a `gcp-css` area around
-it, and `no-gcp-css` does not turn it off.
-
-Show it with native HTML, no JavaScript: the Popover API and `interestfor`.
-
-```html
-<button interestfor="tip-save">Save</button>
-<a href="/docs" interestfor="tip-docs">Docs</a>
-
-<span id="tip-save" popover="hint" class="gcp-tooltip">Saves the project</span>
-<span id="tip-docs" popover="hint" class="gcp-tooltip">Opens the documentation</span>
-```
-
-- `interestfor="<id of the tooltip>"` on the element, `popover="hint"` + `class="gcp-tooltip"` on the tooltip. Every tooltip needs a unique `id`. The tooltip can be anywhere in the page (it is shown in the top layer), keep it close to its element.
-- It opens on mouse hover, on keyboard focus (Tab) and on long press, and closes by itself. Do not write JavaScript for it.
-- Placement: below the element, centered, above when there is no room below. Distance: `--gcp-css-tooltip-offset`.
-- Several elements can point to the same tooltip.
-- `interestfor` works only on `<button>` and `<a href>`, natively in Chrome / Edge 142+. For other browsers load the polyfill once per page (where the feature is native it does nothing):
-  `<script type="module" src="https://cdn.jsdelivr.net/npm/interestfor/src/interestfor.min.js"></script>`
-  (with a bundler: `npm install interestfor@latest`, then `import "interestfor";` once).
-- React: `popover="hint"`, `className="gcp-tooltip"`, lowercase `interestfor`.
-- Opened by a press instead (help next to a field): `<button popovertarget="tip-save">` and plain `popover` on the tooltip.
-- A tooltip on another element (`<span>`, `<td>`...) or in another position (right, top...): that is the job of the
-  popover skill (https://github.com/stopsopa/popover). Add `data-popover` to the tooltip: its `popover.css` then does the
-  placement and `gcp-tooltip` gives only the look. Demo: https://stopsopa.github.io/popover/demo/vanilla/tooltips.html?t=4
-- A tooltip is a short text. No buttons, links or form controls inside.
-
 ### Text and links
 
 `h2` is a small section heading, `p` is a small gray paragraph, `a` is an underlined blue link.
@@ -291,9 +261,6 @@ Override CSS variables on `:root` or on any container.
 | `--gcp-css-font-size`       | `16px`    | fields and labels                                                                                           |
 | `--gcp-css-small-font-size` | `12px`    | floated label, helper, error                                                                                |
 | `--gcp-css-field-gap`       | `19px`    | space below each wrapper                                                                                    |
-| `--gcp-css-tooltip-bg`      | `#3c4043` | background of `gcp-tooltip`                                                                                 |
-| `--gcp-css-tooltip-text`    | `#ffffff` | text of `gcp-tooltip`                                                                                       |
-| `--gcp-css-tooltip-offset`  | `6px`     | distance between `gcp-tooltip` and its element                                                              |
 
 Keep `--gcp-css-font-size` at 16px or more, otherwise iOS Safari zooms the page when a field gets focus.
 
@@ -313,8 +280,6 @@ Keep `--gcp-css-font-size` at 16px or more, otherwise iOS Safari zooms the page 
 ## 8. Browser support
 
 The file uses CSS nesting, `:has()` and `@scope`. It needs Chrome 118+, Safari 17.4+, Firefox 146+. In an older browser the whole file is ignored and the form shows as plain unstyled HTML, still usable.
-
-Tooltips (`gcp-tooltip` shown as a popover) also need the Popover API and CSS anchor positioning: Chrome 125+, Safari 26+, Firefox 147+.
 
 ## 9. Complete example
 

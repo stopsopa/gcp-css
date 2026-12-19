@@ -41,7 +41,6 @@ The CSS and the HTML are served as they are, no build step. The only generated f
 |             | H-CHECK, TEXT, F-AGREE       |                          |
 |             | H-RADIO, F-PLAN              |                          |
 |             | BUTTONS                      |                          |
-|             | TOOLTIPS                     |                          |
 +-------------+------------------------------+--------------------------+
 | IMPORT-BOX                                                            |
 +-----------------------------------------------------------------------+
@@ -78,23 +77,22 @@ These are demo tools. They are deliberately outside `.gcp-css` and use plain bro
 
 Each field shows one thing on purpose. Keep that purpose when editing.
 
-| Name         | Element                                          | Component              | What it demonstrates                                                                                                                                                                 |
-| ------------ | ------------------------------------------------ | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `F-NAME`     | `#name-wrapper`                                  | text input             | Basic field with error and helper. Wrapper has no `gcp-css` class: it gets the styles from the form. Holds the long accessibility comment.                                           |
-| `F-EMAIL`    | `#email-wrapper`                                 | email input            | `gcp-css` directly on the wrapper (the other way of switching styles on). Native `type="email"` validation.                                                                          |
-| `F-ADMIN`    | `#addremove-wrapper`                             | email input            | Field with helper text only, no `.error` element.                                                                                                                                    |
-| `NOTE`       | `<alert-box>`                                    | external web component | Not part of the library. Shows that foreign elements can sit inside the form.                                                                                                        |
-| `F-TYPE`     | `#type-wrapper`                                  | select                 | Floating label on a select, custom arrow, `required` (native validation).                                                                                                            |
-| `F-PASSWORD` | `#password-wrapper`                              | password input         | Browser autofill case.                                                                                                                                                               |
-| `H-DESC`     | `<h2>` "Description section"                     | heading                | Library `h2` style.                                                                                                                                                                  |
-| `F-DESC`     | `#desc-wrapper`                                  | textarea               | Floating label on a multi-line field, resize handle, auto-grow script.                                                                                                               |
-| `H-CHECK`    | `<h2>` "Checkbox section"                        | heading                | Library `h2` style.                                                                                                                                                                  |
-| `TEXT`       | `<p>` after `H-CHECK`                            | paragraph with links   | Library `p` style, a normal link, and a `target="_blank"` link with the new-tab icon.                                                                                                |
-| `F-AGREE`    | `#agree-wrapper`                                 | checkbox               | `option-row`: box left, label + helper + error right.                                                                                                                                |
-| `H-RADIO`    | `<h2>` "Radio section"                           | heading                | Library `h2` style.                                                                                                                                                                  |
-| `F-PLAN`     | `#opt1-wrapper`, `#opt2-wrapper`                 | radio group            | Two `option-row`s one after another, helper per option, error on the second option only.                                                                                             |
-| `BUTTONS`    | `<input>`s and `<a class="gcp-css">`s at the end | buttons                | Primary (`Submit`), secondary (`Cancel`, `class="secondary"`), and links that look like buttons (primary, secondary, `target="_blank"`, `aria-disabled`).                            |
-| `TOOLTIPS`   | `.gcp-tooltip` spans after `BUTTONS`             | tooltips               | Three `popover="hint"` tooltips shown with `interestfor` (hover, keyboard focus): on two links of `BUTTONS` and on one `<button>`. The `interestfor` polyfill is loaded in `<head>`. |
+| Name         | Element                                          | Component              | What it demonstrates                                                                                                                                      |
+| ------------ | ------------------------------------------------ | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `F-NAME`     | `#name-wrapper`                                  | text input             | Basic field with error and helper. Wrapper has no `gcp-css` class: it gets the styles from the form. Holds the long accessibility comment.                |
+| `F-EMAIL`    | `#email-wrapper`                                 | email input            | `gcp-css` directly on the wrapper (the other way of switching styles on). Native `type="email"` validation.                                               |
+| `F-ADMIN`    | `#addremove-wrapper`                             | email input            | Field with helper text only, no `.error` element.                                                                                                         |
+| `NOTE`       | `<alert-box>`                                    | external web component | Not part of the library. Shows that foreign elements can sit inside the form.                                                                             |
+| `F-TYPE`     | `#type-wrapper`                                  | select                 | Floating label on a select, custom arrow, `required` (native validation).                                                                                 |
+| `F-PASSWORD` | `#password-wrapper`                              | password input         | Browser autofill case.                                                                                                                                    |
+| `H-DESC`     | `<h2>` "Description section"                     | heading                | Library `h2` style.                                                                                                                                       |
+| `F-DESC`     | `#desc-wrapper`                                  | textarea               | Floating label on a multi-line field, resize handle, auto-grow script.                                                                                    |
+| `H-CHECK`    | `<h2>` "Checkbox section"                        | heading                | Library `h2` style.                                                                                                                                       |
+| `TEXT`       | `<p>` after `H-CHECK`                            | paragraph with links   | Library `p` style, a normal link, and a `target="_blank"` link with the new-tab icon.                                                                     |
+| `F-AGREE`    | `#agree-wrapper`                                 | checkbox               | `option-row`: box left, label + helper + error right.                                                                                                     |
+| `H-RADIO`    | `<h2>` "Radio section"                           | heading                | Library `h2` style.                                                                                                                                       |
+| `F-PLAN`     | `#opt1-wrapper`, `#opt2-wrapper`                 | radio group            | Two `option-row`s one after another, helper per option, error on the second option only.                                                                  |
+| `BUTTONS`    | `<input>`s and `<a class="gcp-css">`s at the end | buttons                | Primary (`Submit`), secondary (`Cancel`, `class="secondary"`), and links that look like buttons (primary, secondary, `target="_blank"`, `aria-disabled`). |
 
 The HTML comments in the file say "Field 1", "Field 2"... and the number 5 is used twice. Use the names from this table instead.
 
@@ -218,26 +216,22 @@ The file has comment banners with the same order.
 | `CSS-FIELD`    | banner `FLOATING LABELS`: `&.input-wrapper`                                          | `control`, `ring`, floating `label`, `arrow`, error and disabled states of text fields.                                                                        |
 | `CSS-CHECK`    | banner `CHECKBOX & RADIO: LOOK`: `&:is(input[type="checkbox"], input[type="radio"])` | Only the look of the control, anywhere in the scope: `box`, tick and dot, error and disabled states. Flows like the native control (`tests/position.spec.ts`). |
 | `CSS-ROW`      | banner `OPTION ROW`: `&.option-row`                                                  | Only the arrangement: control left, label + helper + error right, spacing of a group of rows.                                                                  |
-| `CSS-TOOLTIP`  | banner `TOOLTIP`, **after** `CSS-SCOPE`: `.gcp-tooltip`                              | Dark box with white text, and the default placement of a tooltip which is a popover (below its invoker, flips).                                                |
-
-`CSS-TOOLTIP` is the only part outside of `CSS-SCOPE`, on purpose: the class works anywhere, with or without `gcp-css` around it. Its placement rule is wrapped in `:where()` (no specificity) and skips `[data-popover]`, so popover.css of the [popover skill](https://github.com/stopsopa/popover) takes over when it is used.
 
 How `CSS-SCOPE` reads: inside it, `&` means "the element with class `gcp-css`, or any element inside it, up to the nearest `no-gcp-css`". Every top-level rule starts with `&` for that reason. New top-level rules must do the same, otherwise they will not apply to an element that carries `gcp-css` itself.
 
 ## Which CSS styles which part of the page
 
-| Page section                                           | Styled by                                        |
-| ------------------------------------------------------ | ------------------------------------------------ |
-| `F-NAME`, `F-EMAIL`, `F-ADMIN`, `F-PASSWORD`, `F-DESC` | `CSS-FIELD`, `CSS-MESSAGES`                      |
-| `F-TYPE`                                               | `CSS-FIELD` (including `arrow`), `CSS-MESSAGES`  |
-| `F-AGREE`, `F-PLAN`                                    | `CSS-CHECK`, `CSS-MESSAGES`                      |
-| `H-DESC`, `H-CHECK`, `H-RADIO`, `TEXT`                 | `CSS-TEXT`                                       |
-| `BUTTONS`                                              | `CSS-BUTTONS`                                    |
-| `TOOLTIPS`                                             | `CSS-TOOLTIP` (the button itself: `CSS-BUTTONS`) |
-| `NOTE`                                                 | its own shadow DOM (external component)          |
-| `TITLE`, `CONTROLS`, `SOURCE`, layout                  | page styles `P-*` in `index.html`                |
-| `IMPORT-BOX`                                           | browser default `<pre>` (no styles of its own)   |
-| all colours and sizes in `FORM`                        | `CSS-VARS`                                       |
+| Page section                                           | Styled by                                       |
+| ------------------------------------------------------ | ----------------------------------------------- |
+| `F-NAME`, `F-EMAIL`, `F-ADMIN`, `F-PASSWORD`, `F-DESC` | `CSS-FIELD`, `CSS-MESSAGES`                     |
+| `F-TYPE`                                               | `CSS-FIELD` (including `arrow`), `CSS-MESSAGES` |
+| `F-AGREE`, `F-PLAN`                                    | `CSS-CHECK`, `CSS-MESSAGES`                     |
+| `H-DESC`, `H-CHECK`, `H-RADIO`, `TEXT`                 | `CSS-TEXT`                                      |
+| `BUTTONS`                                              | `CSS-BUTTONS`                                   |
+| `NOTE`                                                 | its own shadow DOM (external component)         |
+| `TITLE`, `CONTROLS`, `SOURCE`, layout                  | page styles `P-*` in `index.html`               |
+| `IMPORT-BOX`                                           | browser default `<pre>` (no styles of its own)  |
+| all colours and sizes in `FORM`                        | `CSS-VARS`                                      |
 
 ## Rules for changing things
 
