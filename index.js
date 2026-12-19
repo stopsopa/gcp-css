@@ -139,6 +139,10 @@ function render(node, indent, target) {
   target.append(indent, box, "\n");
   box.append(span("src-tag", openTag(node, indent)));
   if (VOID.includes(tag)) return;
+  if (tag.includes("-")) {
+    box.append(span("src-tag", `</${tag}>`));
+    return;
+  }
   if (node instanceof HTMLTextAreaElement) {
     box.append(escapeText(node.value), span("src-tag", `</${tag}>`));
     return;
