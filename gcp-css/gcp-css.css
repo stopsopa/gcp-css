@@ -213,7 +213,8 @@
 
     &:is(h2) {
       font-size: 16px;
-      margin-bottom: 5px;
+      margin-top: 24px;
+      margin-bottom: 8px;
       font-weight: 500;
       color: #202124d4;
     }
