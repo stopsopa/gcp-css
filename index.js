@@ -66,10 +66,13 @@ function escapeText(value) {
 function tagName(node) {
   return node instanceof Element ? node.tagName.toLowerCase() : "";
 }
+function isDemoStyle(node) {
+  return node === formEl || node instanceof HTMLTextAreaElement;
+}
 function attributes(el) {
   const type = (el.getAttribute("type") || "text").toLowerCase();
   const attrs = new Map(Array.from(el.attributes).map((a) => [a.name, a.value]));
-  attrs.delete("style");
+  if (isDemoStyle(el)) attrs.delete("style");
   const flag = (name, on) => on ? attrs.set(name, "") : attrs.delete(name);
   if (el instanceof HTMLInputElement) {
     if (type === "checkbox" || type === "radio") {
@@ -215,7 +218,7 @@ formEl.addEventListener("input", scheduleRender);
 formEl.addEventListener("change", scheduleRender);
 formEl.addEventListener("reset", () => setTimeout(scheduleRender));
 new MutationObserver((mutations) => {
-  if (mutations.some((m) => m.attributeName !== "style")) scheduleRender();
+  if (mutations.some((m) => m.attributeName !== "style" || !isDemoStyle(m.target))) scheduleRender();
 }).observe(formEl, { attributes: true, childList: true, characterData: true, subtree: true });
 copyButton.addEventListener("click", async () => {
   await navigator.clipboard.writeText(sourceEl.textContent || "");
