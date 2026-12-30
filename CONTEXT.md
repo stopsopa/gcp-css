@@ -47,6 +47,7 @@ Purpose: the twin of `compare.html` for buttons and links (`<a class="gcp-css">`
 
 Purpose: playground of `gcp-css/gcp-css-number.js`: `<input type="number" data-gcp-number>` changed by pressing and moving the mouse or a finger left / right. Linked from `index.html`.
 
+- Source is `gcp-css/gcp-css-number.ts`. The `.js` is git-ignored: run `xx transpile` (`--watch`) after a clone and after every change, `xx type` only checks types. The github action builds it for github pages. It is not on jsdelivr (`@main` serves only committed files).
 - The module is optional and separate, `gcp-css.css` stays css only. It has only listeners on `document` (event delegation), no init. How it works: its top comment.
 - The css part is one rule, banner "DRAGGABLE NUMBER": `cursor: ew-resize`. It depends on the attribute only, css can't know whether the module is loaded.
 - The native up / down arrows are recognized by an `input` event which comes before the drag starts: the press is then left to the browser.

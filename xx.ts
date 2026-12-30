@@ -72,6 +72,20 @@ NODE_OPTIONS="" /bin/bash playwright-docker.sh "\${@}"
 `,
       description: `playwright tests in docker, exactly as the github action does, args go to playwright  [playwright-docker.sh]`,
     },
+    [`type`]: {
+      command: `
+set -e
+NODE_OPTIONS="" ./node_modules/.bin/tsc --noEmit
+`,
+      description: `typescript: check types of gcp-css/*.ts, writes nothing (the same check as in github action)  [tsconfig.json]`,
+    },
+    [`transpile`]: {
+      command: `
+set -e
+NODE_OPTIONS="" ./node_modules/.bin/tsc "\${@}"
+`,
+      description: `typescript: gcp-css/*.ts -> gcp-css/*.js (git-ignored), args go to tsc, for example --watch  [tsconfig.json]`,
+    },
     [`style:check`]: {
       command: `
 set -e

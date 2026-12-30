@@ -17,6 +17,7 @@ concurrency:
 
 jobs:
   # prettier check, the same as "xx style:check" locally (fix with "xx style:fix")
+  # and types, the same as "xx type"
   style:
     runs-on: ubuntu-latest
     steps:
@@ -34,6 +35,9 @@ jobs:
 
       - name: Prettier check
         run: npm run style:check
+
+      - name: Type check
+        run: npm run type
 
   # playwright tests in docker, the same as "xx test-ci" locally (playwright-docker.sh)
   # css which moved a checkbox / radio away from where the native one is must not reach the CDN
@@ -74,7 +78,22 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v6
 
-      # No build step: the repository is served as it is.
+      - name: Setup node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      # gcp-css/gcp-css-number.js is git-ignored: it exists only after this step.
+      # node_modules is removed, otherwise it would be published with the site.
+      - name: Transpile
+        run: |
+          npm ci
+          npm run transpile
+          test -s gcp-css/gcp-css-number.js
+          rm -rf node_modules
+
+      # Everything else is served as it is in the repository.
       # index.js is generated from index.ts and must be committed.
       - name: Upload site
         uses: actions/upload-pages-artifact@v5

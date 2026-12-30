@@ -95,7 +95,8 @@ Rules:
 </div>
 ```
 
-- Needs `gcp-css-number.js` (next to this `SKILL.md`), loaded once per page. The CSS alone gives only the `ew-resize`
+- Needs `gcp-css-number.js`, loaded once per page. It is a generated file, not in the repository: download it from
+  `https://stopsopa.github.io/gcp-css/gcp-css/gcp-css-number.js` (source: `gcp-css-number.ts` next to this `SKILL.md`). The CSS alone gives only the `ew-resize`
   cursor, so do not use the attribute without the module.
 - Inputs added to the page later work too, there is nothing to initialize.
 - 1 pixel = 1 `step`, with Shift 10 steps. `data-gcp-number-pixels="5"` (optional, default `1`): 1 step every 5 pixels.

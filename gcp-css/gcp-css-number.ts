@@ -1,5 +1,8 @@
 /*
-  gcp-css-number.js: drag left / right on a number input to change its value (like in Photoshop).
+  gcp-css-number: drag left / right on a number input to change its value (like in Photoshop).
+
+  Source: gcp-css-number.ts. gcp-css-number.js next to it is generated ("xx transpile") and git-ignored:
+  don't edit it. Published: https://stopsopa.github.io/gcp-css/gcp-css/gcp-css-number.js
 
   Optional companion of gcp-css.css (which stays a css only library): css can show the ew-resize cursor,
   but changing the value needs javascript. ES module without exports, loading it once is the whole setup:
@@ -30,8 +33,18 @@ const THRESHOLD_TOUCH = 8;
 
 const SHIFT_MULTIPLIER = 10;
 
-// { input, pointerId, x, y, startValue, dragging } from the press to the release, null otherwise
-let press = null;
+type Press = {
+  input: HTMLInputElement;
+  pointerId: number;
+  // place of the press, x moves along with the steps already made
+  x: number;
+  y: number;
+  startValue: string;
+  dragging: boolean;
+};
+
+// from the press to the release, null otherwise
+let press: Press | null = null;
 
 // Tells the browser to leave horizontal moves to this module, otherwise it takes the touch over for scrolling
 // (pointercancel). It has to be known before the touch starts, so it can't be set in the listeners below.
@@ -41,13 +54,13 @@ sheet.replaceSync(`${SELECTOR}:enabled:read-write { touch-action: pan-y pinch-zo
 document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
 
 // how many pixels of the move make one step, missing or wrong value = 1
-function pixelsPerStep(input) {
+function pixelsPerStep(input: HTMLInputElement) {
   const pixels = Number(input.getAttribute("data-gcp-number-pixels"));
 
   return pixels > 0 && Number.isFinite(pixels) ? pixels : 1;
 }
 
-function moveBySteps(input, steps) {
+function moveBySteps(input: HTMLInputElement, steps: number) {
   if (input.step.toLowerCase() === "any") {
     // stepUp() throws for step="any"
     const min = input.min === "" ? -Infinity : Number(input.min);
@@ -161,7 +174,7 @@ document.addEventListener("pointermove", (event) => {
   }
 });
 
-for (const type of ["pointerup", "pointercancel"]) {
+for (const type of ["pointerup", "pointercancel"] as const) {
   document.addEventListener(type, (event) => {
     if (press && event.pointerId === press.pointerId) {
       finish();

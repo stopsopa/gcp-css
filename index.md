@@ -8,7 +8,7 @@ Read this before changing anything in this directory. It gives every part of the
 | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `gcp-css/gcp-css.css`                 | **The library.** One CSS file that makes plain HTML forms look like Google Cloud Platform console forms. The only file other projects need.                                                                                            |
 | `index.html`                          | **Working demo and workshop** for the library. Every component in every state, with controls to switch states, and the HTML of the form printed live next to it (it follows every change of the form). New ideas are tried here first. |
-| `gcp-css/gcp-css-number.js`           | Optional ES module: `<input type="number" data-gcp-number>` changed by dragging left / right. Demo: `number.html`.                                                                                                                     |
+| `gcp-css/gcp-css-number.ts`           | Optional ES module: `<input type="number" data-gcp-number>` changed by dragging left / right. Demo: `number.html`. `gcp-css-number.js` is generated from it with `xx transpile` and git-ignored.                                       |
 | `gcp-css/SKILL.md`                    | Instructions for an AI assistant in **another project** on how to write HTML for the library.                                                                                                                                          |
 | `SUGGESTED_CHANGES.md`                | Review log: what was found, what was decided, what is still open (`DONE` / `OPEN` / `NOT A CONCERN`).                                                                                                                                  |
 | `THINGS_TO_ADD.md`                    | Ideas for new components and demo features. Nothing in it is implemented.                                                                                                                                                              |
@@ -23,7 +23,7 @@ Read this before changing anything in this directory. It gives every part of the
 ## How to view it
 
 Start the dev server from the repository root (`make start`) and open `/index.html` on the port from `NODE_API_PORT` in `.env`.
-The CSS and the HTML are served as they are, no build step. The only generated file is `index.js` (see "Script: `index.ts` → `index.js`" below).
+The CSS and the HTML are served as they are, no build step. The generated files are `gcp-css/gcp-css-number.js` (`xx transpile`, needed by `number.html`) and `index.js` (see "Script: `index.ts` → `index.js`" below).
 
 ## Page map
 

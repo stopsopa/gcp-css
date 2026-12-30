@@ -2,12 +2,15 @@
   "name": "gcp-css",
   "private": true,
   "scripts": {
+    "type": "tsc --noEmit",
+    "transpile": "tsc",
     "style:check": "prettier --config prettier.config.cjs --check .",
     "style:fix": "prettier --config prettier.config.cjs --write .",
     "style:list": "prettier --config prettier.config.cjs --list-different ."
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",
-    "prettier": "3.10.1"
+    "prettier": "3.10.1",
+    "typescript": "7.1.2"
   }
 }
