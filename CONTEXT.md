@@ -43,6 +43,13 @@ Purpose: the twin of `compare.html` for buttons and links (`<a class="gcp-css">`
 - Links keep the keyboard of a link (Enter yes, Space no): css can't change it, the page says it.
 - No tests yet (no `?test` mode).
 
+## Input group
+
+`.input-group` = buttons stuck to the sides of a field, demo: section "Input with buttons" of `index.html` (label + icon, then icons only).
+
+- The field is a nested regular `.input-wrapper`, not a bare input: the label overlaps the input in the grid of the wrapper, and a disabled button doesn't dim the field.
+- `error` / `helper-text` are children of the group. `data-error` goes on the group, buttons don't turn red (they are actions, not the value).
+
 ## Checkbox / radio: look separated from layout
 
 Status: **done** in `gcp-css/gcp-css.css` (2026-12-18), plan and reasoning: `PLAN.md`. The prototype page `layout.html` was removed after its css moved into the file.

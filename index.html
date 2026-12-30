@@ -517,6 +517,175 @@
               </div>
 
               <!--
+                INPUT GROUP: class="input-group" sticks buttons to the left / right side of a field.
+                The field is a regular input-wrapper, error and helper-text are in the group, after the buttons.
+              -->
+              <h2 class="gcp-css">Input with buttons</h2>
+              <p class="gcp-css">Buttons with a label and an icon:</p>
+              <div class="input-group" id="input-group-left-group">
+                <button type="button" class="secondary" data-testid="input-group-left-left">
+                  <span class="gcp-icon" data-icon="github"></span> GitHub
+                </button>
+                <div class="input-wrapper">
+                  <input
+                    type="text"
+                    id="input-group-left"
+                    placeholder="&nbsp;"
+                    aria-describedby="input-group-left-helper"
+                    data-testid="input-group-left"
+                  />
+                  <label for="input-group-left">Repository</label>
+                </div>
+                <div class="error" id="input-group-left-error">Repository not found</div>
+                <div class="helper-text" id="input-group-left-helper">Button on the left</div>
+              </div>
+              <div class="input-group" id="input-group-right-group">
+                <div class="input-wrapper">
+                  <input
+                    type="text"
+                    id="input-group-right"
+                    placeholder="&nbsp;"
+                    aria-describedby="input-group-right-helper"
+                    data-testid="input-group-right"
+                  />
+                  <label for="input-group-right">Repository</label>
+                </div>
+                <button type="button" data-testid="input-group-right-right">
+                  Options <span class="gcp-icon" data-icon="caret-down"></span>
+                </button>
+                <div class="error" id="input-group-right-error">Repository not found</div>
+                <div class="helper-text" id="input-group-right-helper">Button on the right</div>
+              </div>
+              <div class="input-group" id="input-group-both-group">
+                <button type="button" class="secondary" data-testid="input-group-both-left">
+                  <span class="gcp-icon" data-icon="github"></span> GitHub
+                </button>
+                <div class="input-wrapper">
+                  <input
+                    type="text"
+                    id="input-group-both"
+                    placeholder="&nbsp;"
+                    aria-describedby="input-group-both-helper"
+                    data-testid="input-group-both"
+                  />
+                  <label for="input-group-both">Repository</label>
+                </div>
+                <button type="button" data-testid="input-group-both-right">
+                  Options <span class="gcp-icon" data-icon="caret-down"></span>
+                </button>
+                <div class="error" id="input-group-both-error">Repository not found</div>
+                <div class="helper-text" id="input-group-both-helper">Button on both sides</div>
+              </div>
+              <div class="input-group" id="input-group-two-group">
+                <button type="button" class="secondary" data-testid="input-group-two-left">
+                  <span class="gcp-icon" data-icon="github"></span> GitHub
+                </button>
+                <button type="button" class="secondary" data-testid="input-group-two-left2">
+                  Branch <span class="gcp-icon" data-icon="caret-down"></span>
+                </button>
+                <div class="input-wrapper">
+                  <input
+                    type="text"
+                    id="input-group-two"
+                    placeholder="&nbsp;"
+                    aria-describedby="input-group-two-helper"
+                    data-testid="input-group-two"
+                  />
+                  <label for="input-group-two">Repository</label>
+                </div>
+                <button type="button" class="secondary" data-testid="input-group-two-right0">
+                  <span class="gcp-icon" data-icon="github"></span> Fork
+                </button>
+                <button type="button" data-testid="input-group-two-right">
+                  Options <span class="gcp-icon" data-icon="caret-down"></span>
+                </button>
+                <div class="error" id="input-group-two-error">Repository not found</div>
+                <div class="helper-text" id="input-group-two-helper">Two buttons on both sides</div>
+              </div>
+
+              <p class="gcp-css">The same with icons only (aria-label instead of the text):</p>
+              <div class="input-group" id="input-group-icon-left-group">
+                <button type="button" class="secondary" aria-label="GitHub" data-testid="input-group-icon-left-left">
+                  <span class="gcp-icon" data-icon="github"></span>
+                </button>
+                <div class="input-wrapper">
+                  <input
+                    type="text"
+                    id="input-group-icon-left"
+                    placeholder="&nbsp;"
+                    aria-describedby="input-group-icon-left-helper"
+                    data-testid="input-group-icon-left"
+                  />
+                  <label for="input-group-icon-left">Repository</label>
+                </div>
+                <div class="error" id="input-group-icon-left-error">Repository not found</div>
+                <div class="helper-text" id="input-group-icon-left-helper">Button on the left, icons only</div>
+              </div>
+              <div class="input-group" id="input-group-icon-right-group">
+                <div class="input-wrapper">
+                  <input
+                    type="text"
+                    id="input-group-icon-right"
+                    placeholder="&nbsp;"
+                    aria-describedby="input-group-icon-right-helper"
+                    data-testid="input-group-icon-right"
+                  />
+                  <label for="input-group-icon-right">Repository</label>
+                </div>
+                <button type="button" aria-label="Options" data-testid="input-group-icon-right-right">
+                  <span class="gcp-icon" data-icon="caret-down"></span>
+                </button>
+                <div class="error" id="input-group-icon-right-error">Repository not found</div>
+                <div class="helper-text" id="input-group-icon-right-helper">Button on the right, icons only</div>
+              </div>
+              <div class="input-group" id="input-group-icon-both-group">
+                <button type="button" class="secondary" aria-label="GitHub" data-testid="input-group-icon-both-left">
+                  <span class="gcp-icon" data-icon="github"></span>
+                </button>
+                <div class="input-wrapper">
+                  <input
+                    type="text"
+                    id="input-group-icon-both"
+                    placeholder="&nbsp;"
+                    aria-describedby="input-group-icon-both-helper"
+                    data-testid="input-group-icon-both"
+                  />
+                  <label for="input-group-icon-both">Repository</label>
+                </div>
+                <button type="button" aria-label="Options" data-testid="input-group-icon-both-right">
+                  <span class="gcp-icon" data-icon="caret-down"></span>
+                </button>
+                <div class="error" id="input-group-icon-both-error">Repository not found</div>
+                <div class="helper-text" id="input-group-icon-both-helper">Button on both sides, icons only</div>
+              </div>
+              <div class="input-group" id="input-group-icon-two-group">
+                <button type="button" class="secondary" aria-label="GitHub" data-testid="input-group-icon-two-left">
+                  <span class="gcp-icon" data-icon="github"></span>
+                </button>
+                <button type="button" class="secondary" aria-label="Branch" data-testid="input-group-icon-two-left2">
+                  <span class="gcp-icon" data-icon="caret-down"></span>
+                </button>
+                <div class="input-wrapper">
+                  <input
+                    type="text"
+                    id="input-group-icon-two"
+                    placeholder="&nbsp;"
+                    aria-describedby="input-group-icon-two-helper"
+                    data-testid="input-group-icon-two"
+                  />
+                  <label for="input-group-icon-two">Repository</label>
+                </div>
+                <button type="button" class="secondary" aria-label="Fork" data-testid="input-group-icon-two-right0">
+                  <span class="gcp-icon" data-icon="github"></span>
+                </button>
+                <button type="button" aria-label="Options" data-testid="input-group-icon-two-right">
+                  <span class="gcp-icon" data-icon="caret-down"></span>
+                </button>
+                <div class="error" id="input-group-icon-two-error">Repository not found</div>
+                <div class="helper-text" id="input-group-icon-two-helper">Two buttons on both sides, icons only</div>
+              </div>
+
+              <!--
                 SIZE: class="gcp-small" on a button, a group or any parent = everything inside smaller.
                 One variable does it: --gcp-css-button-scale (gcp-small = 0.8), any other value works too.
               -->

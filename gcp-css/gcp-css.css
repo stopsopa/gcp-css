@@ -12,6 +12,16 @@
 
    MARKUP (order of elements matters)
 
+     Buttons stuck to the left / right side of a text input or select (any number on each side):
+       <div class="input-group">
+         <button type="button" class="secondary">Before</button>
+         <div class="input-wrapper"> <input ... /> <label ...>Label</label> </div>
+         <button type="button">After</button>
+         <div class="error">Error message</div>                    <- optional, in the group, not in input-wrapper
+         <div class="helper-text">Helper</div>                     <- optional, in the group, not in input-wrapper
+       </div>
+       - error state: data-error on the input-group
+
      Text input / textarea / select with floating label:
        <div class="input-wrapper">
          <input type="text" id="x" placeholder=" " aria-describedby="x-helper" />
@@ -506,7 +516,7 @@
     }
 
     /* .checkbox-wrapper, .radio-wrapper: markup from before OPTION ROW, kept here so its .error stays hidden */
-    &:is(.input-wrapper, .button-group, .checkbox-wrapper, .radio-wrapper) > .error,
+    &:is(.input-wrapper, .input-group, .button-group, .checkbox-wrapper, .radio-wrapper) > .error,
     &.option-row .error {
       display: none; /* shown only in the error state - see below */
       align-items: center;
@@ -529,7 +539,10 @@
     }
 
     /* error state: data-error attribute on the wrapper OR native browser validation */
-    &:is(.input-wrapper, .button-group, .checkbox-wrapper, .radio-wrapper):is([data-error], :has(:user-invalid))
+    &:is(.input-wrapper, .input-group, .button-group, .checkbox-wrapper, .radio-wrapper):is(
+        [data-error],
+        :has(:user-invalid)
+      )
       > .error,
     &.option-row:is([data-error], :has(:user-invalid)) .error {
       display: flex;
@@ -653,7 +666,8 @@
       }
 
       /* error state - declared after focus rules above so it wins also when focused */
-      &:is([data-error], :has(:user-invalid)) {
+      /* data-error of an INPUT GROUP makes the field in it red too, :where() = doesn't change the specificity */
+      &:is([data-error], :has(:user-invalid), :where(.input-group[data-error] > *)) {
         input,
         textarea,
         select {
@@ -681,6 +695,97 @@
         & * {
           cursor: not-allowed;
         }
+      }
+    }
+
+    /* -------------------------------------------------------------
+       INPUT GROUP
+       buttons stuck to the left / right side of a field, any number on each side.
+       The field is a regular .input-wrapper (floating label, select arrow, states work as everywhere),
+       helper-text and error are children of the group, not of the .input-wrapper: they go below everything.
+       Declared after BUTTONS and FLOATING LABELS on purpose: it overrides their radius, border and margin.
+       ------------------------------------------------------------- */
+    &.input-group {
+      display: flex;
+      flex-wrap: wrap; /* helper-text and error in their own lines */
+      margin-bottom: var(--gcp-css-field-gap);
+
+      /* the field takes all the space left by the buttons */
+      > .input-wrapper {
+        flex: 1 1 0;
+        min-width: 100px;
+        margin-bottom: 0;
+        /* the border of the field and its focus ring are painted over the buttons on both sides */
+        position: relative;
+        z-index: 1;
+
+        &:not(:first-child) {
+          margin-left: -1px;
+
+          > :is(input, select, textarea) {
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+          }
+        }
+
+        &:has(+ :is(input, button, a.gcp-css)) > :is(input, select, textarea) {
+          border-top-right-radius: 0;
+          border-bottom-right-radius: 0;
+        }
+      }
+
+      /* no height here: flex stretches the buttons to the height of the field, also with gcp-small */
+      > :is(input, button, a.gcp-css) {
+        flex: none;
+        border-radius: 0;
+        white-space: nowrap;
+
+        &:first-child {
+          border-top-left-radius: 4px;
+          border-bottom-left-radius: 4px;
+        }
+
+        /* the last one of the row, not the last child: helper-text and error may follow */
+        &:nth-last-child(1 of :is(.input-wrapper, input, button, a.gcp-css)) {
+          border-top-right-radius: 4px;
+          border-bottom-right-radius: 4px;
+        }
+
+        /* borders next to each other overlap into one line */
+        &:not(:first-child) {
+          margin-left: -1px;
+        }
+
+        /* two primary buttons: 1px of the background between them is the separator, as in button-group */
+        &:not(.secondary, .white) + :is(input, button, a.gcp-css):not(.secondary, .white) {
+          margin-left: 1px;
+        }
+
+        /* the same outline as the field has */
+        &:is(.secondary, .white):not(.gcp-error) {
+          border-color: var(--gcp-css-border);
+        }
+
+        /* focus ring is not covered by the field (z-index: 1) */
+        &:focus-visible {
+          position: relative;
+          z-index: 2;
+        }
+
+        /* icon only: wider than in BUTTONS, follows the height of the field, which is taller than a button */
+        &[aria-label]:has(> .gcp-icon:only-child) {
+          width: calc(1lh + 6px);
+        }
+      }
+
+      > .helper-text,
+      > .error {
+        flex-basis: 100%;
+      }
+
+      /* disabled field: its helper text is dimmed too (a disabled button dims only itself) */
+      &:has(> .input-wrapper :disabled) > .helper-text {
+        opacity: 0.6;
       }
     }
 

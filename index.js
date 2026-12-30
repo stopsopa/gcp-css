@@ -3,7 +3,7 @@
  * Transpiled with transpile.ts, see transpile.ignore
  * =================
  */
-const WRAPPERS = ".layout-right :is(.input-wrapper, .option-row, .button-group)";
+const WRAPPERS = ".layout-right :is(.input-wrapper, .input-group, .option-row, .button-group)";
 const CONTROLS = ":is(input, select, textarea, button):not(composite-select *)";
 const formEl = document.querySelector(".layout-right form");
 const sourceEl = document.querySelector("#source");

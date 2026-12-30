@@ -275,6 +275,29 @@ Buttons stuck together side by side (segmented look): wrap them in `button-group
 - Disabled: native `disabled` on the buttons. When every button is disabled the helper text is dimmed too.
 - It is only the look. Which button is "active" is up to the page (for example primary for the active one, `secondary` for the rest).
 
+### Input with buttons
+
+Buttons stuck to the left and / or right side of a field: `input-group` around the buttons and a regular `input-wrapper`.
+
+```html
+<div class="input-group">
+  <button type="button" class="secondary"><span class="gcp-icon" data-icon="github"></span> GitHub</button>
+  <div class="input-wrapper">
+    <input type="text" id="repo" name="repo" placeholder=" " aria-describedby="repo-helper" />
+    <label for="repo">Repository</label>
+  </div>
+  <button type="button" aria-label="Options"><span class="gcp-icon" data-icon="caret-down"></span></button>
+  <div class="error" id="repo-error">Repository not found</div>
+  <div class="helper-text" id="repo-helper">Name of the repository</div>
+</div>
+```
+
+- Exactly one `input-wrapper`, with only the control and its `label`. Text input or `select`, not `textarea`.
+- Any number of buttons before and after it: the same elements as in `button-group`, directly inside, no wrappers.
+- `error` and `helper-text` are the last children of the `input-group`, not of the `input-wrapper`.
+- Error: `data-error` on the `input-group`. The field turns red, the buttons keep their look.
+- Buttons get the height of the field, the field takes the rest of the width. Do not set sizes.
+
 ### Text and links
 
 `h2` is a small section heading, `p` is a small gray paragraph, `a` is an underlined blue link.
@@ -286,13 +309,13 @@ its own. Do not use it as a title of a single input, textarea or select: those a
 
 ## 4. States
 
-| State            | How to set it                                                                                                                                                        |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Error            | `data-error` attribute on the wrapper (`input-wrapper`, `option-row`, `button-group`). Checkbox / radio without a row: `aria-invalid="true"` on the control          |
-| Error, automatic | native validation: `required`, `type="email"`, `pattern`, `min`... The browser applies the same look after the user has interacted with the field or tried to submit |
-| Error, 1 button  | `class="gcp-error"` on the button or `<a class="gcp-css">`, alone or in a `button-group`                                                                             |
-| Disabled         | native `disabled` attribute on the control or button                                                                                                                 |
-| Hide helper      | `hide-helper` class on the wrapper or any parent                                                                                                                     |
+| State            | How to set it                                                                                                                                                              |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Error            | `data-error` attribute on the wrapper (`input-wrapper`, `input-group`, `option-row`, `button-group`). Checkbox / radio without a row: `aria-invalid="true"` on the control |
+| Error, automatic | native validation: `required`, `type="email"`, `pattern`, `min`... The browser applies the same look after the user has interacted with the field or tried to submit       |
+| Error, 1 button  | `class="gcp-error"` on the button or `<a class="gcp-css">`, alone or in a `button-group`                                                                                   |
+| Disabled         | native `disabled` attribute on the control or button                                                                                                                       |
+| Hide helper      | `hide-helper` class on the wrapper or any parent                                                                                                                           |
 
 - `.error` elements are hidden by default and visible only in the error state. Always write them in the HTML, do not create them from JavaScript.
 - `data-error` goes on the wrapper, never on the control.
