@@ -84,8 +84,9 @@
         <h1>Number input changed by dragging</h1>
         <p><a href="index.html">back to the demo</a></p>
         <p>
-          Press on a field and move the mouse left / right: 1 pixel = 1 step, with <kbd>Shift</kbd> 10 steps.<br />
-          A click without a move works as always: focus and typing.
+          Press on a field and move the mouse or a finger left / right: 1 pixel = 1 step, with <kbd>Shift</kbd> 10
+          steps.<br />
+          A click or tap without a move works as always: focus and typing. Vertical move of a finger scrolls the page.
         </p>
         <p>Last event: <output id="log" data-testid="number-log">none</output></p>
 
@@ -286,8 +287,11 @@
             <tr>
               <td>Move before dragging starts</td>
               <td>fixed</td>
-              <td>3 pixels</td>
-              <td>Shorter move = regular click. Constant <code>THRESHOLD</code> in the module.</td>
+              <td>3 pixels, touch: 8</td>
+              <td>
+                Shorter move = regular click. Constants <code>THRESHOLD</code>, <code>THRESHOLD_TOUCH</code> in the
+                module.
+              </td>
             </tr>
           </tbody>
         </table>

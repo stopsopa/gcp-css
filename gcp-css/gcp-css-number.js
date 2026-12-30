@@ -17,19 +17,28 @@
     4. Events are the same as when a user types: "input" on every change of the value,
        one "change" at the end of the drag (only when the value is different than at the start).
 
-  Mouse only: on touch screens the same gesture scrolls the page.
+  Mouse, touch and pen. On touch screens the first move decides: horizontal = change the value,
+  vertical = scroll the page as always, tap = focus and keyboard.
   Works without gcp-css.css too, only the cursor is missing then.
 */
 
 const SELECTOR = 'input[type="number"][data-gcp-number]';
 
-// pixels, a hand shaking during a click must not change the value
+// pixels, a hand shaking during a click must not change the value, a finger is less precise than a mouse
 const THRESHOLD = 3;
+const THRESHOLD_TOUCH = 8;
 
 const SHIFT_MULTIPLIER = 10;
 
-// { input, pointerId, x, startValue, dragging } from the press to the release, null otherwise
+// { input, pointerId, x, y, startValue, dragging } from the press to the release, null otherwise
 let press = null;
+
+// Tells the browser to leave horizontal moves to this module, otherwise it takes the touch over for scrolling
+// (pointercancel). It has to be known before the touch starts, so it can't be set in the listeners below.
+// Here and not in gcp-css.css: without this module the inputs should keep the regular touch behaviour.
+const sheet = new CSSStyleSheet();
+sheet.replaceSync(`${SELECTOR}:enabled:read-write { touch-action: pan-y pinch-zoom; }`);
+document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
 
 // how many pixels of the move make one step, missing or wrong value = 1
 function pixelsPerStep(input) {
@@ -70,12 +79,17 @@ function finish() {
 }
 
 document.addEventListener("pointerdown", (event) => {
+  // the second finger
+  if (!event.isPrimary) {
+    return;
+  }
+
   // a press left without its release (for example released outside of the window)
   finish();
 
   const input = event.target;
 
-  if (event.pointerType !== "mouse" || event.button !== 0 || !(input instanceof HTMLInputElement)) {
+  if (event.button !== 0 || !(input instanceof HTMLInputElement)) {
     return;
   }
 
@@ -87,6 +101,7 @@ document.addEventListener("pointerdown", (event) => {
     input,
     pointerId: event.pointerId,
     x: event.clientX,
+    y: event.clientY,
     startValue: input.value,
     dragging: false,
   };
@@ -106,7 +121,17 @@ document.addEventListener("pointermove", (event) => {
   const distance = event.clientX - press.x;
 
   if (!press.dragging) {
-    if (Math.abs(distance) < THRESHOLD) {
+    const isMouse = event.pointerType === "mouse";
+    const horizontal = Math.abs(distance);
+    const vertical = Math.abs(event.clientY - press.y);
+
+    if (!isMouse && vertical >= THRESHOLD_TOUCH && vertical > horizontal) {
+      // scrolling of the page
+      press = null;
+      return;
+    }
+
+    if (horizontal < (isMouse ? THRESHOLD : THRESHOLD_TOUCH)) {
       return;
     }
 
@@ -136,8 +161,25 @@ document.addEventListener("pointermove", (event) => {
   }
 });
 
-document.addEventListener("pointerup", finish);
-document.addEventListener("pointercancel", finish);
+for (const type of ["pointerup", "pointercancel"]) {
+  document.addEventListener(type, (event) => {
+    if (press && event.pointerId === press.pointerId) {
+      finish();
+    }
+  });
+}
+
+// Second guard next to touch-action: the text inside of an input is a scrollable box of its own in some browsers,
+// which can still take a horizontal move over. pointermove comes before touchmove, so "dragging" is already decided.
+document.addEventListener(
+  "touchmove",
+  (event) => {
+    if (press && press.dragging && event.cancelable) {
+      event.preventDefault();
+    }
+  },
+  { passive: false },
+);
 
 // value changed by the browser before the drag started = the press is on the native up / down arrows: leave it to them
 document.addEventListener("input", (event) => {

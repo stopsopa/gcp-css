@@ -84,7 +84,7 @@ Rules:
 
 ### Number changed by dragging
 
-`data-gcp-number` on `<input type="number">`: press and move the mouse left / right to change the value (like in Photoshop).
+`data-gcp-number` on `<input type="number">`: press and move the mouse (or a finger) left / right to change the value (like in Photoshop).
 
 ```html
 <script type="module" src="/path/in/project/gcp-css-number.js"></script>
@@ -99,7 +99,8 @@ Rules:
   cursor, so do not use the attribute without the module.
 - Inputs added to the page later work too, there is nothing to initialize.
 - 1 pixel = 1 `step`, with Shift 10 steps. `data-gcp-number-pixels="5"` (optional, default `1`): 1 step every 5 pixels.
-- `min` and `max` are respected. Mouse only.
+- `min` and `max` are respected.
+- Touch: horizontal move changes the value, vertical scrolls the page, tap focuses. The module sets `touch-action` itself.
 - Fires `input` on every change and one `change` at the end of the drag. Disabled and readonly inputs are skipped.
 
 ### Textarea

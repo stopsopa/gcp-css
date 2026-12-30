@@ -45,7 +45,7 @@ Purpose: the twin of `compare.html` for buttons and links (`<a class="gcp-css">`
 
 ## number.html
 
-Purpose: playground of `gcp-css/gcp-css-number.js`: `<input type="number" data-gcp-number>` changed by pressing and moving the mouse left / right. Linked from `index.html`.
+Purpose: playground of `gcp-css/gcp-css-number.js`: `<input type="number" data-gcp-number>` changed by pressing and moving the mouse or a finger left / right. Linked from `index.html`.
 
 - The module is optional and separate, `gcp-css.css` stays css only. It has only listeners on `document` (event delegation), no init. How it works: its top comment.
 - The css part is one rule, banner "DRAGGABLE NUMBER": `cursor: ew-resize`. It depends on the attribute only, css can't know whether the module is loaded.
