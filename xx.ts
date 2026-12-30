@@ -30,7 +30,7 @@ type Ctx = {
 
 export default (setup: Commands, ctx: Ctx): Commands => {
   return {
-    [`server`]: {
+    [`dev`]: {
       command: `
 PORT="4286"
 cat <<EEE
