@@ -1,7 +1,7 @@
 {
   // Browser modules of the library: gcp-css/*.ts -> gcp-css/*.js (the .js is git-ignored).
   //   xx type       only checks the types
-  //   xx transpile  writes the .js next to the .ts
+  //   xx transpile  checks the types, then esbuild writes the minified .js next to the .ts
   // index.ts is not here on purpose: it has its own transpiler (index.md, "Script: index.ts -> index.js").
   "include": ["gcp-css/**/*.ts"],
   "compilerOptions": {
@@ -13,6 +13,7 @@
     "types": [],
     "strict": true,
     "erasableSyntaxOnly": true,
-    "noEmitOnError": true
+    "isolatedModules": true,
+    "noEmit": true
   }
 }

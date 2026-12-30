@@ -6,3 +6,6 @@ package-lock.json
 # generated from index.ts by the transpiler, overwritten on every run
 index.js
 popover/
+
+# generated from gcp-css/gcp-css-number.ts (xx transpile), minified
+gcp-css/gcp-css-number.js

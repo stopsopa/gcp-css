@@ -82,9 +82,10 @@ NODE_OPTIONS="" ./node_modules/.bin/tsc --noEmit
     [`transpile`]: {
       command: `
 set -e
-NODE_OPTIONS="" ./node_modules/.bin/tsc "\${@}"
+NODE_OPTIONS="" ./node_modules/.bin/tsc --noEmit
+NODE_OPTIONS="" ./node_modules/.bin/esbuild gcp-css/*.ts --outdir=gcp-css --format=esm --target=es2022 --minify "\${@}"
 `,
-      description: `typescript: gcp-css/*.ts -> gcp-css/*.js (git-ignored), args go to tsc, for example --watch  [tsconfig.json]`,
+      description: `check types, then gcp-css/*.ts -> minified gcp-css/*.js (git-ignored), args go to esbuild, for example --watch  [tsconfig.json]`,
     },
     [`style:check`]: {
       command: `
