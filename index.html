@@ -108,6 +108,26 @@
       .layout-right composite-select {
         display: block;
       }
+      /*
+        composite-select in an input-group (buttons on its sides). It is class="no-gcp-css" with its own css,
+        so gcp-css.css does not reach inside: the two things the group needs are done here.
+          margin: 1px  - its border is a box-shadow ring drawn 1px OUTSIDE of its box: with the margin the ring
+                         lands exactly on the borders of the buttons, and the buttons get the height of the ring
+          radius       - square corners on the sides where a button is stuck
+      */
+      .input-group > .input-wrapper {
+        > composite-select {
+          margin: 1px;
+        }
+        &:not(:first-child) .selected-section {
+          border-top-left-radius: 0;
+          border-bottom-left-radius: 0;
+        }
+        &:has(+ :is(input, button, a.gcp-css)) .selected-section {
+          border-top-right-radius: 0;
+          border-bottom-right-radius: 0;
+        }
+      }
 
       /* -------------------------------------------------------------
          HTML SOURCE OF THE FORM
@@ -683,6 +703,366 @@
                 </button>
                 <div class="error" id="input-group-icon-two-error">Repository not found</div>
                 <div class="helper-text" id="input-group-icon-two-helper">Two buttons on both sides, icons only</div>
+              </div>
+
+              <!-- the same with a select: nothing changes, the field is still an input-wrapper -->
+              <h2 class="gcp-css">Select with buttons</h2>
+              <p class="gcp-css">Buttons with a label and an icon:</p>
+              <div class="input-group" id="select-group-left-group">
+                <button type="button" class="secondary" data-testid="select-group-left-left">
+                  <span class="gcp-icon" data-icon="github"></span> GitHub
+                </button>
+                <div class="input-wrapper">
+                  <select
+                    id="select-group-left"
+                    aria-describedby="select-group-left-helper"
+                    data-testid="select-group-left"
+                  >
+                    <option value selected></option>
+                    <option value="main">main</option>
+                    <option value="develop">develop</option>
+                    <option value="release">release</option></select
+                  ><label for="select-group-left">Branch</label>
+                </div>
+                <div class="error" id="select-group-left-error">Pick a branch</div>
+                <div class="helper-text" id="select-group-left-helper">Button on the left</div>
+              </div>
+              <div class="input-group" id="select-group-right-group">
+                <div class="input-wrapper">
+                  <select
+                    id="select-group-right"
+                    aria-describedby="select-group-right-helper"
+                    data-testid="select-group-right"
+                  >
+                    <option value selected></option>
+                    <option value="main">main</option>
+                    <option value="develop">develop</option>
+                    <option value="release">release</option></select
+                  ><label for="select-group-right">Branch</label>
+                </div>
+                <button type="button" data-testid="select-group-right-right">
+                  Options <span class="gcp-icon" data-icon="caret-down"></span>
+                </button>
+                <div class="error" id="select-group-right-error">Pick a branch</div>
+                <div class="helper-text" id="select-group-right-helper">Button on the right</div>
+              </div>
+              <div class="input-group" id="select-group-both-group">
+                <button type="button" class="secondary" data-testid="select-group-both-left">
+                  <span class="gcp-icon" data-icon="github"></span> GitHub
+                </button>
+                <div class="input-wrapper">
+                  <select
+                    id="select-group-both"
+                    aria-describedby="select-group-both-helper"
+                    data-testid="select-group-both"
+                  >
+                    <option value selected></option>
+                    <option value="main">main</option>
+                    <option value="develop">develop</option>
+                    <option value="release">release</option></select
+                  ><label for="select-group-both">Branch</label>
+                </div>
+                <button type="button" data-testid="select-group-both-right">
+                  Options <span class="gcp-icon" data-icon="caret-down"></span>
+                </button>
+                <div class="error" id="select-group-both-error">Pick a branch</div>
+                <div class="helper-text" id="select-group-both-helper">Button on both sides</div>
+              </div>
+              <div class="input-group" id="select-group-two-group">
+                <button type="button" class="secondary" data-testid="select-group-two-left">
+                  <span class="gcp-icon" data-icon="github"></span> GitHub
+                </button>
+                <button type="button" class="secondary" data-testid="select-group-two-left2">
+                  Branch <span class="gcp-icon" data-icon="caret-down"></span>
+                </button>
+                <div class="input-wrapper">
+                  <select
+                    id="select-group-two"
+                    aria-describedby="select-group-two-helper"
+                    data-testid="select-group-two"
+                  >
+                    <option value selected></option>
+                    <option value="main">main</option>
+                    <option value="develop">develop</option>
+                    <option value="release">release</option></select
+                  ><label for="select-group-two">Branch</label>
+                </div>
+                <button type="button" class="secondary" data-testid="select-group-two-right0">
+                  <span class="gcp-icon" data-icon="github"></span> Fork
+                </button>
+                <button type="button" data-testid="select-group-two-right">
+                  Options <span class="gcp-icon" data-icon="caret-down"></span>
+                </button>
+                <div class="error" id="select-group-two-error">Pick a branch</div>
+                <div class="helper-text" id="select-group-two-helper">Two buttons on both sides</div>
+              </div>
+
+              <p class="gcp-css">The same with icons only:</p>
+              <div class="input-group" id="select-group-icon-left-group">
+                <button type="button" class="secondary" aria-label="GitHub" data-testid="select-group-icon-left-left">
+                  <span class="gcp-icon" data-icon="github"></span>
+                </button>
+                <div class="input-wrapper">
+                  <select
+                    id="select-group-icon-left"
+                    aria-describedby="select-group-icon-left-helper"
+                    data-testid="select-group-icon-left"
+                  >
+                    <option value selected></option>
+                    <option value="main">main</option>
+                    <option value="develop">develop</option>
+                    <option value="release">release</option></select
+                  ><label for="select-group-icon-left">Branch</label>
+                </div>
+                <div class="error" id="select-group-icon-left-error">Pick a branch</div>
+                <div class="helper-text" id="select-group-icon-left-helper">Button on the left, icons only</div>
+              </div>
+              <div class="input-group" id="select-group-icon-right-group">
+                <div class="input-wrapper">
+                  <select
+                    id="select-group-icon-right"
+                    aria-describedby="select-group-icon-right-helper"
+                    data-testid="select-group-icon-right"
+                  >
+                    <option value selected></option>
+                    <option value="main">main</option>
+                    <option value="develop">develop</option>
+                    <option value="release">release</option></select
+                  ><label for="select-group-icon-right">Branch</label>
+                </div>
+                <button type="button" aria-label="Options" data-testid="select-group-icon-right-right">
+                  <span class="gcp-icon" data-icon="caret-down"></span>
+                </button>
+                <div class="error" id="select-group-icon-right-error">Pick a branch</div>
+                <div class="helper-text" id="select-group-icon-right-helper">Button on the right, icons only</div>
+              </div>
+              <div class="input-group" id="select-group-icon-both-group">
+                <button type="button" class="secondary" aria-label="GitHub" data-testid="select-group-icon-both-left">
+                  <span class="gcp-icon" data-icon="github"></span>
+                </button>
+                <div class="input-wrapper">
+                  <select
+                    id="select-group-icon-both"
+                    aria-describedby="select-group-icon-both-helper"
+                    data-testid="select-group-icon-both"
+                  >
+                    <option value selected></option>
+                    <option value="main">main</option>
+                    <option value="develop">develop</option>
+                    <option value="release">release</option></select
+                  ><label for="select-group-icon-both">Branch</label>
+                </div>
+                <button type="button" aria-label="Options" data-testid="select-group-icon-both-right">
+                  <span class="gcp-icon" data-icon="caret-down"></span>
+                </button>
+                <div class="error" id="select-group-icon-both-error">Pick a branch</div>
+                <div class="helper-text" id="select-group-icon-both-helper">Button on both sides, icons only</div>
+              </div>
+              <div class="input-group" id="select-group-icon-two-group">
+                <button type="button" class="secondary" aria-label="GitHub" data-testid="select-group-icon-two-left">
+                  <span class="gcp-icon" data-icon="github"></span>
+                </button>
+                <button type="button" class="secondary" aria-label="Branch" data-testid="select-group-icon-two-left2">
+                  <span class="gcp-icon" data-icon="caret-down"></span>
+                </button>
+                <div class="input-wrapper">
+                  <select
+                    id="select-group-icon-two"
+                    aria-describedby="select-group-icon-two-helper"
+                    data-testid="select-group-icon-two"
+                  >
+                    <option value selected></option>
+                    <option value="main">main</option>
+                    <option value="develop">develop</option>
+                    <option value="release">release</option></select
+                  ><label for="select-group-icon-two">Branch</label>
+                </div>
+                <button type="button" class="secondary" aria-label="Fork" data-testid="select-group-icon-two-right0">
+                  <span class="gcp-icon" data-icon="github"></span>
+                </button>
+                <button type="button" aria-label="Options" data-testid="select-group-icon-two-right">
+                  <span class="gcp-icon" data-icon="caret-down"></span>
+                </button>
+                <div class="error" id="select-group-icon-two-error">Pick a branch</div>
+                <div class="helper-text" id="select-group-icon-two-helper">Two buttons on both sides, icons only</div>
+              </div>
+
+              <!--
+  the same with the composite-select web component (see F-REGIONS above: class="no-gcp-css", index-select.js).
+  Its corners and its 1px ring are its own css, gcp-css can't reach them: see the rule
+  ".input-group > .input-wrapper" in the <style> of this page.
+-->
+              <h2 class="gcp-css">Dropdown web component with buttons</h2>
+              <p class="gcp-css">Buttons with a label and an icon:</p>
+              <div class="input-group" id="dropdown-group-left-group">
+                <button type="button" class="secondary" data-testid="dropdown-group-left-left">
+                  <span class="gcp-icon" data-icon="github"></span> GitHub
+                </button>
+                <div class="input-wrapper">
+                  <composite-select
+                    id="dropdown-group-left"
+                    class="no-gcp-css"
+                    data-testid="dropdown-group-left"
+                    selected-label="Regions"
+                    options-show-filter="false"
+                    options-show-footer="false"
+                    container-position="bottom"
+                  ></composite-select>
+                </div>
+                <div class="error" id="dropdown-group-left-error">Select at least one region</div>
+                <div class="helper-text" id="dropdown-group-left-helper">Button on the left</div>
+              </div>
+              <div class="input-group" id="dropdown-group-right-group">
+                <div class="input-wrapper">
+                  <composite-select
+                    id="dropdown-group-right"
+                    class="no-gcp-css"
+                    data-testid="dropdown-group-right"
+                    selected-label="Regions"
+                    options-show-filter="false"
+                    options-show-footer="false"
+                    container-position="bottom"
+                  ></composite-select>
+                </div>
+                <button type="button" data-testid="dropdown-group-right-right">
+                  Options <span class="gcp-icon" data-icon="caret-down"></span>
+                </button>
+                <div class="error" id="dropdown-group-right-error">Select at least one region</div>
+                <div class="helper-text" id="dropdown-group-right-helper">Button on the right</div>
+              </div>
+              <div class="input-group" id="dropdown-group-both-group">
+                <button type="button" class="secondary" data-testid="dropdown-group-both-left">
+                  <span class="gcp-icon" data-icon="github"></span> GitHub
+                </button>
+                <div class="input-wrapper">
+                  <composite-select
+                    id="dropdown-group-both"
+                    class="no-gcp-css"
+                    data-testid="dropdown-group-both"
+                    selected-label="Regions"
+                    options-show-filter="false"
+                    options-show-footer="false"
+                    container-position="bottom"
+                  ></composite-select>
+                </div>
+                <button type="button" data-testid="dropdown-group-both-right">
+                  Options <span class="gcp-icon" data-icon="caret-down"></span>
+                </button>
+                <div class="error" id="dropdown-group-both-error">Select at least one region</div>
+                <div class="helper-text" id="dropdown-group-both-helper">Button on both sides</div>
+              </div>
+              <div class="input-group" id="dropdown-group-two-group">
+                <button type="button" class="secondary" data-testid="dropdown-group-two-left">
+                  <span class="gcp-icon" data-icon="github"></span> GitHub
+                </button>
+                <button type="button" class="secondary" data-testid="dropdown-group-two-left2">
+                  Branch <span class="gcp-icon" data-icon="caret-down"></span>
+                </button>
+                <div class="input-wrapper">
+                  <composite-select
+                    id="dropdown-group-two"
+                    class="no-gcp-css"
+                    data-testid="dropdown-group-two"
+                    selected-label="Regions"
+                    options-show-filter="false"
+                    options-show-footer="false"
+                    container-position="bottom"
+                  ></composite-select>
+                </div>
+                <button type="button" class="secondary" data-testid="dropdown-group-two-right0">
+                  <span class="gcp-icon" data-icon="github"></span> Fork
+                </button>
+                <button type="button" data-testid="dropdown-group-two-right">
+                  Options <span class="gcp-icon" data-icon="caret-down"></span>
+                </button>
+                <div class="error" id="dropdown-group-two-error">Select at least one region</div>
+                <div class="helper-text" id="dropdown-group-two-helper">Two buttons on both sides</div>
+              </div>
+
+              <p class="gcp-css">The same with icons only:</p>
+              <div class="input-group" id="dropdown-group-icon-left-group">
+                <button type="button" class="secondary" aria-label="GitHub" data-testid="dropdown-group-icon-left-left">
+                  <span class="gcp-icon" data-icon="github"></span>
+                </button>
+                <div class="input-wrapper">
+                  <composite-select
+                    id="dropdown-group-icon-left"
+                    class="no-gcp-css"
+                    data-testid="dropdown-group-icon-left"
+                    selected-label="Regions"
+                    options-show-filter="false"
+                    options-show-footer="false"
+                    container-position="bottom"
+                  ></composite-select>
+                </div>
+                <div class="error" id="dropdown-group-icon-left-error">Select at least one region</div>
+                <div class="helper-text" id="dropdown-group-icon-left-helper">Button on the left, icons only</div>
+              </div>
+              <div class="input-group" id="dropdown-group-icon-right-group">
+                <div class="input-wrapper">
+                  <composite-select
+                    id="dropdown-group-icon-right"
+                    class="no-gcp-css"
+                    data-testid="dropdown-group-icon-right"
+                    selected-label="Regions"
+                    options-show-filter="false"
+                    options-show-footer="false"
+                    container-position="bottom"
+                  ></composite-select>
+                </div>
+                <button type="button" aria-label="Options" data-testid="dropdown-group-icon-right-right">
+                  <span class="gcp-icon" data-icon="caret-down"></span>
+                </button>
+                <div class="error" id="dropdown-group-icon-right-error">Select at least one region</div>
+                <div class="helper-text" id="dropdown-group-icon-right-helper">Button on the right, icons only</div>
+              </div>
+              <div class="input-group" id="dropdown-group-icon-both-group">
+                <button type="button" class="secondary" aria-label="GitHub" data-testid="dropdown-group-icon-both-left">
+                  <span class="gcp-icon" data-icon="github"></span>
+                </button>
+                <div class="input-wrapper">
+                  <composite-select
+                    id="dropdown-group-icon-both"
+                    class="no-gcp-css"
+                    data-testid="dropdown-group-icon-both"
+                    selected-label="Regions"
+                    options-show-filter="false"
+                    options-show-footer="false"
+                    container-position="bottom"
+                  ></composite-select>
+                </div>
+                <button type="button" aria-label="Options" data-testid="dropdown-group-icon-both-right">
+                  <span class="gcp-icon" data-icon="caret-down"></span>
+                </button>
+                <div class="error" id="dropdown-group-icon-both-error">Select at least one region</div>
+                <div class="helper-text" id="dropdown-group-icon-both-helper">Button on both sides, icons only</div>
+              </div>
+              <div class="input-group" id="dropdown-group-icon-two-group">
+                <button type="button" class="secondary" aria-label="GitHub" data-testid="dropdown-group-icon-two-left">
+                  <span class="gcp-icon" data-icon="github"></span>
+                </button>
+                <button type="button" class="secondary" aria-label="Branch" data-testid="dropdown-group-icon-two-left2">
+                  <span class="gcp-icon" data-icon="caret-down"></span>
+                </button>
+                <div class="input-wrapper">
+                  <composite-select
+                    id="dropdown-group-icon-two"
+                    class="no-gcp-css"
+                    data-testid="dropdown-group-icon-two"
+                    selected-label="Regions"
+                    options-show-filter="false"
+                    options-show-footer="false"
+                    container-position="bottom"
+                  ></composite-select>
+                </div>
+                <button type="button" class="secondary" aria-label="Fork" data-testid="dropdown-group-icon-two-right0">
+                  <span class="gcp-icon" data-icon="github"></span>
+                </button>
+                <button type="button" aria-label="Options" data-testid="dropdown-group-icon-two-right">
+                  <span class="gcp-icon" data-icon="caret-down"></span>
+                </button>
+                <div class="error" id="dropdown-group-icon-two-error">Select at least one region</div>
+                <div class="helper-text" id="dropdown-group-icon-two-helper">Two buttons on both sides, icons only</div>
               </div>
 
               <!--

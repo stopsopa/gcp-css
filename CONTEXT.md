@@ -48,6 +48,7 @@ Purpose: the twin of `compare.html` for buttons and links (`<a class="gcp-css">`
 `.input-group` = buttons stuck to the sides of a field, demo: section "Input with buttons" of `index.html` (label + icon, then icons only).
 
 - The field is a nested regular `.input-wrapper`, not a bare input: the label overlaps the input in the grid of the wrapper, and a disabled button doesn't dim the field.
+- Demo repeats the 8 rows for `<select>` and for `composite-select`. The web component is `no-gcp-css`: its square corners and `margin: 1px` (its border is a ring outside of its box) are in the `<style>` of `index.html`, not in the library. `index-select.js` sets up every `composite-select` of the page.
 - `error` / `helper-text` are children of the group. `data-error` goes on the group, buttons don't turn red (they are actions, not the value).
 
 ## Checkbox / radio: look separated from layout
