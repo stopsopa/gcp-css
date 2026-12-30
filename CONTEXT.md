@@ -43,6 +43,17 @@ Purpose: the twin of `compare.html` for buttons and links (`<a class="gcp-css">`
 - Links keep the keyboard of a link (Enter yes, Space no): css can't change it, the page says it.
 - No tests yet (no `?test` mode).
 
+## number.html
+
+Purpose: playground of `gcp-css/gcp-css-number.js`: `<input type="number" data-gcp-number>` changed by pressing and moving the mouse left / right. Linked from `index.html`.
+
+- The module is optional and separate, `gcp-css.css` stays css only. It has only listeners on `document` (event delegation), no init. How it works: its top comment.
+- The css part is one rule, banner "DRAGGABLE NUMBER": `cursor: ew-resize`. It depends on the attribute only, css can't know whether the module is loaded.
+- The native up / down arrows are recognized by an `input` event which comes before the drag starts: the press is then left to the browser.
+- `toggle` button like in `leak.html`, but with the local `gcp-css/gcp-css.css`, loaded at the start. The module stays loaded.
+- Live "HTML of the form" panel: `source-panel.js` + `source-panel.css`, shared with `index.html`. The form to print is the selector in `data-form` of `<pre id="source">`.
+- No tests yet.
+
 ## Input group
 
 `.input-group` = buttons stuck to the sides of a field, demo: section "Input with buttons" of `index.html` (label + icon, then icons only).

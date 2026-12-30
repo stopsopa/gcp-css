@@ -82,6 +82,26 @@ Rules:
   text more specific (`Automatic test: speed` instead of a heading `Automatic test` above a field labelled `Speed`) or use
   `.helper-text`. The same applies to textarea and select.
 
+### Number changed by dragging
+
+`data-gcp-number` on `<input type="number">`: press and move the mouse left / right to change the value (like in Photoshop).
+
+```html
+<script type="module" src="/path/in/project/gcp-css-number.js"></script>
+
+<div class="input-wrapper">
+  <input type="number" id="width" name="width" data-gcp-number placeholder=" " min="0" max="100" step="5" />
+  <label for="width">Width</label>
+</div>
+```
+
+- Needs `gcp-css-number.js` (next to this `SKILL.md`), loaded once per page. The CSS alone gives only the `ew-resize`
+  cursor, so do not use the attribute without the module.
+- Inputs added to the page later work too, there is nothing to initialize.
+- 1 pixel = 1 `step`, with Shift 10 steps. `data-gcp-number-pixels="5"` (optional, default `1`): 1 step every 5 pixels.
+- `min` and `max` are respected. Mouse only.
+- Fires `input` on every change and one `change` at the end of the drag. Disabled and readonly inputs are skipped.
+
 ### Textarea
 
 Same as text input, with `<textarea>` in place of `<input>`.

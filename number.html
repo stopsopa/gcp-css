@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>gcp-css: number input changed by dragging</title>
+    <link rel="stylesheet" href="gcp-css/gcp-css.css" data-gcp-css-link />
+    <link rel="stylesheet" href="source-panel.css" />
+    <script type="module" src="gcp-css/gcp-css-number.js"></script>
+    <script type="module" src="source-panel.js"></script>
+    <!--
+      Playground of gcp-css/gcp-css-number.js: <input type="number" data-gcp-number>, press and move left / right.
+      Documentation: CONTEXT.md, section "number.html".
+
+      The toggle button (fixed, top right) removes / adds the <link> of the local gcp-css.css.
+      The module stays loaded: without the css dragging still works, only the ew-resize cursor is gone.
+      The style below is NOT gcp-css, it is only the layout of this page.
+    -->
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 0;
+        padding: 16px 24px;
+        color: #202124;
+      }
+      h1 {
+        font-size: 22px;
+      }
+      .toggle-bar {
+        position: fixed;
+        top: 10px;
+        right: 10px;
+        z-index: 1;
+      }
+      .layout {
+        display: flex;
+        gap: 20px;
+        align-items: flex-start;
+      }
+      /* left: the whole content of the page, right: only the html panel, so it can start at the top of the window */
+      .layout-main {
+        /* the same flex as .source-panel: both columns take half of the width */
+        flex: 1;
+        min-width: 0;
+
+        > h1 {
+          margin-top: 0;
+        }
+      }
+      .fields {
+        max-width: 360px;
+      }
+      /* below the fixed toggle bar, which would cover "copy all" */
+      .layout .source-panel {
+        --source-panel-top: 50px;
+        /* + 16px of body padding = 50px: the panel is in its sticky place from the start, never taller than the window */
+        margin-top: 34px;
+      }
+      .options {
+        border-collapse: collapse;
+        font-size: 14px;
+
+        th,
+        td {
+          border: 1px solid #dadce0;
+          padding: 6px 10px;
+          text-align: left;
+          vertical-align: top;
+        }
+        th {
+          background: #f8f9fa;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toggle-bar">
+      <button class="gcp-css" id="toggle" type="button" data-testid="toggle-css">toggle</button>
+      <output id="state" for="toggle" data-testid="toggle-css-state">gcp-css.css: loaded</output>
+    </div>
+
+    <div class="layout">
+      <div class="layout-main">
+        <h1>Number input changed by dragging</h1>
+        <p><a href="index.html">back to the demo</a></p>
+        <p>
+          Press on a field and move the mouse left / right: 1 pixel = 1 step, with <kbd>Shift</kbd> 10 steps.<br />
+          A click without a move works as always: focus and typing.
+        </p>
+        <p>Last event: <output id="log" data-testid="number-log">none</output></p>
+
+        <form class="fields gcp-css" id="fields" data-testid="number-form">
+          <div class="input-wrapper">
+            <input type="number" id="basic" data-testid="number-basic" data-gcp-number placeholder=" " value="50" />
+            <label for="basic">No limits</label>
+          </div>
+
+          <div class="input-wrapper">
+            <input
+              type="number"
+              id="limits"
+              data-testid="number-limits"
+              data-gcp-number
+              placeholder=" "
+              min="0"
+              max="100"
+              step="5"
+              value="50"
+              aria-describedby="limits-helper"
+            />
+            <label for="limits">With limits</label>
+            <div class="helper-text" id="limits-helper">min="0" max="100" step="5"</div>
+          </div>
+
+          <div class="input-wrapper">
+            <input
+              type="number"
+              id="decimals"
+              data-testid="number-decimals"
+              data-gcp-number
+              placeholder=" "
+              min="-1"
+              max="1"
+              step="0.01"
+              value="0"
+              aria-describedby="decimals-helper"
+            />
+            <label for="decimals">Decimals</label>
+            <div class="helper-text" id="decimals-helper">min="-1" max="1" step="0.01"</div>
+          </div>
+
+          <div class="input-wrapper">
+            <input
+              type="number"
+              id="any"
+              data-testid="number-any"
+              data-gcp-number
+              placeholder=" "
+              step="any"
+              value="1.234"
+              aria-describedby="any-helper"
+            />
+            <label for="any">Any step</label>
+            <div class="helper-text" id="any-helper">step="any": changes by 1, keeps the fraction</div>
+          </div>
+
+          <div class="input-wrapper">
+            <input
+              type="number"
+              id="pixels"
+              data-testid="number-pixels"
+              data-gcp-number
+              data-gcp-number-pixels="5"
+              placeholder=" "
+              value="50"
+              aria-describedby="pixels-helper"
+            />
+            <label for="pixels">Slower</label>
+            <div class="helper-text" id="pixels-helper">data-gcp-number-pixels="5": 1 step every 5 pixels</div>
+          </div>
+
+          <div class="input-wrapper">
+            <input type="number" id="empty" data-testid="number-empty" data-gcp-number placeholder=" " />
+            <label for="empty">Empty, starts from 0</label>
+          </div>
+
+          <div class="input-wrapper">
+            <input
+              type="number"
+              id="readonly"
+              data-testid="number-readonly"
+              data-gcp-number
+              value="50"
+              placeholder=" "
+              readonly
+            />
+            <label for="readonly">Read only, no dragging</label>
+          </div>
+
+          <div class="input-wrapper">
+            <input
+              type="number"
+              id="disabled"
+              data-testid="number-disabled"
+              data-gcp-number
+              value="50"
+              placeholder=" "
+              disabled
+            />
+            <label for="disabled">Disabled, no dragging</label>
+          </div>
+
+          <div class="input-wrapper">
+            <input type="number" id="regular" data-testid="number-regular" placeholder=" " value="50" />
+            <label for="regular">Without data-gcp-number</label>
+          </div>
+        </form>
+
+        <p>
+          <button class="gcp-css secondary" id="add" type="button" data-testid="number-add">Add a field</button>
+          Fields added later work too (event delegation).
+        </p>
+
+        <p>
+          <label for="outside">Outside of the gcp-css area (dragging works, no cursor):</label>
+          <input type="number" id="outside" data-testid="number-outside" data-gcp-number value="50" />
+        </p>
+
+        <h2>How to control it</h2>
+        <table class="options" data-testid="number-options">
+          <thead>
+            <tr>
+              <th>Control</th>
+              <th>Required</th>
+              <th>Default</th>
+              <th>What it does</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>gcp-css-number.js</code></td>
+              <td>required</td>
+              <td>-</td>
+              <td>ES module, loaded once per page. Does the dragging.</td>
+            </tr>
+            <tr>
+              <td><code>type="number"</code></td>
+              <td>required</td>
+              <td>-</td>
+              <td>Other types of input are ignored.</td>
+            </tr>
+            <tr>
+              <td><code>data-gcp-number</code></td>
+              <td>required</td>
+              <td>-</td>
+              <td>Turns dragging on for this input. No value needed, a value is ignored.</td>
+            </tr>
+            <tr>
+              <td><code>gcp-css.css</code></td>
+              <td>optional</td>
+              <td>-</td>
+              <td>Shows the <code>ew-resize</code> cursor, only inside <code>class="gcp-css"</code>.</td>
+            </tr>
+            <tr>
+              <td><code>step</code></td>
+              <td>optional</td>
+              <td><code>1</code></td>
+              <td>Size of one change. <code>any</code>: changes by 1 and keeps the fraction.</td>
+            </tr>
+            <tr>
+              <td><code>data-gcp-number-pixels</code></td>
+              <td>optional</td>
+              <td><code>1</code></td>
+              <td>Pixels to move for one step. <code>5</code>: the value changes every 5 pixels.</td>
+            </tr>
+            <tr>
+              <td><code>min</code></td>
+              <td>optional</td>
+              <td>no limit</td>
+              <td>Dragging stops here. Steps are counted from it.</td>
+            </tr>
+            <tr>
+              <td><code>max</code></td>
+              <td>optional</td>
+              <td>no limit</td>
+              <td>Dragging stops here.</td>
+            </tr>
+            <tr>
+              <td><code>value</code></td>
+              <td>optional</td>
+              <td>empty</td>
+              <td>Start value. Empty: dragging starts from 0, kept within <code>min</code> / <code>max</code>.</td>
+            </tr>
+            <tr>
+              <td><code>readonly</code>, <code>disabled</code></td>
+              <td>optional</td>
+              <td>off</td>
+              <td>Turns dragging and the cursor off.</td>
+            </tr>
+            <tr>
+              <td><kbd>Shift</kbd> while dragging</td>
+              <td>optional</td>
+              <td>not pressed</td>
+              <td>10 steps at once instead of 1. Fixed in the module.</td>
+            </tr>
+            <tr>
+              <td>Move before dragging starts</td>
+              <td>fixed</td>
+              <td>3 pixels</td>
+              <td>Shorter move = regular click. Constant <code>THRESHOLD</code> in the module.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- filled by source-panel.js from the <form>, the same panel as in index.html -->
+      <div class="source-panel">
+        <div class="source-toolbar">
+          <b>HTML of the form</b>
+          <span class="source-hint"
+            >live - follows the state of the form, hover over the form to find its html here</span
+          >
+          <button type="button" id="source-copy" data-testid="source-copy">copy all</button>
+        </div>
+        <pre id="source" data-form="#fields" data-testid="source"></pre>
+      </div>
+    </div>
+
+    <script type="module">
+      const state = document.getElementById("state");
+      const log = document.getElementById("log");
+      const fields = document.getElementById("fields");
+      const link = document.querySelector("[data-gcp-css-link]");
+
+      document.getElementById("toggle").addEventListener("click", () => {
+        if (link.isConnected) {
+          link.remove();
+          state.textContent = "gcp-css.css: unloaded";
+        } else {
+          document.head.appendChild(link);
+          state.textContent = "gcp-css.css: loaded";
+        }
+      });
+
+      for (const type of ["input", "change"]) {
+        document.addEventListener(type, (event) => {
+          log.textContent = `${type}: #${event.target.id} = "${event.target.value}"`;
+        });
+      }
+
+      let added = 0;
+
+      document.getElementById("add").addEventListener("click", () => {
+        added += 1;
+        const id = `added-${added}`;
+
+        fields.insertAdjacentHTML(
+          "beforeend",
+          `<div class="input-wrapper">
+            <input type="number" id="${id}" data-testid="number-${id}" data-gcp-number placeholder=" " value="50" />
+            <label for="${id}">Added later ${added}</label>
+          </div>`,
+        );
+      });
+    </script>
+  </body>
+</html>

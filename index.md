@@ -4,17 +4,19 @@ Read this before changing anything in this directory. It gives every part of the
 
 ## What this directory is
 
-| File                   | Role                                                                                                                                                                                                                                   |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `gcp-css/gcp-css.css`  | **The library.** One CSS file that makes plain HTML forms look like Google Cloud Platform console forms. This is the only file other projects import.                                                                                  |
-| `index.html`           | **Working demo and workshop** for the library. Every component in every state, with controls to switch states, and the HTML of the form printed live next to it (it follows every change of the form). New ideas are tried here first. |
-| `gcp-css/SKILL.md`     | Instructions for an AI assistant in **another project** on how to write HTML for the library.                                                                                                                                          |
-| `SUGGESTED_CHANGES.md` | Review log: what was found, what was decided, what is still open (`DONE` / `OPEN` / `NOT A CONCERN`).                                                                                                                                  |
-| `THINGS_TO_ADD.md`     | Ideas for new components and demo features. Nothing in it is implemented.                                                                                                                                                              |
-| `index.ts`             | **All JavaScript of the demo page**, written in TypeScript. This is the file to edit.                                                                                                                                                  |
-| `index.js`             | Generated from `index.ts`. Loaded by `index.html` as a native browser ES module. Never edit by hand. Git-ignored.                                                                                                                      |
-| `leak.html`            | **Leak test.** Plain HTML of every standard tag, no css at all, linked from `index.html` under `TITLE`. A fixed `toggle` button loads / unloads the published `gcp-css.css`; nothing without the `gcp-css` class may change.           |
-| `index.md`             | This file: how to work on the demo and the library **here**.                                                                                                                                                                           |
+| File                                  | Role                                                                                                                                                                                                                                   |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `gcp-css/gcp-css.css`                 | **The library.** One CSS file that makes plain HTML forms look like Google Cloud Platform console forms. The only file other projects need.                                                                                            |
+| `index.html`                          | **Working demo and workshop** for the library. Every component in every state, with controls to switch states, and the HTML of the form printed live next to it (it follows every change of the form). New ideas are tried here first. |
+| `gcp-css/gcp-css-number.js`           | Optional ES module: `<input type="number" data-gcp-number>` changed by dragging left / right. Demo: `number.html`.                                                                                                                     |
+| `gcp-css/SKILL.md`                    | Instructions for an AI assistant in **another project** on how to write HTML for the library.                                                                                                                                          |
+| `SUGGESTED_CHANGES.md`                | Review log: what was found, what was decided, what is still open (`DONE` / `OPEN` / `NOT A CONCERN`).                                                                                                                                  |
+| `THINGS_TO_ADD.md`                    | Ideas for new components and demo features. Nothing in it is implemented.                                                                                                                                                              |
+| `index.ts`                            | **JavaScript of the demo page** (without the `SOURCE` panel), written in TypeScript. This is the file to edit.                                                                                                                         |
+| `index.js`                            | Generated from `index.ts`. Loaded by `index.html` as a native browser ES module. Never edit by hand. Git-ignored.                                                                                                                      |
+| `source-panel.js`, `source-panel.css` | The live `SOURCE` panel (html of the form), shared by `index.html` and `number.html`. Hand written, not generated.                                                                                                                     |
+| `leak.html`                           | **Leak test.** Plain HTML of every standard tag, no css at all, linked from `index.html` under `TITLE`. A fixed `toggle` button loads / unloads the published `gcp-css.css`; nothing without the `gcp-css` class may change.           |
+| `index.md`                            | This file: how to work on the demo and the library **here**.                                                                                                                                                                           |
 
 `gcp-css/SKILL.md` is for using the library. `index.md` is for developing it.
 
@@ -166,7 +168,7 @@ Consequences to keep in mind:
 
 ### Script: `index.ts` → `index.js`
 
-`index.html` contains no inline JavaScript. Besides `index-select.js` (behaviour of `F-REGIONS`, hand written, see its top comment) it loads one file at the end of `<body>`:
+`index.html` contains no inline JavaScript. Besides `index-select.js` (behaviour of `F-REGIONS`, hand written, see its top comment) and `source-panel.js` (the `SOURCE` panel) it loads one file at the end of `<body>`:
 
 ```html
 <script type="module" src="index.js"></script>
@@ -175,11 +177,13 @@ Consequences to keep in mind:
 - **Edit `index.ts`, not `index.js`.** `index.js` is produced from it by the repository's transpiler and is overwritten every time.
 - Transpilation is done by `transpile.sh` using `transpile.ignore` in the repository root. That file ignores everything under `pages/` by default; the block marked for this `index.ts` un-ignores exactly this one file. The dev server (`make start`) runs it in watch mode; by hand it is `/bin/bash transpile.sh transpile.ignore`.
 - The transpiler type-checks **all** un-ignored `.ts` files of the repository together. If there is a type error anywhere, no `.js` is written, silently. When `index.js` does not change after an edit, run the command by hand and read the output.
-- `index.ts` has `export {};` at the top. It makes the file a module for TypeScript. Without it the top-level functions (`render()`...) collide with functions of the same name in other `.ts` files of the repository and the type-check fails. Do not remove it.
+- `index.ts` has `export {};` at the top. It makes the file a module for TypeScript. Without it the top-level functions (`setError()`...) collide with functions of the same name in other `.ts` files of the repository and the type-check fails. Do not remove it.
 - It is a native ES module: it runs after the HTML is parsed (so every element already exists), in strict mode, and nothing in it is global. `setError()` or `renderSource()` cannot be called from the browser console or from an inline `onclick`.
 - The file has comment banners with the `S-*` names from the table below.
 
-### Scripts (sections of `index.ts`)
+### Scripts (sections of `index.ts` and `source-panel.js`)
+
+`S-RENDER`, `S-HOVER`, `S-LIVE` and `S-COPY` are in `source-panel.js`, the rest in `index.ts`.
 
 | Name         | Code                                                                                   | What it does                                                                                                                                                                                                                     |
 | ------------ | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -198,13 +202,13 @@ The library itself needs no JavaScript. Everything in this table is demo code.
 
 Demo-only CSS. None of it belongs to the library.
 
-| Name         | Selectors                                                               | What it styles                              |
-| ------------ | ----------------------------------------------------------------------- | ------------------------------------------- |
-| `P-FONT`     | `@import` Google Sans, `:root`                                          | Page font. The library inherits it.         |
-| `P-FORM`     | `form`                                                                  | Initial width 800px, right border, padding. |
-| `P-LAYOUT`   | `.layout-columns`, `.layout-left`, `.layout-right`                      | The three columns.                          |
-| `P-CONTROLS` | `.section-heading`, `.range-input`, `.controls`, `.error-toggle`        | The `CONTROLS` column.                      |
-| `P-SOURCE`   | `.source-panel`, `.source-toolbar`, `.source-hint`, `#source`, `.src-*` | The `SOURCE` panel and the hover highlight. |
+| Name                            | Selectors                                                               | What it styles                              |
+| ------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------- |
+| `P-FONT`                        | `@import` Google Sans, `:root`                                          | Page font. The library inherits it.         |
+| `P-FORM`                        | `form`                                                                  | Initial width 800px, right border, padding. |
+| `P-LAYOUT`                      | `.layout-columns`, `.layout-left`, `.layout-right`                      | The three columns.                          |
+| `P-CONTROLS`                    | `.section-heading`, `.range-input`, `.controls`, `.error-toggle`        | The `CONTROLS` column.                      |
+| `P-SOURCE` (`source-panel.css`) | `.source-panel`, `.source-toolbar`, `.source-hint`, `#source`, `.src-*` | The `SOURCE` panel and the hover highlight. |
 
 ## Section names: `gcp-css.css`
 
@@ -220,6 +224,7 @@ The file has comment banners with the same order.
 | `CSS-MESSAGES`    | banner `HELPER TEXT & ERROR MESSAGE`                                                 | `helper`, `error` with its icon, `hide-helper`, and the rule that shows `error` in the error state.                                                                                     |
 | `CSS-FIELD`       | banner `FLOATING LABELS`: `&.input-wrapper`                                          | `control`, `ring`, floating `label`, `arrow`, error and disabled states of text fields.                                                                                                 |
 | `CSS-GROUP`       | banner `BUTTON GROUP`: `&.button-group`                                              | Buttons side by side: radius only on the outer corners, 1px gap between primary, shared outline for secondary. With `helper-text` / `error` inside: a block, error and disabled states. |
+| `CSS-NUMBER`      | banner `DRAGGABLE NUMBER`: `input[type="number"][data-gcp-number]`                   | Only the `ew-resize` cursor, the dragging is in `gcp-css-number.js`.                                                                                                                    |
 | `CSS-INPUT-GROUP` | banner `INPUT GROUP`: `&.input-group`                                                | Buttons stuck to the sides of an `.input-wrapper`: inner corners square, borders overlap, buttons as tall as the field.                                                                 |
 | `CSS-CHECK`       | banner `CHECKBOX & RADIO: LOOK`: `&:is(input[type="checkbox"], input[type="radio"])` | Only the look of the control, anywhere in the scope: `box`, tick and dot, error and disabled states. Flows like the native control (`tests/position.spec.ts`).                          |
 | `CSS-ROW`         | banner `OPTION ROW`: `&.option-row`                                                  | Only the arrangement: control left, label + helper + error right, spacing of a group of rows.                                                                                           |

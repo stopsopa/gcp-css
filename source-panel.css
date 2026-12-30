@@ -1,0 +1,54 @@
+/*
+  Styles of the "HTML of the form" panel, used together with source-panel.js by index.html and number.html.
+  Not part of gcp-css.
+*/
+
+/* -------------------------------------------------------------
+   HTML SOURCE OF THE FORM
+   ------------------------------------------------------------- */
+.source-panel {
+  /* distance to the top of the window when the page is scrolled, a page can change it */
+  --source-panel-top: 10px;
+  flex: 1;
+  min-width: 0;
+  position: sticky;
+  top: var(--source-panel-top);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+.source-toolbar {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.source-hint {
+  color: #5f6368;
+  flex: 1;
+}
+#source {
+  margin: 0;
+  padding: 10px;
+  max-height: calc(100vh - 50px - var(--source-panel-top));
+  overflow: auto;
+  box-sizing: border-box;
+  border: 1px solid #dadce0;
+  border-radius: 4px;
+  background: #f8f9fa;
+  line-height: 1.5;
+  font: inherit;
+  tab-size: 2;
+  user-select: text;
+  cursor: text;
+}
+#source .src-comment {
+  color: #80868b;
+}
+#source .src-tag {
+  color: #185abc;
+}
+/* element currently under the mouse in the form */
+#source .src-hover {
+  background: #fde293;
+  outline: 1px solid #f9ab00;
+}

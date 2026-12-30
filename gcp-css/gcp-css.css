@@ -33,6 +33,9 @@
          Real placeholder text also works: it is visible only when the field has focus.
        - <select> needs first <option value=""></option> to have label inside the field
 
+     Number changed by dragging left / right (needs the optional gcp-css-number.js, next to this file):
+       <input type="number" data-gcp-number ... />                 <- anywhere, also in input-wrapper
+
      Checkbox / radio, the look:
        <input type="checkbox"> and <input type="radio"> anywhere inside .gcp-css get the look and stay
        in the flow exactly like the native control: no wrapper, no class, any markup
@@ -712,6 +715,15 @@
           cursor: not-allowed;
         }
       }
+    }
+
+    /* -------------------------------------------------------------
+       DRAGGABLE NUMBER
+       Only the cursor: it tells that the value can be changed by dragging left / right.
+       The dragging itself is done by gcp-css-number.js, which skips disabled and readonly inputs too.
+       ------------------------------------------------------------- */
+    &:is(input[type="number"][data-gcp-number]):enabled:read-write {
+      cursor: ew-resize;
     }
 
     /* -------------------------------------------------------------

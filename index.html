@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="gcp-css/gcp-css.css" />
     <!-- optional list of icons for <span class="gcp-icon" data-icon="..."> -->
     <link rel="stylesheet" href="gcp-css/gcp-css-icons.css" />
+    <link rel="stylesheet" href="source-panel.css" />
     <script src="https://stopsopa.github.io/alert-webcomponent/alert-box.js"></script>
     <!--
       composite-select (F-REGIONS in the form): skill "composite-select-vanilla", https://stopsopa.github.io/select-component/
@@ -129,53 +130,6 @@
         }
       }
 
-      /* -------------------------------------------------------------
-         HTML SOURCE OF THE FORM
-         ------------------------------------------------------------- */
-      .source-panel {
-        flex: 1;
-        min-width: 0;
-        position: sticky;
-        top: 10px;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 12px;
-      }
-      .source-toolbar {
-        display: flex;
-        align-items: baseline;
-        gap: 10px;
-        margin-bottom: 6px;
-      }
-      .source-hint {
-        color: #5f6368;
-        flex: 1;
-      }
-      #source {
-        margin: 0;
-        padding: 10px;
-        max-height: calc(100vh - 60px);
-        overflow: auto;
-        box-sizing: border-box;
-        border: 1px solid #dadce0;
-        border-radius: 4px;
-        background: #f8f9fa;
-        line-height: 1.5;
-        font: inherit;
-        tab-size: 2;
-        user-select: text;
-        cursor: text;
-      }
-      #source .src-comment {
-        color: #80868b;
-      }
-      #source .src-tag {
-        color: #185abc;
-      }
-      /* element currently under the mouse in the form */
-      #source .src-hover {
-        background: #fde293;
-        outline: 1px solid #f9ab00;
-      }
       .section-heading {
         font-weight: bold;
         margin-bottom: 8px;
@@ -259,6 +213,7 @@
             </alert-box>
             <p><a href="compare.html">compare: native vs gcp-css checkbox and radio</a></p>
             <p><a href="compare-buttons.html">compare: native vs gcp-css buttons and links</a></p>
+            <p><a href="number.html">experiment: number input changed by dragging</a></p>
 
             <!-- size of the "Small buttons" of the form live: script at the end of <body> -->
             <div class="section-heading">Small buttons scale</div>
@@ -1124,7 +1079,7 @@
 
             <!--
               HTML SOURCE OF THE FORM
-              Filled by index.ts from the real <form> element (see renderSource()),
+              Filled by source-panel.js from the real <form> element (see renderSource()),
               so it can't get out of sync with the form.
               It is live: shows current state of the form (values, checked, selected, data-error, disabled...)
             -->
@@ -1136,7 +1091,7 @@
                 >
                 <button type="button" id="source-copy">copy all</button>
               </div>
-              <pre id="source"></pre>
+              <pre id="source" data-form=".layout-right form"></pre>
             </div>
           </div>
         </div>
@@ -1153,6 +1108,8 @@
       Loaded as native browser ES module. The library (gcp-css/gcp-css.css) itself needs no javascript.
     -->
     <script type="module" src="index.js"></script>
+    <!-- live html of the form, shared with number.html -->
+    <script type="module" src="source-panel.js"></script>
     <script type="module" src="index-select.js"></script>
     <!--
       Small buttons scale slider of the left column: sets --gcp-css-button-scale inline on #small-buttons
