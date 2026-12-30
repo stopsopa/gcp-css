@@ -668,7 +668,8 @@
       /* error state - declared after focus rules above so it wins also when focused */
       /* data-error of an INPUT GROUP makes the field in it red too, :where() = doesn't change the specificity */
       &:is([data-error], :has(:user-invalid), :where(.input-group[data-error] > *)) {
-        input,
+        /* not button-like inputs (as in the rule of the field above): they get the error look of a button, below */
+        input:not([type="submit"], [type="button"], [type="reset"]),
         textarea,
         select {
           color: var(--gcp-css-error);
@@ -681,6 +682,21 @@
 
         label {
           color: var(--gcp-css-error);
+        }
+
+        /* button-like inputs: the error look of a button, the same as class="gcp-error" on it */
+        input:is([type="submit"], [type="button"], [type="reset"]) {
+          background-color: var(--gcp-css-error);
+
+          &:focus-visible {
+            outline-color: var(--gcp-css-error);
+          }
+
+          &:is(.secondary, .white) {
+            background-color: transparent;
+            color: var(--gcp-css-error);
+            border-color: var(--gcp-css-error);
+          }
         }
 
         /* the same selector weight as the focus rule above + declared later = red arrow also when focused */
