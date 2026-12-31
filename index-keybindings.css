@@ -13,6 +13,14 @@
   display: inline-flex;
 }
 
+/*
+  demo only: shows which buttons have data-keybinding, the class is added by index-keybindings.js.
+  !important: hover / focus rules of gcp-css set their own box-shadow and are more specific.
+*/
+.has-keybinding {
+  box-shadow: 0 0 39px -2px rgb(0 0 0 / 78%) !important;
+}
+
 /* no "display" here: it would make the closed popover visible */
 .keybinding-tip {
   --popover-offset: 4px;

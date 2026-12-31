@@ -19,12 +19,16 @@
  * What it does:
  *   1. activate() binds every [data-keybinding] of the page: the shortcut clicks the element
  *   2. writes the shortcut (in the convention of the platform) into the tooltip of the element
+ *   3. adds the class "has-keybinding" to the element: a shadow shows which buttons of the demo have a shortcut
+ *   4. every click of the element (mouse or shortcut) shows a toast, otherwise most of them would do nothing visible
  *
  * Hand written, not generated: edit it directly. Not part of gcp-css.
- * Skills: keys-opus56 (keys/keys.js), popover-vanilla-tooltip (popover/popover.js, popover/popover.css).
+ * Skills: keys-opus56 (keys/keys.js), popover-vanilla-tooltip (popover/popover.js, popover/popover.css),
+ *   popover-vanilla-toast (popover/toast.js, popover/toast.css).
  */
 
 import { activate, formatShortcut } from "./keys/keys.js";
+import { show } from "./popover/toast.js";
 
 function tooltipOf(el) {
   const id =
@@ -32,9 +36,29 @@ function tooltipOf(el) {
   return id ? document.getElementById(id) : null;
 }
 
+function labelOf(el) {
+  return el.getAttribute("aria-label") || (el instanceof HTMLInputElement ? el.value : el.textContent.trim());
+}
+
+function onClick(event) {
+  const el = event.currentTarget;
+  // href="#" would scroll the page to the top
+  if (el.matches('a[href="#"]')) event.preventDefault();
+  show({ message: `${labelOf(el)}: clicked (${formatShortcut(el)})`, intent: "success" });
+}
+
+// a valid form would reload the page and the toast would be gone. Native validation still works: it runs before "submit"
+document.querySelector(".layout-right form").addEventListener("submit", (event) => event.preventDefault());
+
 activate({
   onCreated(el) {
     const tooltip = tooltipOf(el);
     if (tooltip) tooltip.textContent = formatShortcut(el);
+    el.classList.add("has-keybinding");
+    el.addEventListener("click", onClick);
+  },
+  onRemoved(el) {
+    el.classList.remove("has-keybinding");
+    el.removeEventListener("click", onClick);
   },
 });
