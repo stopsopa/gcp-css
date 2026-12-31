@@ -1,0 +1,28 @@
+/*
+  Tooltips with keyboard shortcuts of the demo page index.html. Behaviour: index-keybindings.js.
+  Placement next to the button comes from popover/popover.css (class "bottomright"), here is only the look.
+  Not part of gcp-css.
+*/
+
+/*
+  <span> around a button / link, the tooltip is anchored to it.
+  inline-flex: the span is exactly as big as the button (an inline span is only as tall as a line of text, the
+  tooltip would cover the button) and keeps its baseline, so the button stays in line with its neighbours.
+*/
+.keybinding-wrap {
+  display: inline-flex;
+}
+
+/* no "display" here: it would make the closed popover visible */
+.keybinding-tip {
+  --popover-offset: 4px;
+
+  border: 0;
+  border-radius: 4px;
+  padding: 4px 8px;
+  background: #3c4043;
+  color: #fff;
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+}

@@ -12,6 +12,7 @@
     <!-- optional list of icons for <span class="gcp-icon" data-icon="..."> -->
     <link rel="stylesheet" href="gcp-css/gcp-css-icons.css" />
     <link rel="stylesheet" href="source-panel.css" />
+    <link rel="stylesheet" href="index-keybindings.css" />
     <script src="https://stopsopa.github.io/alert-webcomponent/alert-box.js"></script>
     <!--
       composite-select (F-REGIONS in the form): skill "composite-select-vanilla", https://stopsopa.github.io/select-component/
@@ -395,7 +396,13 @@
               </div>
 
               <br />
-              <input type="submit" value="Submit" />
+              <!--
+                KEYBOARD SHORTCUTS: data-keybinding on the button, the <span> around it shows the shortcut in a tooltip
+                on hover. The button keeps its own popovertarget free. Not gcp-css, see index-keybindings.js.
+              -->
+              <span class="keybinding-wrap" popovertarget="tip-submit" popovertargetaction="hide" data-popover-hover>
+                <input type="submit" value="Submit" data-keybinding="alt+l" data-testid="submit" />
+              </span>
               <input type="button" value="Cancel" class="secondary" />
               <a href="#" class="gcp-css">Link button</a>
               <a href="#" class="gcp-css secondary">Secondary link</a>
@@ -410,7 +417,10 @@
               <p class="gcp-css">Primary buttons, a 1px gap separates them:</p>
               <div class="button-group" id="group-primary">
                 <button type="button" data-testid="group-primary-day">Day</button>
-                <button type="button" data-testid="group-primary-week">Week</button>
+                <!-- no <span> around it: only direct children of the group are styled. The tooltip is bound with interestfor -->
+                <button type="button" interestfor="tip-week" data-keybinding="alt+o" data-testid="group-primary-week">
+                  Week
+                </button>
                 <button type="button" data-testid="group-primary-month">Month</button>
               </div>
 
@@ -471,16 +481,20 @@
               <button type="button" class="secondary gcp-error" data-testid="icon-error">
                 Error <span class="gcp-icon" data-icon="caret-down"></span>
               </button>
-              <a href="#" class="gcp-css secondary" data-testid="icon-link"
-                >Link <span class="gcp-icon" data-icon="caret-down"></span
-              ></a>
+              <span class="keybinding-wrap" popovertarget="tip-link" popovertargetaction="hide" data-popover-hover>
+                <a href="#" class="gcp-css secondary" data-keybinding="meta+i" data-testid="icon-link"
+                  >Link <span class="gcp-icon" data-icon="caret-down"></span
+                ></a>
+              </span>
               <a href="#" class="gcp-css" data-testid="icon-link-left"
                 ><span class="gcp-icon" data-icon="github"></span> GitHub</a
               >
               <!-- icon only: aria-label + the icon as the only element = square -->
-              <button type="button" aria-label="GitHub" data-testid="icon-only">
-                <span class="gcp-icon" data-icon="github"></span>
-              </button>
+              <span class="keybinding-wrap" popovertarget="tip-github" popovertargetaction="hide" data-popover-hover>
+                <button type="button" aria-label="GitHub" data-keybinding="alt+u" data-testid="icon-only">
+                  <span class="gcp-icon" data-icon="github"></span>
+                </button>
+              </span>
               <a href="#" class="gcp-css secondary" aria-label="GitHub" data-testid="icon-only-link"
                 ><span class="gcp-icon" data-icon="github"></span
               ></a>
@@ -1103,6 +1117,24 @@
       </div>
     </div>
 
+    <!-- tooltips with keyboard shortcuts, the text is written by index-keybindings.js -->
+    <span
+      id="tip-submit"
+      popover="hint"
+      data-popover
+      class="bottomright keybinding-tip"
+      data-testid="tip-submit"
+    ></span>
+    <span id="tip-week" popover="hint" data-popover class="bottomright keybinding-tip" data-testid="tip-week"></span>
+    <span id="tip-link" popover="hint" data-popover class="bottomright keybinding-tip" data-testid="tip-link"></span>
+    <span
+      id="tip-github"
+      popover="hint"
+      data-popover
+      class="bottomright keybinding-tip"
+      data-testid="tip-github"
+    ></span>
+
     <!--
       All javascript of this demo: source is index.ts, index.js is generated from it (don't edit index.js).
       Loaded as native browser ES module. The library (gcp-css/gcp-css.css) itself needs no javascript.
@@ -1111,6 +1143,10 @@
     <!-- live html of the form, shared with number.html -->
     <script type="module" src="source-panel.js"></script>
     <script type="module" src="index-select.js"></script>
+    <!-- keyboard shortcuts: tooltips on any element (popover.js), interestfor for browsers without it, the shortcuts -->
+    <script type="module" src="popover/popover.js"></script>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/interestfor/src/interestfor.min.js"></script>
+    <script type="module" src="index-keybindings.js"></script>
     <!--
       Small buttons scale slider of the left column: sets --gcp-css-button-scale inline on #small-buttons
       (the div with class="gcp-small" in the form: inline style wins over the 0.8 of the class), so only the

@@ -7,5 +7,8 @@ package-lock.json
 index.js
 popover/
 
+# downloaded from https://stopsopa.github.io/keys/opus/ (skill keys-opus56)
+keys/
+
 # generated from gcp-css/gcp-css-number.ts (xx transpile), minified
 gcp-css/gcp-css-number.js

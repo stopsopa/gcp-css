@@ -168,7 +168,7 @@ Consequences to keep in mind:
 
 ### Script: `index.ts` → `index.js`
 
-`index.html` contains no inline JavaScript. Besides `index-select.js` (behaviour of `F-REGIONS`, hand written, see its top comment) and `source-panel.js` (the `SOURCE` panel) it loads one file at the end of `<body>`:
+`index.html` contains no inline JavaScript. Besides `index-select.js` (behaviour of `F-REGIONS`, hand written, see its top comment), `source-panel.js` (the `SOURCE` panel) and `index-keybindings.js` (keyboard shortcuts of a few buttons and their tooltips, look in `index-keybindings.css`, libraries in `keys/` and `popover/`) it loads one file at the end of `<body>`:
 
 ```html
 <script type="module" src="index.js"></script>
