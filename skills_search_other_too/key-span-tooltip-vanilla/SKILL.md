@@ -1,6 +1,6 @@
 ---
-name: key-span-tooltip
-description: key-span-tooltip
+name: key-span-tooltip-vanilla
+description: key-span-tooltip-vanilla
 license: GPL-2.0-only
 metadata:
   author: stopsopa
@@ -9,25 +9,25 @@ metadata:
   created: "2026-12-31 09:12:09"
 ---
 
-# Show the shortcut of a button on hover
+# Show the shortcut of a button on hover (Plain HTML / JavaScript)
 
-Sits in the middle between `keys-opus56` and one of `popover-vanilla-toggletip` or `popover-react-toggletip`. Its only
-job: show the user, on mouse hover, what keybinding is on the given button. Read those skills for the setup. Hover on
-a `<span>` needs also `popover.js`, it comes with `popover-vanilla-tooltip` / `popover-react-tooltip`.
+Sits in the middle between `keys-opus56` and `popover-vanilla-toggletip`. Its only job: show the user, on mouse hover, what
+keybinding is on the given button. Read those skills for the setup. Hover on a `<span>` needs also `popover.js`, it
+comes with `popover-vanilla-tooltip`.
 
 **Why the span**: a button can point to only one popover. The shortcut is bound to a `<span>` around it, so the button
 can still have its own tooltip or menu.
 
-## Vanilla
-
+## Example
 
 ```html
 <span class="keybinding-wrap" popovertarget="tip-save" popovertargetaction="hide" data-popover-hover>
   <button type="button" data-keybinding="alt+s">Save</button>
 </span>
 <span id="tip-save" popover="hint" data-popover class="bottomright keybinding-tip"></span>
-
 ```
+
+(where `bottomright` position is default, you can be asked to change that)
 
 And then we have to somewhere in the code once
 
@@ -52,31 +52,6 @@ And then we have to somewhere in the code once
 ```
 
 `popovertargetaction="hide"` has to stay: without it every click of the button toggles the tooltip.
-
-## React
-
-```tsx
-export function KeybindingTip({ shortcut, position = "bottomright", children }) {
-  const id = useId();
-
-  return (
-    <>
-      <span className="keybinding-wrap" popoverTarget={id} popoverTargetAction="hide" data-popover-hover>
-        {children}
-      </span>
-      <span id={id} popover="hint" data-popover className={`${position} keybinding-tip`}>
-        {formatShortcutValue(shortcut, detectPlatform())}
-      </span>
-    </>
-  );
-}
-
-<KeybindingTip shortcut="alt+s">
-  <button type="button" data-keybinding="alt+s" onClick={save}>
-    Save
-  </button>
-</KeybindingTip>;
-```
 
 ## Another position
 
