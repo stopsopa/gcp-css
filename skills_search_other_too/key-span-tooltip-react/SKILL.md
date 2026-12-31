@@ -86,16 +86,21 @@ export function KeybindingTip({ shortcut, position = "bottomright", hint = true,
 
 ## Button in a group
 
-css like `.group > button` (gcp-css: `.button-group`, `.input-group`) breaks with a span in between. No
-`KeybindingTip` there, `interestfor` on the button:
+The same: the span is around the button, the tooltip is bound to the span, the button stays free for its own tooltips.
+If css of the group styles only direct children (`.group > button`), extend that css to
+`.group > .keybinding-wrap > button`. Don't drop the span.
 
 ```tsx
 <div className="button-group">
-  <button type="button" interestfor="tip-week" data-keybinding="alt+o" onClick={showWeek}>
-    Week
-  </button>
+  <button type="button">Day</button>
+  <KeybindingTip shortcut="alt+o">
+    <button type="button" data-keybinding="alt+o" onClick={showWeek}>
+      Week
+    </button>
+  </KeybindingTip>
+  <button type="button">Month</button>
 </div>
-<span id="tip-week" popover="hint" data-popover className="bottomright keybinding-tip">
-  {formatShortcutValue("alt+o", detectPlatform())}
-</span>
 ```
+
+`KeybindingTip` renders the tooltip next to the span, so inside of the group: `:last-child` in css of the group may match
+the tooltip in place of the last button.

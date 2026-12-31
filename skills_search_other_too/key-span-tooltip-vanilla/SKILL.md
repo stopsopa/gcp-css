@@ -67,12 +67,17 @@ And then we have to somewhere in the code once
 
 ## Button in a group
 
-css like `.group > button` (gcp-css: `.button-group`, `.input-group`) breaks with a span in between. No span there,
-`interestfor` on the button, and `onCreated` takes the id from it:
+The same: the span is around the button, the tooltip is bound to the span, the button stays free for its own tooltips.
+If css of the group styles only direct children (`.group > button`), extend that css to
+`.group > .keybinding-wrap > button`. Don't drop the span.
 
 ```html
 <div class="button-group">
-  <button type="button" interestfor="tip-week" data-keybinding="alt+o">Week</button>
+  <button type="button">Day</button>
+  <span class="keybinding-wrap" popovertarget="tip-week" popovertargetaction="hide" data-popover-hover>
+    <button type="button" data-keybinding="alt+o">Week</button>
+  </span>
+  <button type="button">Month</button>
 </div>
 <span id="tip-week" popover="hint" data-popover class="bottomright keybinding-tip"></span>
 ```
