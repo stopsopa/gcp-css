@@ -69,7 +69,7 @@ And then we have to somewhere in the code once
 
 The same: the span is around the button, the tooltip is bound to the span, the button stays free for its own tooltips.
 If css of the group styles only direct children (`.group > button`), extend that css to
-`.group > .keybinding-wrap > button`. Don't drop the span.
+`.group > .keybinding-wrap > button`. Don't drop the span. `.button-group` of gcp-css supports the span already.
 
 ```html
 <div class="button-group">

@@ -419,10 +419,9 @@
               <p class="gcp-css">Primary buttons, a 1px gap separates them:</p>
               <div class="button-group" id="group-primary">
                 <button type="button" data-testid="group-primary-day">Day</button>
-                <!-- no <span> around it: only direct children of the group are styled. The tooltip is bound with interestfor -->
-                <button type="button" interestfor="tip-week" data-keybinding="alt+o" data-testid="group-primary-week">
-                  Week
-                </button>
+                <span class="keybinding-wrap" popovertarget="tip-week" popovertargetaction="hide" data-popover-hover>
+                  <button type="button" data-keybinding="alt+o" data-testid="group-primary-week">Week</button>
+                </span>
                 <button type="button" data-testid="group-primary-month">Month</button>
               </div>
 
@@ -1145,9 +1144,8 @@
     <!-- live html of the form, shared with number.html -->
     <script type="module" src="source-panel.js"></script>
     <script type="module" src="index-select.js"></script>
-    <!-- keyboard shortcuts: tooltips on any element (popover.js), interestfor for browsers without it, the shortcuts -->
+    <!-- keyboard shortcuts: tooltips on any element (popover.js), the shortcuts -->
     <script type="module" src="popover/popover.js"></script>
-    <script type="module" src="https://cdn.jsdelivr.net/npm/interestfor/src/interestfor.min.js"></script>
     <script type="module" src="index-keybindings.js"></script>
     <!--
       Small buttons scale slider of the left column: sets --gcp-css-button-scale inline on #small-buttons

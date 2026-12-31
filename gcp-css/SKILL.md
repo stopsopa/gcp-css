@@ -276,7 +276,8 @@ Buttons stuck together side by side (segmented look): wrap them in `button-group
 ```
 
 - Only the outer corners of the group stay round.
-- Directly inside: only `<button>`, `<input type="submit|button|reset">` or `<a class="gcp-css">`. No other elements, no wrappers.
+- Directly inside: only `<button>`, `<input type="submit|button|reset">` or `<a class="gcp-css">`, no other elements.
+  Each of them can be wrapped in one `<span>`, for example to bind a tooltip to the span: `<span><button>Week</button></span>`.
 - Primary buttons are separated by a 1px gap (only between two primary). `class="secondary"` buttons get an outline in a group, so each button is visible. Both kinds can be mixed: primary and secondary touch, the outline is the separator.
 - The group is inline, like a single button: another button or text can stand next to it.
 - As a form field: add `helper-text` and / or `error` after the buttons, inside the group. The group is then a block,

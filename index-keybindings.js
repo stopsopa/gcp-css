@@ -13,8 +13,7 @@
  *   popovertargetaction="hide": the click (also the one made by the shortcut) goes up to the span, without it
  *   popover.js would toggle the tooltip on every click.
  *
- *   Exception: a button directly in .button-group can't be wrapped, gcp-css styles only direct children of the group.
- *   There the button itself has interestfor="tip-x", which is independent of popovertarget.
+ *   The same in .button-group: gcp-css styles a button wrapped in a <span> like the other buttons of the group.
  *
  * What it does:
  *   1. activate() binds every [data-keybinding] of the page: the shortcut clicks the element
@@ -31,8 +30,7 @@ import { activate, formatShortcut } from "./keys/keys.js";
 import { show } from "./popover/toast.js";
 
 function tooltipOf(el) {
-  const id =
-    el.getAttribute("interestfor") ?? el.closest(".keybinding-wrap[popovertarget]")?.getAttribute("popovertarget");
+  const id = el.closest(".keybinding-wrap[popovertarget]")?.getAttribute("popovertarget");
   return id ? document.getElementById(id) : null;
 }
 
