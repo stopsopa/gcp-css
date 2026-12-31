@@ -64,16 +64,10 @@ export function KeybindingTip({ shortcut, position = "bottomright", hint = true,
 </KeybindingTip>
 ```
 
+(where `bottomright` position is default, you can be asked to change that: prop `position`)
+
 - `activate()` of `keys-opus56` is called once, in an effect of the root component, not here
 - `popoverTargetAction="hide"` has to stay: without it every click of the button toggles the tooltip
-
-## Another position
-
-Default is `bottomright`. Change it when it covers something or the user asks for another place:
-
-```tsx
-<KeybindingTip shortcut="alt+s" position="top">
-```
 
 ## Button with its own tooltip
 

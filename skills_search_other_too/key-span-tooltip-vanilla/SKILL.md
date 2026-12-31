@@ -53,14 +53,6 @@ And then we have to somewhere in the code once
 
 `popovertargetaction="hide"` has to stay: without it every click of the button toggles the tooltip.
 
-## Another position
-
-Default is `bottomright`. Change the class when it covers something or the user asks for another place:
-
-```html
-<span id="tip-save" popover="hint" data-popover class="top keybinding-tip"></span>
-```
-
 ## Button with its own tooltip
 
 `popover="manual"` on the shortcut, because two hints close each other, and a different side:
