@@ -3,6 +3,10 @@ name: gcp-css
 description: gcp-css
 ---
 
+# Final important instruction
+
+Very important: When given element should navigate to different url then make it <a> tag and when it supposed to trigger javascript then make it a <button>
+
 # copying assets from this skill to the project
 
 Assets: `gcp-css.css` and `gcp-css-icons.css` (optional: only when the project needs icons, see "Icons in buttons").
